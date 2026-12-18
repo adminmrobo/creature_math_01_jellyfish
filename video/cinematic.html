@@ -27,6 +27,12 @@
 import { Swarm } from '../js/jelly-core.js';
 import { createView } from '../js/jelly-render.js';
 const FPS = 30, TOTAL = 30 * FPS;
+if (new URLSearchParams(location.search).get('lang') === 'en') {
+  document.documentElement.lang = 'en';
+  document.getElementById('t1').innerHTML = '<h1>40 jellyfish made of digits and Korean letters</h1><p>creature_math_01 · Jellyfish Math Lab</p>';
+  document.getElementById('t2').innerHTML = '<p>4,608 dots · a beat every 1.5 s · 72-bead tentacles · smaller and fainter with distance</p>';
+  document.getElementById('t3').innerHTML = '<h2>A sea built from seven pieces of math</h2><p>spherical coords · dot product · remainder · damping</p><p>Verlet integration · perspective · Gaussian blur</p><small>adminmrobo.github.io/creature_math_01_jellyfish</small>';
+}
 const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), ease = x => x * x * (3 - 2 * x);
 const swarm = new Swarm({ glow: 0.5 }, { count: 40, seed: 21 });
 const view = createView(document.getElementById('stage'), swarm, { capture: true, pixelRatio: 1 });

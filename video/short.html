@@ -19,6 +19,7 @@
   .bubble.doctor .b { background:#eef5fb; border-color:#d5e5f3; } .bubble.fly .b { background:#fdf1f4; border-color:#f3d6de; }
   .anim .panel { margin:0; }
   .anim .ctl label { font-size:17px; } .anim .read { font-size:15px; } .anim .bar { display:none; }
+  html[lang=en] .anim .read, html[lang=en] .anim .swipe { display:none; }
   .cap { font-size:42px; line-height:1.4; font-weight:700; color:#1b2430; min-height:120px; }
   .cap em { font-style:normal; color:#e2577f; }
   .foot { margin-top:auto; display:flex; justify-content:space-between; align-items:center; font-size:19px; color:#5b6878; }
@@ -31,7 +32,7 @@
 </head>
 <body>
 <div id="frame"><div id="intro"><img src="../img/cast/fruitfly.webp" alt="초파리"><h1>초파리의 NG 모음</h1><p>AI가 자주 빠뜨리는 한 줄, 그 결과는?</p></div></div>
-<script>window.__MANUAL = [];</script>
+<script>window.__MANUAL = []; window.__LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko'; if (window.__LANG === 'en') document.documentElement.lang = 'en';</script>
 <script type="module">
 const CAST = { doctor: ['박사', '../img/cast/doctor.webp'], fly: ['초파리', '../img/cast/fruitfly.webp'], haru: ['하루', '../img/cast/haru.webp'], sia: ['시아', '../img/cast/sia.webp'], moa: ['모아', '../img/cast/moa.webp'], bot: ['주판봇', '../img/cast/jupanbot.webp'] };
 const NAMES = ['', '구면좌표', '가장자리 빛', '박동', '헤엄', '촉수', '원근', '빛 번짐'];
@@ -67,6 +68,32 @@ const NG = [
   { ch: 4, title: 'NG 4 · 0.9나 0.98이나', s: [[1, [[0, 0.9], [4, 0.9], [4.2, 0.98]]]], talk: [[0, 'fly', '0.9나 0.98이나 거기서 거기 아냐?'], [4, 'doctor', '30번 곱하면 0.04 대 0.55. 전혀 다릅니다.']], cap: [[0, '1초 만에 속도의 <em>96%</em>가 사라짐'], [4, '0.98 → 1초 뒤 <em>55%</em> 남음']] },
 ];
 
+const EN_ON = window.__LANG === 'en';
+if (EN_ON) {
+  Object.assign(CAST, { doctor: ['Professor', CAST.doctor[1]], fly: ['Fruit Fly', CAST.fly[1]], bot: ['Abacus-bot', CAST.bot[1]], haru: ['Haru', CAST.haru[1]], sia: ['Sia', CAST.sia[1]], moa: ['Moa', CAST.moa[1]] });
+  NAMES.splice(0, 8, '', 'Spherical coordinates', 'Rim light', 'Pulse', 'Swimming', 'Tentacles', 'Perspective', 'Glow');
+  TITLES.splice(0, 8, '', 'Where do the dots go?', 'Why does the rim glow brighter?', 'A heart that beats every 1.5 s', 'Why does a squeeze push it up?', 'How do tentacles sway?', 'Why do far jellyfish look small?', 'A soft glow');
+  const C = {
+    1: [[[3, '2 rings → <em>just the rim</em>'], [6.5, '36 rings × 128 = <em>4,608 dots</em> → a bell'], [9, 'one dot = two angles, <em>θ and φ</em>']], [[0, 'doctor', 'How do we spread 4,608 dots evenly over a round bell?'], [12, 'sia', 'A ring number and a spot number — two numbers are enough!']]],
+    2: [[[3, 'power 1 → bright <em>over a wide area</em>'], [7, 'power 6 → bright <em>only at the very edge</em>'], [10, 'dot product 0.2 → 0.8<sup>2.2</sup> = 0.612 → brightness <em>1.038</em>']], [[0, 'doctor', "Why does a jellyfish's bell glow most at its rim?"], [12, 'haru', 'Less facing = brighter! Front 0.12, rim 1.038.']]],
+    3: [[[3, '2.0 s ÷ 1.5 → remainder 0.5 → pulse <em>0.535</em>'], [6, 'drop the end fix → a <em>hiccup</em> every cycle'], [10, 'period 0.8 s → a <em>faster</em> beat']], [[0, 'doctor', 'At 4.7 s, where is the jellyfish in its beat?'], [12, 'haru', 'The remainder after dividing by 1.5 is 0.2 s. It has just started to relax!']]],
+    4: [[[3, 'push upward <em>only during the 0.18 s</em> squeeze'], [7.5, 'keep 0.90 per frame → after 1 s, 0.9<sup>30</sup> = <em>0.04</em>'], [10.5, '0.995 → after 1 s, <em>0.86</em>: it hardly slows']], [[0, 'doctor', 'Why does a squeeze push it up — and why does it slow down again?'], [12, 'haru', 'Only 98% survives every 1/30 s, so after 1 s just 55% is left.']]],
+    5: [[[3, 'correction on → hangs <em>calmly</em>'], [6, 'correction off → the tip <em>flips over the bell!</em>'], [10, 'back on → <em>no flipping</em>']], [[0, 'doctor', 'Where does a tentacle bead go next?'], [12, 'moa', 'now + (now − previous) × 0.985. And always keep the correction on!']]],
+    6: [[[3, 'twice as far → <em>half</em> the size (1 ÷ distance)'], [7, 'haze off → smaller, but <em>just as bright</em>'], [11, 'fading is a <em>separate</em> rule']], [[0, 'doctor', 'If the same jellyfish is twice as far, how small does it look?'], [12, 'moa', 'Exactly half! 1 ÷ 2 = 0.5, 1 ÷ 4 = 0.25.']]],
+    7: [[[3, 'bigger σ → spreads <em>wider</em>'], [8, 'shares not adding to 1 → sum <em>2.48</em>, brighter and brighter'], [10.5, 'not picking bright dots → <em>the background</em> goes hazy']], [[0, 'doctor', 'How do we make light spread softly?'], [12, 'sia', 'Center 0.403, next 0.244, then 0.054. They always add up to 1!']]],
+  };
+  for (const k in C) { SHORTS[k].cap = C[k][0]; SHORTS[k].talk = C[k][1]; }
+  const N = [
+    ['Blooper 1 · Skipping the correction', [[0, 'fly', "It's not in the textbook, so I left it out!"], [4, 'doctor', 'Move the previous position by 90% of each pull too. Calm again.']], [[0, 'The tentacle tip <em>flips over</em>'], [4, 'correction on → <em>no flipping</em>']]],
+    ['Blooper 2 · Skipping the end fix', [[0, 'fly', 'Surely I can skip a tiny 0.111?'], [4, 'doctor', 'Then the beat snaps at the end of every cycle. Subtract the end value and rescale.']], [[0, 'A <em>hiccup</em> every 1.5 s'], [4, 'end fix → <em>smooth</em>']]],
+    ['Blooper 3 · Blur everything, add everything', [[0, 'fly', 'Blur it all and add it all — prettier, right?'], [4, 'doctor', 'The shares must add up to 1, and only bright dots get blurred.']], [[0, 'background <em>hazy</em>, ever brighter'], [4, 'sum 1 + bright only → <em>a soft glow</em>']]],
+    ['Blooper 4 · 0.9 or 0.98, who cares?', [[0, 'fly', '0.9 or 0.98 — basically the same, right?'], [4, 'doctor', 'Multiply 30 times: 0.04 versus 0.55. Completely different.']], [[0, '<em>96%</em> of the speed gone in 1 s'], [4, '0.98 → <em>55%</em> left after 1 s']]],
+  ];
+  N.forEach(([t, talk, cap], i) => Object.assign(NG[i], { title: t, talk, cap }));
+  document.querySelector('#intro h1').textContent = "Fruit Fly's Blooper Reel";
+  document.querySelector('#intro p').textContent = 'The one line AI often forgets — and what happens';
+}
+
 const Q = new URLSearchParams(location.search), FPS = 30, frameEl = document.getElementById('frame');
 const isNG = Q.has('ng'), chNum = +(Q.get('ch') || 1);
 const plan = isNG ? NG.map((c, i) => ({ ...c, start: 2 + i * 7, dur: 7 })) : [{ ...SHORTS[chNum], ch: chNum, start: 0, dur: 15 }];
@@ -75,7 +102,7 @@ const clips = [];
 for (const c of plan) {
   const el = document.createElement('div'); el.className = 'clip';
   const dots = Array.from({ length: 7 }, (_, i) => `<i class="${i + 1 === c.ch ? 'on' : ''}"></i>`).join('');
-  el.innerHTML = `<div class="head"><div class="k">${isNG ? '초파리의 NG 모음' : '해파리 수학 연구실'} · ${c.ch}장 ${NAMES[c.ch]}</div><h1>${isNG ? c.title : TITLES[c.ch]}</h1></div>
+  el.innerHTML = `<div class="head"><div class="k">${EN_ON ? (isNG ? "Fruit Fly's Blooper Reel" : 'Jellyfish Math Lab') + ` · Ch. ${c.ch} ${NAMES[c.ch]}` : (isNG ? '초파리의 NG 모음' : '해파리 수학 연구실') + ` · ${c.ch}장 ${NAMES[c.ch]}`}</div><h1>${isNG ? c.title : TITLES[c.ch]}</h1></div>
     <div class="bubble"><img alt=""><div class="b"><span class="who"></span><span class="t"></span></div></div>
     <div class="anim"><div></div></div><div class="cap"></div>
     <div class="foot"><span>adminmrobo.github.io/creature_math_01_jellyfish</span><span class="dots">${dots}</span></div>`;

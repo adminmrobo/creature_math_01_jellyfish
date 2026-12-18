@@ -2,9 +2,7 @@
 # 실행: python ch07_glow.py  →  ch07_glow.png
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib import font_manager as _fm                  # 한글 글꼴: 컴퓨터에 있는 것 하나 고르기
-_have = {f.name for f in _fm.fontManager.ttflist}
-plt.rcParams["font.family"] = [n for n in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR", "Noto Sans KR") if n in _have][:1] or ["sans-serif"]
+# 그래프 글자는 영어로 둡니다 (Colab 등 한글 글꼴이 없는 곳에서도 깨지지 않게)
 plt.rcParams["axes.unicode_minus"] = False
 
 def gaussian_weights(sigma, radius):
@@ -33,6 +31,6 @@ glow = blur(bright, 4) * 18                            # ② 흐리게 ③ 세�
 out = np.clip(img + glow, 0, 1)                        # ④ 원래 그림에 더하기
 
 fig, ax = plt.subplots(1, 3, figsize=(9, 2.6), dpi=110)
-for a, im, tt in zip(ax, (img, glow.clip(0, 1), out), ("원래 점", "밝은 점만 흐리게", "더한 결과 (빛 번짐)")):
+for a, im, tt in zip(ax, (img, glow.clip(0, 1), out), ("Original dots", "Bright dots only, blurred", "Added back (glow)")):
     a.imshow(im, cmap="magma", vmin=0, vmax=1); a.set_title(tt); a.axis("off")
 plt.tight_layout(); plt.savefig("ch07_glow.png")

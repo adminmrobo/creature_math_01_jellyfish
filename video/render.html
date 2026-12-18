@@ -42,7 +42,15 @@ import { Swarm } from '../js/jelly-core.js';
 import { createView } from '../js/jelly-render.js';
 
 const FPS = 30, TOTAL = 40 * FPS;
-const CODE = [
+const EN_ON = new URLSearchParams(location.search).get('lang') === 'en';
+if (EN_ON) {
+  document.documentElement.lang = 'en';
+  document.querySelector('#title h1').textContent = 'One jellyfish, a few lines of math';
+  document.querySelector('#title p').textContent = 'creature_math_01 · Jellyfish Math Lab';
+  document.getElementById('bar').lastChild.textContent = '\u00a0 jelly_summary.py — chapter summary code';
+  document.getElementById('end').innerHTML = '<h2>A few lines of code = seven pieces of math</h2><p>spherical coords · dot product · remainder · damping</p><p>Verlet integration · perspective · Gaussian blur</p><small>Real code and lessons: adminmrobo.github.io/creature_math_01_jellyfish</small>';
+}
+const CODE0 = [
   { t: [['kw', 'import'], ['', ' jelly'], ['cm', '                      # 요약 코드']], at: 2.4, fx: null },
   { t: [['', 'j = jelly.'], ['fn', 'dome'], ['', '('], ['arg', 'rings'], ['', '='], ['num', '36'], ['', ', '], ['arg', 'ribs'], ['', '='], ['num', '128'], ['', ')'], ['cm', '  # 1장']], at: 3.4, fx: [5.0, 8.0] },
   { t: [['', 'j.'], ['fn', 'shade'], ['', '('], ['arg', 'fresnel'], ['', '='], ['num', '2.2'], ['', ')'], ['cm', '              # 2장']], at: 8.0, fx: [9.0, 11.0] },
@@ -53,6 +61,7 @@ const CODE = [
   { t: [['', 'j.'], ['fn', 'glow'], ['', '('], ['arg', 'radius'], ['', '='], ['num', '12'], ['', ')'], ['cm', '                 # 7장']], at: 24.0, fx: [25.0, 27.0] },
   { t: [['', 'jelly.'], ['fn', 'spawn'], ['', '('], ['arg', 'count'], ['', '='], ['num', '40'], ['', ', '], ['arg', 'depth'], ['', '=('], ['num', '.3'], ['', ','], ['num', '.9'], ['', '))'], ['cm', ' # 6장']], at: 27.0, fx: [28.5, 33.0] },
 ];
+const CODE = EN_ON ? CODE0.map(L => ({ ...L, t: L.t.map(([c, x]) => c === 'cm' ? [c, x.replace('# 요약 코드', '# summary code').replace(/# (\d)장/, '# ch.$1')] : [c, x]) })) : CODE0;
 const TYPE = 1.0;                                     // 한 줄 치는 데 1초
 const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 const ease = x => x * x * (3 - 2 * x);
@@ -128,9 +137,10 @@ function frame(n, draw = true) {
   end.style.opacity = String(ease(ramp(t, 36.0, 37.2)));
   end.style.background = `rgba(3,10,16,${0.55 * ease(ramp(t, 36.0, 37.2))})`;
   let shown = 0; for (let i = 0; i < S.length; i++) if (S[i] > 0) shown++;
-  hud.textContent = t >= 5 ? `글자 ${shown.toLocaleString()} · 해파리 ${spawn > 0.02 ? 40 : 1} · 박동 ${pulseOn > 0.01 ? main.s.toFixed(2) : "—"} · 깊이 ${swarm.depthMeters} m(놀이용)` : '';
+  hud.textContent = t < 5 ? '' : EN_ON ? `glyphs ${shown.toLocaleString()} · jellyfish ${spawn > 0.02 ? 40 : 1} · pulse ${pulseOn > 0.01 ? main.s.toFixed(2) : "—"} · depth ${swarm.depthMeters} m (toy value)`
+    : `글자 ${shown.toLocaleString()} · 해파리 ${spawn > 0.02 ? 40 : 1} · 박동 ${pulseOn > 0.01 ? main.s.toFixed(2) : "—"} · 깊이 ${swarm.depthMeters} m(놀이용)`;
   drawCode(t);
-  status.textContent = `● ${t.toFixed(1)}s  ·  ${Math.min(CODE.length, CODE.filter(L => t >= L.at).length)}/${CODE.length}줄`;
+  status.textContent = `● ${t.toFixed(1)}s  ·  ${Math.min(CODE.length, CODE.filter(L => t >= L.at).length)}/${CODE.length}${EN_ON ? ' lines' : '줄'}`;
 }
 window.VID = { frame, TOTAL, FPS };
 if (!new URLSearchParams(location.search).has('capture')) {

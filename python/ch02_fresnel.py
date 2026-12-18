@@ -2,9 +2,7 @@
 # 실행: python ch02_fresnel.py  →  ch02_fresnel.png
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib import font_manager as _fm                  # 한글 글꼴: 컴퓨터에 있는 것 하나 고르기
-_have = {f.name for f in _fm.fontManager.ttflist}
-plt.rcParams["font.family"] = [n for n in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR", "Noto Sans KR") if n in _have][:1] or ["sans-serif"]
+# 그래프 글자는 영어로 둡니다 (Colab 등 한글 글꼴이 없는 곳에서도 깨지지 않게)
 plt.rcParams["axes.unicode_minus"] = False
 
 def brightness(ndv, power=2.2):
@@ -23,14 +21,14 @@ print("내적 =", 0.6*0 + 0.8*1, "=", n @ e)
 ang = np.linspace(0, 90, 181)                      # 바깥 방향과 눈 방향 사이 각도
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 4.2), dpi=110)
 for p, c in ((1, "#9bb7cc"), (2.2, "#2f7fb8"), (5, "#e2577f")):
-    a1.plot(ang, brightness(np.cos(np.radians(ang)), p), color=c, lw=2, label=f"지수 {p}")
-a1.set_xlabel("바깥 방향과 눈 방향 사이 각도 (도)"); a1.set_ylabel("밝기"); a1.legend(); a1.grid(alpha=.3)
-a1.set_title("각도가 90도에 가까울수록(테두리) 밝다")
+    a1.plot(ang, brightness(np.cos(np.radians(ang)), p), color=c, lw=2, label=f"power {p}")
+a1.set_xlabel("Angle between surface normal and view direction (deg)"); a1.set_ylabel("Brightness"); a1.legend(); a1.grid(alpha=.3)
+a1.set_title("Closer to 90° (the rim) = brighter")
 # 단면 원: 점마다 밝기
 th = np.linspace(0, 2*np.pi, 120, endpoint=False)
 ndv = np.cos(th)                                    # 눈은 오른쪽에서 봄: 바깥 방향 (cos, sin) · 눈 방향 (1, 0) = cos
 a2.scatter(np.cos(th), np.sin(th), c=brightness(ndv), cmap="Blues_r", s=40, vmin=0, vmax=1.7)
-a2.annotate("◀ 눈 (오른쪽에서 봄)", (1.25, 0), fontsize=11, va="center")
+a2.annotate("◀ eye (viewing from the right)", (1.25, 0), fontsize=11, va="center")
 a2.set_xlim(-1.4, 2.4); a2.set_aspect("equal"); a2.axis("off")
-a2.set_title("단면: 눈과 마주 보는 곳은 어둡고, 비스듬한 테두리는 밝다")
+a2.set_title("Cross-section: facing = dark, rim = bright", fontsize=10)
 plt.tight_layout(); plt.savefig("ch02_fresnel.png")

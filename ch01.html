@@ -107,9 +107,7 @@
 # 실행: python ch01_sphere.py  →  ch01_sphere.png
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib import font_manager as _fm                  # 한글 글꼴: 컴퓨터에 있는 것 하나 고르기
-_have = {f.name for f in _fm.fontManager.ttflist}
-plt.rcParams[&quot;font.family&quot;] = [n for n in (&quot;Malgun Gothic&quot;, &quot;AppleGothic&quot;, &quot;NanumGothic&quot;, &quot;Noto Sans CJK KR&quot;, &quot;Noto Sans KR&quot;) if n in _have][:1] or [&quot;sans-serif&quot;]
+# 그래프 글자는 영어로 둡니다 (Colab 등 한글 글꼴이 없는 곳에서도 깨지지 않게)
 plt.rcParams[&quot;axes.unicode_minus&quot;] = False
 
 RINGS, RIBS = 36, 128        # 위에서 아래 36줄, 둘레 128개
@@ -132,15 +130,15 @@ print(f&quot;θ={t:.2f}  r=sin θ={np.sin(t):.3f}  y=0.82·cos θ={H*np.cos(t):.
 fig = plt.figure(figsize=(9, 4.5), dpi=110)
 ax = fig.add_subplot(1, 2, 1, projection=&quot;3d&quot;)
 ax.scatter(x, z, y, s=1.2, c=V, cmap=&quot;cool&quot;)
-ax.set_title(f&quot;점 {x.size:,}개로 만든 종 (36줄 × 128개)&quot;)
+ax.set_title(f&quot;Bell made of {x.size:,} dots (36 rings × 128)&quot;)
 ax.set_box_aspect((1, 1, 0.7)); ax.view_init(elev=22, azim=35); ax.set_axis_off()
 ax2 = fig.add_subplot(1, 2, 2)
 th = np.linspace(0, THETA_MAX, 200)
-ax2.plot(np.sin(th), H * np.cos(th), color=&quot;#2f7fb8&quot;, lw=2, label=&quot;옆에서 본 종 (θ: 0 → 1.72)&quot;)
+ax2.plot(np.sin(th), H * np.cos(th), color=&quot;#2f7fb8&quot;, lw=2, label=&quot;Bell seen from the side (θ: 0 → 1.72)&quot;)
 ax2.plot(-np.sin(th), H * np.cos(th), color=&quot;#2f7fb8&quot;, lw=2)
-ax2.scatter(np.sin(THETA_MAX * v), H * np.cos(THETA_MAX * v), s=14, color=&quot;#e0952f&quot;, zorder=3, label=&quot;36줄의 자리&quot;)
-ax2.annotate(&quot;v=0.5 (18번째 줄)&quot;, (np.sin(t), H*np.cos(t)), (-0.35, 0.3), arrowprops=dict(arrowstyle=&quot;-&gt;&quot;))
-ax2.set_aspect(&quot;equal&quot;); ax2.legend(loc=&quot;lower center&quot;, fontsize=8); ax2.set_title(&quot;옆에서 본 모습: 줄마다 높이와 반지름이 정해짐&quot;)
+ax2.scatter(np.sin(THETA_MAX * v), H * np.cos(THETA_MAX * v), s=14, color=&quot;#e0952f&quot;, zorder=3, label=&quot;Positions of the 36 rings&quot;)
+ax2.annotate(&quot;v=0.5 (ring 18)&quot;, (np.sin(t), H*np.cos(t)), (-0.35, 0.3), arrowprops=dict(arrowstyle=&quot;-&gt;&quot;))
+ax2.set_aspect(&quot;equal&quot;); ax2.legend(loc=&quot;lower center&quot;, fontsize=8); ax2.set_title(&quot;Side view: each ring fixes a height and a radius&quot;)
 ax2.grid(alpha=.3)
 plt.tight_layout(); plt.savefig(&quot;ch01_sphere.png&quot;)
 </code></pre>

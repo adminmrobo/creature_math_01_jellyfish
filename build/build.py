@@ -198,13 +198,13 @@ def notebook(c):
             "    subprocess.run('apt-get -qq install -y fonts-nanum > /dev/null', shell=True)\n"
             "    import matplotlib.font_manager as fm\n    fm.fontManager.addfont('/usr/share/fonts/truetype/nanum/NanumGothic.ttf')\nexcept ImportError:\n    pass\n")
     md = (f"# {c['num']}장 {c['title']}\n\n해파리 수학 연구실 · 글 안상선 ((주)M-Robo 대표)\n\n"
-          f"- 해설: {SITE}{c['slug']}.html\n- 이 노트북은 저장소의 `python/{c['py']}`와 같은 코드입니다. 위에서부터 차례로 실행하세요.\n")
+          f"- 해설: {SITE}{c['slug']}.html\n- 이 노트북은 저장소의 `python/{c['py']}`와 같은 코드입니다. 위에서부터 차례로 실행하세요.\n- 그래프의 제목·축·범례는 한글 글꼴 없이도 보이도록 영어로 되어 있습니다.\n")
     md2 = ("## AI가 만든 코드 확인하기\n\n장 페이지 ⑦의 프롬프트로 AI가 만든 코드를 `ai.py`로 저장한 뒤, 저장소의 `python/check_ai.py`로 기준값과 맞는지 볼 수 있습니다.\n\n"
            f"```\npython check_ai.py ch0{c['num']} ai.py\n```")
     ids = iter(f"c{c['num']}-{k}" for k in range(10))
     cell = lambda t, src: {"cell_type": t, "id": next(ids), "metadata": {}, "source": src.splitlines(True), **({"outputs": [], "execution_count": None} if t == "code" else {})}
     return {"nbformat": 4, "nbformat_minor": 5, "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3"}, "language_info": {"name": "python"}},
-            "cells": [cell("markdown", md), cell("code", font), cell("code", code), cell("markdown", md2)]}
+            "cells": [cell("markdown", md), cell("code", code), cell("markdown", md2)]}
 
 def worksheet(c):
     qs = [c["quiz"]] + MORE_QUIZ.get(c["num"], [])

@@ -50,9 +50,10 @@ python3 -m http.server 8000
    - `video/shorts/short_ch1~7.mp4` — 장별 15초 쇼츠 (`video/short.html?ch=N`)
    - `video/ng_fruitfly.mp4` — 초파리의 NG 모음 30초 (`video/short.html?ng=1`)
    - `video/cinematic_16x9.mp4` — 가로 30초 시네마틱 (`video/cinematic.html`)
+   - `video/en/` — 위 영상 10편의 영어판 (영상 페이지 주소에 `&lang=en` / `?lang=en`)
 5. ✅ 수업 자료
    - `worksheet/ch01~07.html` — 인쇄용 활동지(질문 3개, 실험 기록표, AI 결과 확인표, 교사용 답)
-   - `python/notebooks/*.ipynb` — Colab에서 설치 없이 실행 (장 페이지 ⑥의 링크)
+   - `python/notebooks/*.ipynb` — Colab에서 설치 없이 실행 (장 페이지 ⑥의 링크). 그래프 제목·축·범례는 한글 글꼴 없이도 보이도록 영어
    - `python/check_ai.py` — 프롬프트로 AI가 만든 코드를 실행해 기준값과 대조: `python check_ai.py ch03 ai.py`
 6. 지식 색인·꾸러미 `data/ontology.json`(서지 포함), 페이지 빌드 `python3 build/build.py`
 

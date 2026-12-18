@@ -104,9 +104,7 @@
 # 실행: python ch03_pulse.py  →  ch03_pulse.png
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib import font_manager as _fm                  # 한글 글꼴: 컴퓨터에 있는 것 하나 고르기
-_have = {f.name for f in _fm.fontManager.ttflist}
-plt.rcParams[&quot;font.family&quot;] = [n for n in (&quot;Malgun Gothic&quot;, &quot;AppleGothic&quot;, &quot;NanumGothic&quot;, &quot;Noto Sans CJK KR&quot;, &quot;Noto Sans KR&quot;) if n in _have][:1] or [&quot;sans-serif&quot;]
+# 그래프 글자는 영어로 둡니다 (Colab 등 한글 글꼴이 없는 곳에서도 깨지지 않게)
 plt.rcParams[&quot;axes.unicode_minus&quot;] = False
 
 PERIOD, FAST, SLOW = 1.5, 0.18, 0.6
@@ -126,9 +124,9 @@ fig, ax = plt.subplots(figsize=(9, 3.8), dpi=110)
 for k in range(3):
     ax.axvspan(k * PERIOD, k * PERIOD + FAST, color=&quot;#e0952f&quot;, alpha=.18)
 ax.plot(ts, [pulse(t) for t in ts], color=&quot;#2f7fb8&quot;, lw=2.2)
-ax.scatter([2.0], [pulse(2.0)], color=&quot;#e2577f&quot;, zorder=3); ax.annotate(&quot;2.0초 → 나머지 0.5 → 0.535&quot;, (2.0, pulse(2.0)), (2.3, .8), arrowprops=dict(arrowstyle=&quot;-&gt;&quot;))
-ax.set_xlabel(&quot;시각 (초)&quot;); ax.set_ylabel(&quot;오므린 정도 (0 = 활짝, 1 = 꽉)&quot;); ax.grid(alpha=.3)
-ax.set_title(&quot;주황 구간 = 0.18초 동안 빠르게 오므림, 나머지 1.32초 동안 천천히 폄&quot;)
+ax.scatter([2.0], [pulse(2.0)], color=&quot;#e2577f&quot;, zorder=3); ax.annotate(&quot;t = 2.0 s → remainder 0.5 → 0.535&quot;, (2.0, pulse(2.0)), (2.3, .8), arrowprops=dict(arrowstyle=&quot;-&gt;&quot;))
+ax.set_xlabel(&quot;Time (s)&quot;); ax.set_ylabel(&quot;Contraction (0 = open, 1 = fully squeezed)&quot;); ax.grid(alpha=.3)
+ax.set_title(&quot;Orange = fast squeeze (0.18 s), then slow relaxation (1.32 s)&quot;)
 plt.tight_layout(); plt.savefig(&quot;ch03_pulse.png&quot;)
 </code></pre>
     <h3>실행하면 나오는 출력</h3>

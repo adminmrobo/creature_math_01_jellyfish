@@ -2,9 +2,7 @@
 # 실행: python ch01_sphere.py  →  ch01_sphere.png
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib import font_manager as _fm                  # 한글 글꼴: 컴퓨터에 있는 것 하나 고르기
-_have = {f.name for f in _fm.fontManager.ttflist}
-plt.rcParams["font.family"] = [n for n in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR", "Noto Sans KR") if n in _have][:1] or ["sans-serif"]
+# 그래프 글자는 영어로 둡니다 (Colab 등 한글 글꼴이 없는 곳에서도 깨지지 않게)
 plt.rcParams["axes.unicode_minus"] = False
 
 RINGS, RIBS = 36, 128        # 위에서 아래 36줄, 둘레 128개
@@ -27,14 +25,14 @@ print(f"θ={t:.2f}  r=sin θ={np.sin(t):.3f}  y=0.82·cos θ={H*np.cos(t):.3f}  
 fig = plt.figure(figsize=(9, 4.5), dpi=110)
 ax = fig.add_subplot(1, 2, 1, projection="3d")
 ax.scatter(x, z, y, s=1.2, c=V, cmap="cool")
-ax.set_title(f"점 {x.size:,}개로 만든 종 (36줄 × 128개)")
+ax.set_title(f"Bell made of {x.size:,} dots (36 rings × 128)")
 ax.set_box_aspect((1, 1, 0.7)); ax.view_init(elev=22, azim=35); ax.set_axis_off()
 ax2 = fig.add_subplot(1, 2, 2)
 th = np.linspace(0, THETA_MAX, 200)
-ax2.plot(np.sin(th), H * np.cos(th), color="#2f7fb8", lw=2, label="옆에서 본 종 (θ: 0 → 1.72)")
+ax2.plot(np.sin(th), H * np.cos(th), color="#2f7fb8", lw=2, label="Bell seen from the side (θ: 0 → 1.72)")
 ax2.plot(-np.sin(th), H * np.cos(th), color="#2f7fb8", lw=2)
-ax2.scatter(np.sin(THETA_MAX * v), H * np.cos(THETA_MAX * v), s=14, color="#e0952f", zorder=3, label="36줄의 자리")
-ax2.annotate("v=0.5 (18번째 줄)", (np.sin(t), H*np.cos(t)), (-0.35, 0.3), arrowprops=dict(arrowstyle="->"))
-ax2.set_aspect("equal"); ax2.legend(loc="lower center", fontsize=8); ax2.set_title("옆에서 본 모습: 줄마다 높이와 반지름이 정해짐")
+ax2.scatter(np.sin(THETA_MAX * v), H * np.cos(THETA_MAX * v), s=14, color="#e0952f", zorder=3, label="Positions of the 36 rings")
+ax2.annotate("v=0.5 (ring 18)", (np.sin(t), H*np.cos(t)), (-0.35, 0.3), arrowprops=dict(arrowstyle="->"))
+ax2.set_aspect("equal"); ax2.legend(loc="lower center", fontsize=8); ax2.set_title("Side view: each ring fixes a height and a radius")
 ax2.grid(alpha=.3)
 plt.tight_layout(); plt.savefig("ch01_sphere.png")

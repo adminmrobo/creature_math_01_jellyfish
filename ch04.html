@@ -103,9 +103,7 @@
 # 실행: python ch04_swim.py  →  ch04_swim.png
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib import font_manager as _fm                  # 한글 글꼴: 컴퓨터에 있는 것 하나 고르기
-_have = {f.name for f in _fm.fontManager.ttflist}
-plt.rcParams[&quot;font.family&quot;] = [n for n in (&quot;Malgun Gothic&quot;, &quot;AppleGothic&quot;, &quot;NanumGothic&quot;, &quot;Noto Sans CJK KR&quot;, &quot;Noto Sans KR&quot;) if n in _have][:1] or [&quot;sans-serif&quot;]
+# 그래프 글자는 영어로 둡니다 (Colab 등 한글 글꼴이 없는 곳에서도 깨지지 않게)
 plt.rcParams[&quot;axes.unicode_minus&quot;] = False
 
 PERIOD, FAST = 1.5, 0.18
@@ -131,10 +129,10 @@ T, V, Y = simulate()
 print(&quot;첫 오므림 직후 최고 속도:&quot;, round(V[:10].max(), 3), &quot; 6초 뒤 높이:&quot;, round(Y[-1], 2))
 
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
-a1.plot(T, V, color=&quot;#2f7fb8&quot;); a1.set_title(&quot;속도: 밀면 오르고, 매 장면 2%씩 깎임&quot;); a1.set_xlabel(&quot;시각 (초)&quot;); a1.grid(alpha=.3)
+a1.plot(T, V, color=&quot;#2f7fb8&quot;); a1.set_title(&quot;Speed: jumps on each push, loses 2% every frame&quot;); a1.set_xlabel(&quot;Time (s)&quot;); a1.grid(alpha=.3)
 for w, c in ((0.98, &quot;#2f7fb8&quot;), (0.90, &quot;#e2577f&quot;), (0.995, &quot;#e0952f&quot;)):
-    t, v, y = simulate(water=w); a2.plot(t, y, color=c, label=f&quot;남는 비율 {w}&quot;)
-a2.set_title(&quot;높이: 계단처럼 올라감&quot;); a2.set_xlabel(&quot;시각 (초)&quot;); a2.legend(); a2.grid(alpha=.3)
+    t, v, y = simulate(water=w); a2.plot(t, y, color=c, label=f&quot;kept per frame {w}&quot;)
+a2.set_title(&quot;Height: climbs in steps&quot;); a2.set_xlabel(&quot;Time (s)&quot;); a2.legend(); a2.grid(alpha=.3)
 plt.tight_layout(); plt.savefig(&quot;ch04_swim.png&quot;)
 </code></pre>
     <h3>실행하면 나오는 출력</h3>

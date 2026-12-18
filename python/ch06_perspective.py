@@ -2,9 +2,7 @@
 # 실행: python ch06_perspective.py  →  ch06_perspective.png
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib import font_manager as _fm                  # 한글 글꼴: 컴퓨터에 있는 것 하나 고르기
-_have = {f.name for f in _fm.fontManager.ttflist}
-plt.rcParams["font.family"] = [n for n in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR", "Noto Sans KR") if n in _have][:1] or ["sans-serif"]
+# 그래프 글자는 영어로 둡니다 (Colab 등 한글 글꼴이 없는 곳에서도 깨지지 않게)
 plt.rcParams["axes.unicode_minus"] = False
 
 def project(x, z):
@@ -22,8 +20,8 @@ for z in (2, 4, 8, 20):
 
 d = np.linspace(1, 30, 300)
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
-a1.plot(d, 1 / d, color="#2f7fb8", lw=2); a1.set_title("크기: 거리가 2배면 화면 크기는 절반 (원근 투영)")
-a1.set_xlabel("거리"); a1.grid(alpha=.3)
-a2.plot(d, haze(d), color="#e0952f", lw=2); a2.set_title("밝기: 멀수록 흐리게 (거리별 연무, 따로 정한 규칙)")
-a2.set_xlabel("거리"); a2.grid(alpha=.3)
+a1.plot(d, 1 / d, color="#2f7fb8", lw=2); a1.set_title("Size: twice as far = half as big (perspective)")
+a1.set_xlabel("Distance"); a1.grid(alpha=.3)
+a2.plot(d, haze(d), color="#e0952f", lw=2); a2.set_title("Brightness: fainter with distance (separate haze rule)")
+a2.set_xlabel("Distance"); a2.grid(alpha=.3)
 plt.tight_layout(); plt.savefig("ch06_perspective.png")
