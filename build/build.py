@@ -26,7 +26,7 @@ def say(lines):
     return '<div class="talk">' + "".join(out) + "</div>"
 
 def nav(cur):
-    items = ['<a href="index.html">처음</a>'] + [f'<a href="{c["slug"]}.html"{" class=on" if c["num"] == cur else ""}>{c["num"]} {c["short"]}</a>' for c in CHAPTERS] + ['<a href="playground.html">놀이터</a>']
+    items = ['<a href="index.html">처음</a>'] + [f'<a href="{c["slug"]}.html"{" class=on" if c["num"] == cur else ""}>{c["num"]} {c["short"]}</a>' for c in CHAPTERS] + ['<a href="practice/">마지막 장 연습장</a>', '<a href="playground.html">놀이터</a>']
     return '<nav class="topnav" aria-label="장 목록">' + "".join(items) + "</nav>"
 
 def chmap(cur):
@@ -46,7 +46,7 @@ def page(c):
           "author": {"@type": "Person", "name": AUTHOR}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"},
           "teaches": [k for k, _ in c["kg"]], "url": SITE + c["slug"] + ".html"}
     pager = '<div class="pager">' + (f'<a href="{prev_c["slug"]}.html"><small>← 앞 장</small>{prev_c["num"]}장 {E(prev_c["short"])}</a>' if prev_c else '<a href="index.html"><small>← 처음으로</small>해파리 수학 연구실</a>') \
-            + (f'<a class="next" href="{next_c["slug"]}.html"><small>다음 장 →</small>{next_c["num"]}장 {E(next_c["short"])}</a>' if next_c else '<a class="next" href="playground.html"><small>마지막 →</small>3D 놀이터에서 모두 바꿔 보기</a>') + "</div>"
+            + (f'<a class="next" href="{next_c["slug"]}.html"><small>다음 장 →</small>{next_c["num"]}장 {E(next_c["short"])}</a>' if next_c else '<a class="next" href="practice/"><small>마지막 장 →</small>실전 연습장</a>') + "</div>"
     quiz = c["quiz"]
     opts = "".join(f'<button class="opt" data-ok="{1 if ok else 0}">{E(t)}</button>' for t, ok in quiz["opts"])
     return f"""<!DOCTYPE html>
