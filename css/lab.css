@@ -126,3 +126,7 @@ pre.code { max-width:100%; }
 .map { min-width:0; }
 .prompt pre { overflow-wrap:anywhere; }
 .prompt h3 { padding-right:110px; }
+/* 그림 비율 지키기: 가로를 화면에 맞추면 세로는 저절로 */
+main img, main video { max-width:100%; height:auto; }
+figure.hero, figure.result, figure.diagram { margin-left:0; margin-right:0; }
+.say img { height:52px; } .box .qa img { height:40px; }
