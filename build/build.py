@@ -22,7 +22,7 @@ def say(lines):
     out = []
     for k, t in lines:
         name, img, cls = CAST[k]
-        out.append(f'<div class="say {cls}"><img src="{img}" alt="{name}" width="52" height="52"><div class="b"><span class="who">{name}</span>{E(t)}</div></div>')
+        out.append(f'<div class="say {cls}"><img src="{img}" alt="{name}" width="64" height="64"><div class="b"><span class="who">{name}</span>{E(t)}</div></div>')
     return '<div class="talk">' + "".join(out) + "</div>"
 
 def nav(cur):

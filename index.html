@@ -41,6 +41,12 @@
   .shot img { width:100%; border-radius:12px; display:block; }
   footer { margin-top:36px; font-size:12px; color:var(--sub); }
   footer a { color:var(--accent); }
+  .people { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  @media (max-width:640px){ .people { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .people figure { margin:0; text-align:center; background:#f6f8fa; border:1px solid var(--line); border-radius:14px; padding:14px 10px; }
+  .people img { width:96px; height:96px; border-radius:50%; border:2px solid var(--line); background:#fff; object-fit:cover; display:block; margin:0 auto 8px; }
+  .people figcaption { font-size:13px; color:var(--sub); line-height:1.5; }
+  .people figcaption b { display:block; color:var(--ink); font-size:15px; margin-bottom:2px; }
 </style>
 </head>
 <body>
@@ -102,12 +108,14 @@
   </div>
 
   <h2>등장인물</h2>
-  <table>
-    <tr><td><b>박사</b></td><td>연구실 책임자이자 친절한 선생님. 장마다 질문으로 문을 엽니다.</td></tr>
-    <tr><td><b>주판봇</b></td><td>계산은 빠르지만 성급하게 확신합니다. 'AI가 낸 결과'를 맡습니다.</td></tr>
-    <tr><td><b>초파리</b></td><td>의심이 많습니다. "이걸 눌러 봐"로 실험을 망가뜨려 원리를 드러냅니다.</td></tr>
-    <tr><td><b>하루 · 시아 · 모아</b></td><td>조수들. 수식이 낯선 분 대신 질문하고, 실험 결과를 보고합니다.</td></tr>
-  </table>
+  <div class="people">
+    <figure><img src="img/cast/doctor.webp" alt="박사" width="192" height="192" loading="lazy"><figcaption><b>박사</b>연구실 책임자이자 친절한 선생님. 장마다 질문으로 문을 엽니다.</figcaption></figure>
+    <figure><img src="img/cast/jupanbot.webp" alt="주판봇" width="192" height="192" loading="lazy"><figcaption><b>주판봇</b>계산은 빠르지만 성급하게 확신합니다. 'AI가 낸 결과'를 맡습니다.</figcaption></figure>
+    <figure><img src="img/cast/fruitfly.webp" alt="초파리" width="192" height="192" loading="lazy"><figcaption><b>초파리</b>의심이 많습니다. "이걸 눌러 봐"로 실험을 망가뜨려 원리를 드러냅니다.</figcaption></figure>
+    <figure><img src="img/cast/haru.webp" alt="하루" width="192" height="192" loading="lazy"><figcaption><b>하루</b>조수. 다이얼과 버튼을 먼저 만져 보고 실험 결과를 보고합니다.</figcaption></figure>
+    <figure><img src="img/cast/sia.webp" alt="시아" width="192" height="192" loading="lazy"><figcaption><b>시아</b>조수. 돋보기로 자세히 들여다보며 수식이 낯선 분 대신 질문합니다.</figcaption></figure>
+    <figure><img src="img/cast/moa.webp" alt="모아" width="192" height="192" loading="lazy"><figcaption><b>모아</b>조수. 구슬 하나하나를 세어 보며 숫자로 확인합니다.</figcaption></figure>
+  </div>
 
   <h2>실제 놀이터 화면</h2>
   <a class="shot" href="playground.html?n=40"><img src="img/preview_swarm.webp" alt="3D 놀이터에서 숫자와 자모로 만든 해파리 40마리가 헤엄치는 화면" loading="lazy"></a>

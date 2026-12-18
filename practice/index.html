@@ -282,7 +282,7 @@ function render(id) {
     document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
     document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
     document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
-    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="64" height="64"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
     S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
     document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
       + (M.touched ? '' : '<li><span class="st">!</span><div><small>값을 직접 움직이면 판정이 시작됩니다.</small></div></li>');

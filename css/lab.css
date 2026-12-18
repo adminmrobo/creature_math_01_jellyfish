@@ -30,7 +30,7 @@ section.step { margin-top:88px; }
 /* 대화 */
 .talk { display:flex; flex-direction:column; gap:12px; margin:16px 0; }
 .say { display:flex; gap:12px; align-items:flex-start; }
-.say img { width:52px; height:52px; border-radius:50%; border:2px solid var(--line); flex:none; object-fit:cover; background:#fff; }
+.say img { width:64px; height:64px; border-radius:50%; border:2px solid var(--line); flex:none; object-fit:cover; background:#fff; }
 .say .b { background:var(--soft); border:1px solid var(--line); border-radius:4px 14px 14px 14px; padding:10px 14px; }
 .say .who { display:block; font-size:12px; font-weight:700; color:var(--sub); margin-bottom:2px; }
 .say.doctor .b { background:#eef5fb; border-color:#d5e5f3; }
@@ -45,7 +45,7 @@ section.step { margin-top:88px; }
 .box.math { background:#fffaf2; border-color:#f1e0c4; }
 .box .easy { margin-top:10px; padding:8px 12px; background:var(--soft); border-radius:10px; font-size:14px; }
 .box .qa { display:flex; gap:10px; align-items:flex-start; margin:8px 0; }
-.box .qa img { width:40px; height:40px; border-radius:50%; border:2px solid #f1e0c4; flex:none; object-fit:cover; }
+.box .qa img { width:48px; height:48px; border-radius:50%; border:2px solid #f1e0c4; flex:none; object-fit:cover; }
 .box .school { font-size:13px; color:var(--sub); margin:6px 0 10px; }
 table.parts { width:100%; border-collapse:collapse; font-size:14px; margin:8px 0; }
 table.parts td, table.parts th { border-bottom:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; }
@@ -129,7 +129,7 @@ pre.code { max-width:100%; }
 /* 그림 비율 지키기: 가로를 화면에 맞추면 세로는 저절로 */
 main img, main video { max-width:100%; height:auto; }
 figure.hero, figure.result, figure.diagram { margin-left:0; margin-right:0; }
-.say img { height:52px; } .box .qa img { height:40px; }
+.say img { height:64px; } .box .qa img { height:48px; }
 
 .jump { display:flex; flex-wrap:wrap; gap:6px; margin:-6px 0 10px; font-size:13px; }
 .jump a { text-decoration:none; border:1px solid var(--line); border-radius:8px; padding:4px 9px; color:var(--sub); background:#fff; }
