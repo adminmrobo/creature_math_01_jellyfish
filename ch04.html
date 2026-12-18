@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4장 오므리면 왜 위로 갈까 — 감쇠 운동 · 해파리 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="몸통을 오므리는 순간 위로 밀고, 물이 그 속도를 조금씩 깎는 움직임을 만듭니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="4장 오므리면 왜 위로 갈까 — 감쇠 운동">
+<meta property="og:description" content="몸통을 오므리는 순간 위로 밀고, 물이 그 속도를 조금씩 깎는 움직임을 만듭니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/cover_jellyfish.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "오므리면 왜 위로 갈까 — 감쇠 운동", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["감쇠 운동", "등비수열", "고정 간격 계산"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch04.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 구면좌표</a><a href="ch02.html">2 가장자리 빛</a><a href="ch03.html">3 박동</a><a href="ch04.html" class=on>4 헤엄</a><a href="ch05.html">5 촉수</a><a href="ch06.html">6 원근</a><a href="ch07.html">7 빛 번짐</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">해파리 수학 연구실 · 4장</div>
+<h1>오므리면 왜 위로 갈까 — 감쇠 운동</h1>
+<figure class="hero"><img src="img/scene_01_haru_pulse.webp" alt="하루가 다이얼을 돌린 순간, 해파리 봇이 위로 튀어 오르고 아래에 움직임 곡선이 남는다." width="1200" height="675"><figcaption>하루가 다이얼을 돌린 순간, 해파리 봇이 위로 튀어 오르고 아래에 움직임 곡선이 남는다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 몸통을 오므리는 순간 위로 밀고, 물이 그 속도를 조금씩 깎는 움직임을 만듭니다.</li><li><b>왜 중요한가:</b> 미는 힘만 있으면 끝없이 빨라지고, 깎는 힘만 있으면 멈춥니다. 둘이 같이 있어야 &#x27;울컥울컥&#x27; 헤엄이 됩니다.</li><li><b>현장에서는:</b> 자동차 관성 주행, 엘리베이터 감속, 주가 변동을 부드럽게 보는 평균에도 같은 계산이 들어갑니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 구면좌표</span><i>→</i><span class="">2 가장자리 빛</span><i>→</i><span class="">3 박동</span><i>→</i><span class="on">4 헤엄</span><i>→</i><span class="">5 촉수</span><i>→</i><span class="">6 원근</span><i>→</i><span class="">7 빛 번짐</span></div>
+</div>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 수영장에서 벽을 차고 나간 뒤 가만히 있으면 어떻게 되나요?</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>쭉 나가다가 점점 느려져서 멈춰요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그 &#x27;점점 느려짐&#x27;을 1/30초마다 98%만 남긴다는 한 줄로 만들 수 있어요.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 해파리는 오므리는 0.18초 동안만 물을 밀어냅니다. 그 뒤에는 미끄러지듯 올라가다 느려집니다.</p>
+      <p><b>앞 방법의 한계</b> — &#x27;1초에 0.5만큼 위로&#x27;처럼 일정한 속도로 움직이면 기계처럼 보입니다.</p>
+      <p><b>해법</b> — 장면마다 ① 오므리는 중이면 속도를 더하고 ② 속도에 0.98을 곱해 깎고 ③ 속도만큼 자리를 옮깁니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 물 위에서 노를 한 번 저으면 보트가 쭉 나가다가 서서히 느려지는 것과 같습니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 0.98을 곱하는 게 왜 &#x27;물이 막는 것&#x27;이에요?</div></div>
+      <p class="school">학교 수학으로 보면: 등비수열 a × r^n (공비 r = 0.98)</p>
+      <div class="formula">속도 ← 속도 × 0.98 (+ 오므리는 중이면 2.6 × 1/30),   높이 ← 높이 + 속도 × 1/30</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>0.98</b></td><td>한 장면(1/30초) 뒤 남는 속도 비율. 1보다 작으면 줄어듦</td></tr><tr><td><b>2.6 × 1/30</b></td><td>오므리는 동안 장면마다 더하는 속도 = 0.0867</td></tr><tr><td><b>0.98^30</b></td><td>1초(30장면) 뒤 남는 비율</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>오므리는 0.18초 = 약 5장면 → 5 × 0.0867 ≈ 0.43 (깎이는 몫을 빼면 실제 최고 속도 <b>0.392</b>)</li><li>1초 뒤 남는 비율 = 0.98^30 = <b>0.545</b> → 1초 만에 속도의 약 45%가 사라짐</li><li>6초 뒤 높이 약 <b>1.95</b> (파이썬 계산)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 곱하기를 여러 번 하는 거라서, 오래 지날수록 확 줄어드는 거네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 240" role="img" aria-label="장면마다 속도 막대가 0.98배씩 짧아지고, 오므리는 순간에만 막대가 길어지는 그림">
+<rect width="860" height="240" fill="#fff"/>
+<g fill="#2f7fb8">
+<rect x="40" y="170" width="26" height="30" opacity=".5"/><rect x="74" y="140" width="26" height="60" opacity=".7"/><rect x="108" y="110" width="26" height="90"/>
+<rect x="142" y="112" width="26" height="88"/><rect x="176" y="114" width="26" height="86"/><rect x="210" y="116" width="26" height="84"/><rect x="244" y="118" width="26" height="82"/><rect x="278" y="120" width="26" height="80"/>
+<rect x="312" y="122" width="26" height="78"/><rect x="346" y="124" width="26" height="76"/><rect x="380" y="126" width="26" height="74"/><rect x="414" y="128" width="26" height="72"/>
+</g>
+<rect x="36" y="40" width="102" height="164" fill="#e0952f" opacity=".15"/>
+<text x="40" y="32" font-size="13" fill="#e0952f">오므리는 동안: + 0.0867씩</text>
+<text x="200" y="90" font-size="13" fill="#5b6878">그 뒤 장면마다 × 0.98</text>
+<line x1="30" y1="200" x2="460" y2="200" stroke="#c9d3dd"/>
+<text x="500" y="90" font-size="15" fill="#1b2430">1초 뒤 남는 비율</text>
+<text x="500" y="122" font-size="22" fill="#e2577f">0.98³⁰ = 0.545</text>
+<text x="500" y="160" font-size="13" fill="#5b6878">같은 비율로 30번 곱하면 절반 가까이 사라집니다</text>
+</svg><figcaption>더하기(밀기)는 짧고, 곱하기(깎기)는 매 장면 계속됩니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>남는 비율을 0.98에서 0.90으로 바꾸면 어떻게 될까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>0.08 차이니까 거의 같습니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>30번 곱하면 얘기가 달라지지. 둘째 슬라이더를 0.9로 내려 봐.</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>0.9^30은 0.04예요. 1초 만에 96%가 사라져서 해파리가 거의 못 올라가요.</div></div></div>
+  <div id="anim" data-hint="왼쪽 수조는 높이가 3만큼마다 다시 아래에서 보입니다." data-alt="오므리면 왜 위로 갈까 — 감쇠 운동 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?water=0.98">3D 놀이터에서 이 값 바꿔 보기 →</a>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>자전거 페달을 한 번 세게 밟고 멈추면, 처음엔 쭉 나가다가 점점 느려집니다.</p></div><div><h3>현장에서는</h3><p>엘리베이터와 지하철은 멈출 때 속도를 일정 비율씩 줄여 부드럽게 섭니다. 주가 그래프의 &#x27;지수 이동평균&#x27;도 지난 값을 일정 비율씩 남기는 같은 계산입니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>실제 해파리는 몸통을 펼 때도 몸 아래 소용돌이로 조금 더 밀려 올라간다는 연구가 있습니다. 이 모형은 오므릴 때만 민다고 단순하게 봤습니다. 또 놀이터에서는 해파리가 화면 밖으로 나가지 않게 제자리로 당기는 힘을 조금 더했습니다. 놀이터 아래 &#x27;깊이 140 m&#x27;도 실제 수심이 아니라 위치로 계산한 놀이용 값입니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch04_swim.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>v *= water ** (DT * 30)</code></td><td>1/30초마다 0.98 — 장면 간격이 바뀌어도 같은 비율</td></tr><tr><td><code>if t % PERIOD &lt; FAST</code></td><td>오므리는 동안만 밀기</td></tr><tr><td><code>y += v * DT</code></td><td>속도만큼 높이 옮기기</td></tr></table>
+    <pre class="code"><code># 4장 헤엄 — 오므릴 때 밀고, 1/30초마다 속도의 98%만 남는 감쇠 운동
+# 실행: python ch04_swim.py  →  ch04_swim.png
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib import font_manager as _fm                  # 한글 글꼴: 컴퓨터에 있는 것 하나 고르기
+_have = {f.name for f in _fm.fontManager.ttflist}
+plt.rcParams[&quot;font.family&quot;] = [n for n in (&quot;Malgun Gothic&quot;, &quot;AppleGothic&quot;, &quot;NanumGothic&quot;, &quot;Noto Sans CJK KR&quot;, &quot;Noto Sans KR&quot;) if n in _have][:1] or [&quot;sans-serif&quot;]
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+PERIOD, FAST = 1.5, 0.18
+THRUST, WATER, SINK = 2.6, 0.98, 0.10
+DT = 1 / 30                                            # 한 장면 = 1/30초
+
+def simulate(seconds=6, water=WATER):
+    v = y = 0.0
+    T, V, Y = [], [], []
+    for i in range(int(seconds / DT)):
+        t = (i + 1) * DT
+        if t % PERIOD &lt; FAST:                          # 오므리는 동안만 위로 민다
+            v += THRUST * DT
+        v *= water ** (DT * 30)                        # 물이 깎음 (1/30초마다 98% 남김)
+        v -= SINK * DT                                 # 아주 천천히 가라앉음
+        y += v * DT
+        T.append(t); V.append(v); Y.append(y)
+    return np.array(T), np.array(V), np.array(Y)
+
+print(&quot;한 번 밀 때 더해지는 속도:&quot;, round(THRUST * DT, 4), &quot;(장면마다)&quot;)
+print(&quot;1초(30장면) 뒤 남는 비율: 0.98^30 =&quot;, round(WATER ** 30, 4))
+T, V, Y = simulate()
+print(&quot;첫 오므림 직후 최고 속도:&quot;, round(V[:10].max(), 3), &quot; 6초 뒤 높이:&quot;, round(Y[-1], 2))
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+a1.plot(T, V, color=&quot;#2f7fb8&quot;); a1.set_title(&quot;속도: 밀면 오르고, 매 장면 2%씩 깎임&quot;); a1.set_xlabel(&quot;시각 (초)&quot;); a1.grid(alpha=.3)
+for w, c in ((0.98, &quot;#2f7fb8&quot;), (0.90, &quot;#e2577f&quot;), (0.995, &quot;#e0952f&quot;)):
+    t, v, y = simulate(water=w); a2.plot(t, y, color=c, label=f&quot;남는 비율 {w}&quot;)
+a2.set_title(&quot;높이: 계단처럼 올라감&quot;); a2.set_xlabel(&quot;시각 (초)&quot;); a2.legend(); a2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch04_swim.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">한 번 밀 때 더해지는 속도: 0.0867 (장면마다)
+1초(30장면) 뒤 남는 비율: 0.98^30 = 0.5455
+첫 오므림 직후 최고 속도: 0.392  6초 뒤 높이: 1.95</div>
+  </div></details>
+  <figure class="result"><img src="img/py/ch04_swim.webp" alt="오므리면 왜 위로 갈까 — 감쇠 운동 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch04_swim.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 해파리 헤엄을 1차원(위아래)으로 계산하는 코드를 써 줘.
+- 한 장면은 1/30초. 6초 동안 계산한다.
+- 시간을 1.5로 나눈 나머지가 0.18보다 작을 때만 속도에 2.6 × (1/30)을 더한다.
+- 장면마다 속도에 0.98^(장면 간격 × 30)을 곱한다(장면 간격이 바뀌어도 1초에 같은 비율이 남게).
+- 장면마다 속도에서 0.10 × (1/30)을 빼서 아주 천천히 가라앉게 한다.
+- 높이에 속도 × (1/30)을 더한다.
+- 왼쪽에 속도, 오른쪽에 남는 비율 0.98, 0.90, 0.995일 때의 높이를 그린다.
+- 0.98^30, 첫 오므림 직후 최고 속도, 6초 뒤 높이를 출력한다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>0.98을 &#x27;장면마다&#x27; 그냥 곱해서, 장면을 1/60초로 바꾸면 물이 두 배로 세게 막는지 확인하세요. 0.98^(장면 간격×30)으로 써야 합니다.</li><li>오므리는 동안이 아니라 매 장면 미는 코드가 나오면 해파리가 일정한 속도로 올라갑니다. 속도 그래프가 톱니 모양인지 보세요.</li><li>&#x27;실제 해파리는 오므릴 때만 민다&#x27;고 단정하는 설명이 붙으면 고쳐야 합니다. 펼 때의 추가 추진에 관한 연구도 있습니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">AI가 낸 결과도 같은 숫자가 나오는지 위 '숫자로 한 번 해 보기'와 맞춰 보세요.</p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 0.98을 30번 곱하면 0.545, 약 55%입니다." data-wrong="한 번이 아니라 30번 곱해야 해요. 0.98^30을 계산해 보세요."><b>1/30초마다 속도의 98%가 남는다면, 1초 뒤에는 약 몇 %가 남을까요?</b><div class="opts"><button class="opt" data-ok="0">약 98%</button><button class="opt" data-ok="1">약 55%</button><button class="opt" data-ok="0">약 40%</button></div><div class="fb" aria-live="polite"></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>미는 짧은 순간과 매번 깎이는 긴 시간이 &#x27;울컥울컥&#x27; 헤엄을 만듭니다. 다음 장에서는 이 움직임을 촉수가 어떻게 따라가는지 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch03.html"><small>← 앞 장</small>3장 박동</a><a class="next" href="ch05.html"><small>다음 장 →</small>5장 촉수</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>감쇠 운동</dt><dd>미는 힘과 깎는 힘이 함께 있는 움직임</dd><dt>등비수열</dt><dd>같은 비율을 계속 곱해 만든 수의 줄</dd><dt>고정 간격 계산</dt><dd>1/30초처럼 정해진 간격으로 한 단계씩 계산하는 방법</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

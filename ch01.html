@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1장 점을 어디에 찍을까 — 구면좌표 · 해파리 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="해파리 몸통 위 4,608개 점의 자리를 정합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1장 점을 어디에 찍을까 — 구면좌표">
+<meta property="og:description" content="해파리 몸통 위 4,608개 점의 자리를 정합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/cover_jellyfish.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "점을 어디에 찍을까 — 구면좌표", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["구면좌표", "삼각함수", "점 구름"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch01.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html" class=on>1 구면좌표</a><a href="ch02.html">2 가장자리 빛</a><a href="ch03.html">3 박동</a><a href="ch04.html">4 헤엄</a><a href="ch05.html">5 촉수</a><a href="ch06.html">6 원근</a><a href="ch07.html">7 빛 번짐</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">해파리 수학 연구실 · 1장</div>
+<h1>점을 어디에 찍을까 — 구면좌표</h1>
+<figure class="hero"><img src="img/scene_03_sia_magnifier.webp" alt="시아가 돋보기로 해파리 봇 몸통을 들여다보니, 빛나는 점들이 지구본의 위도·경도선처럼 가로세로로 줄지어 있다." width="1200" height="675"><figcaption>시아가 돋보기로 해파리 봇 몸통을 들여다보니, 빛나는 점들이 지구본의 위도·경도선처럼 가로세로로 줄지어 있다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 해파리 몸통 위 4,608개 점의 자리를 정합니다.</li><li><b>왜 중요한가:</b> 자리를 정하는 규칙이 없으면 점이 뭉치거나 비어서 종 모양이 나오지 않습니다.</li><li><b>현장에서는:</b> 지도의 위도·경도, 드론 카메라 방향, 3D 게임 속 물체 배치가 모두 같은 방법을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="on">1 구면좌표</span><i>→</i><span class="">2 가장자리 빛</span><i>→</i><span class="">3 박동</span><i>→</i><span class="">4 헤엄</span><i>→</i><span class="">5 촉수</span><i>→</i><span class="">6 원근</span><i>→</i><span class="">7 빛 번짐</span></div>
+</div>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 둥근 종 위에 점을 고르게 4,608개 찍으려면 점마다 무엇을 알아야 할까요?</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>x, y, z 세 숫자요. 그런데 세 숫자를 4,608번이나 정할 자신은 없어요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>괜찮아요. 처음엔 다들 여기서 막힙니다. 오늘은 숫자 두 개로 끝내는 방법을 볼 거예요.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 화면은 x, y, z 세 숫자로 점을 놓습니다. 둥근 면 위에서 세 숫자를 직접 고르면 점이 한쪽에 몰리기 쉽습니다.</p>
+      <p><b>앞 방법의 한계</b> — 가로세로 격자(평평한 바둑판)는 평평한 면에는 맞지만, 둥근 종을 감싸면 위쪽이 찌그러집니다.</p>
+      <p><b>해법</b> — &#x27;꼭대기에서 얼마나 내려왔나&#x27;와 &#x27;둘레를 얼마나 돌았나&#x27;, 두 각도로 자리를 정합니다. 그다음 두 각도를 x, y, z로 바꿉니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 지구본에서 서울을 &#x27;북위 37도, 동경 127도&#x27;로 부르는 것과 같습니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> θ, φ는 처음 보는 글자예요. 뭐라고 읽고, 무슨 뜻이에요?</div></div>
+      <p class="school">학교 수학으로 보면: 삼각함수(sin, cos)와 원 위의 점 (cos φ, sin φ)</p>
+      <div class="formula">r = sin θ,  y = 0.82 × cos θ,  x = r × cos φ,  z = r × sin φ</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>θ (세타)</b></td><td>꼭대기에서 기울어진 각도. 0이면 꼭대기, 1.72이면 테두리(약 99°)</td></tr><tr><td><b>φ (파이)</b></td><td>둘레를 돈 각도. 0°에서 360°까지</td></tr><tr><td><b>r</b></td><td>가운데 축에서 떨어진 거리 = sin θ</td></tr><tr><td><b>0.82</b></td><td>종을 조금 납작하게 만드는 수 (높이 ÷ 반지름)</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>18번째 줄이면 v = 18 ÷ 36 = 0.5</li><li>θ = 1.72 × 0.5 = 0.86</li><li>r = sin 0.86 = 0.758,  y = 0.82 × cos 0.86 = 0.82 × 0.652 = <b>0.535</b></li><li>둘레 32번째면 φ = 360° × 32 ÷ 128 = 90° → x = 0.758 × cos 90° = 0, z = 0.758 × sin 90° = <b>0.758</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> 아, 줄 번호와 자리 번호 두 개만 알면 x, y, z가 저절로 나오는 거네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 옆에서 본 종과 기울기 각도 θ, 오른쪽은 위에서 본 원과 둘레 각도 φ">
+<rect width="860" height="300" fill="#fff"/>
+<line x1="200" y1="40" x2="200" y2="250" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<path d="M200 60 A150 120 0 0 1 350 190" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<path d="M200 60 A150 120 0 0 0 50 190" fill="none" stroke="#2f7fb8" stroke-width="3" opacity=".35"/>
+<line x1="200" y1="150" x2="306" y2="104" stroke="#e0952f" stroke-width="2.5"/>
+<path d="M200 115 A35 35 0 0 1 232 136" fill="none" stroke="#e0952f" stroke-width="2"/>
+<text x="230" y="120" font-size="16" fill="#e0952f">θ</text>
+<circle cx="306" cy="104" r="7" fill="#e2577f"/>
+<text x="318" y="98" font-size="14" fill="#1b2430">점 하나</text>
+<text x="60" y="280" font-size="14" fill="#5b6878">옆에서 본 종: θ = 꼭대기에서 얼마나 내려왔나</text>
+<circle cx="640" cy="150" r="100" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<line x1="640" y1="150" x2="755" y2="150" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<line x1="640" y1="150" x2="711" y2="79" stroke="#e0952f" stroke-width="2.5"/>
+<path d="M680 150 A40 40 0 0 0 668 122" fill="none" stroke="#e0952f" stroke-width="2"/>
+<text x="688" y="132" font-size="16" fill="#e0952f">φ</text>
+<circle cx="711" cy="79" r="7" fill="#e2577f"/>
+<text x="520" y="280" font-size="14" fill="#5b6878">위에서 본 종: φ = 둘레를 얼마나 돌았나</text>
+</svg><figcaption>각도 두 개(θ, φ)만 정하면 점 하나의 자리가 정해집니다. 36줄 × 128자리 = 4,608개.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>줄 수를 2로 줄이면 어떻게 될까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>줄이 적으면 계산이 빨라지니 무조건 좋습니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>빠르긴 한데… 그게 아직 해파리로 보여? 왼쪽 첫 슬라이더를 끝까지 내려 봐.</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>2줄이면 테두리 두 개만 남아요. 36줄은 되어야 종으로 보여요.</div></div></div>
+  <div id="anim" data-hint="오른쪽 아래 두 슬라이더로 점 하나를 골라 θ와 φ를 확인해 보세요." data-alt="점을 어디에 찍을까 — 구면좌표 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?rings=36">3D 놀이터에서 이 값 바꿔 보기 →</a>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>스터디카페 좌석을 &#x27;3층 12번&#x27;으로 부르면 바로 찾습니다. 층과 번호, 두 숫자면 충분합니다.</p></div><div><h3>현장에서는</h3><p>드론 촬영 앱은 카메라 방향을 &#x27;아래로 몇 도, 옆으로 몇 도&#x27; 두 각도로 저장합니다. 3D 게임은 이 두 각도를 x, y, z로 바꿔 물체를 놓습니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>꼭대기(θ = 0) 줄은 일부러 뺐습니다. 넣으면 128개 점이 한 자리에 겹칩니다. 또 이 방법은 위쪽 줄일수록 점 사이가 촘촘해집니다. 여기서는 그 차이를 그대로 두고 단순하게 봤습니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch01_sphere.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>np.arange(1, 37) / 36</code></td><td>1/36, 2/36, … 36/36 — 꼭대기 0은 뺀 36줄</td></tr><tr><td><code>np.meshgrid(v, phi)</code></td><td>36줄 × 128자리의 모든 조합 만들기</td></tr><tr><td><code>np.sin(theta), np.cos(theta)</code></td><td>각도를 반지름과 높이로 바꾸기</td></tr></table>
+    <pre class="code"><code># 1장 구면좌표 — 각도 두 개로 종 모양 위 점 4,608개 찍기
+# 실행: python ch01_sphere.py  →  ch01_sphere.png
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib import font_manager as _fm                  # 한글 글꼴: 컴퓨터에 있는 것 하나 고르기
+_have = {f.name for f in _fm.fontManager.ttflist}
+plt.rcParams[&quot;font.family&quot;] = [n for n in (&quot;Malgun Gothic&quot;, &quot;AppleGothic&quot;, &quot;NanumGothic&quot;, &quot;Noto Sans CJK KR&quot;, &quot;Noto Sans KR&quot;) if n in _have][:1] or [&quot;sans-serif&quot;]
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+RINGS, RIBS = 36, 128        # 위에서 아래 36줄, 둘레 128개
+THETA_MAX = 1.72             # 꼭대기(0)에서 테두리까지 기울기 (라디안, 약 99도)
+H = 0.82                     # 종의 납작한 정도
+
+v = np.arange(1, RINGS + 1) / RINGS                 # 1/36 … 36/36  (꼭대기 0은 빼서 한 점에 128개가 겹치지 않게)
+phi = 2 * np.pi * np.arange(RIBS) / RIBS            # 0 … 2π
+V, PHI = np.meshgrid(v, phi, indexing=&quot;ij&quot;)         # 36 × 128 조합
+theta = THETA_MAX * V
+r = np.sin(theta)                                   # 가운데 축에서 떨어진 거리
+x, z = r * np.cos(PHI), r * np.sin(PHI)
+y = H * np.cos(theta)                               # 높이
+print(&quot;점 개수:&quot;, x.size)                           # 4608
+
+# 숫자로 한 번: 18번째 줄(v=0.5), 둘레 32번째(φ=90°)
+t = THETA_MAX * 0.5
+print(f&quot;θ={t:.2f}  r=sin θ={np.sin(t):.3f}  y=0.82·cos θ={H*np.cos(t):.3f}  → (x,y,z)=({np.sin(t)*np.cos(np.pi/2):.3f}, {H*np.cos(t):.3f}, {np.sin(t):.3f})&quot;)
+
+fig = plt.figure(figsize=(9, 4.5), dpi=110)
+ax = fig.add_subplot(1, 2, 1, projection=&quot;3d&quot;)
+ax.scatter(x, z, y, s=1.2, c=V, cmap=&quot;cool&quot;)
+ax.set_title(f&quot;점 {x.size:,}개로 만든 종 (36줄 × 128개)&quot;)
+ax.set_box_aspect((1, 1, 0.7)); ax.view_init(elev=22, azim=35); ax.set_axis_off()
+ax2 = fig.add_subplot(1, 2, 2)
+th = np.linspace(0, THETA_MAX, 200)
+ax2.plot(np.sin(th), H * np.cos(th), color=&quot;#2f7fb8&quot;, lw=2, label=&quot;옆에서 본 종 (θ: 0 → 1.72)&quot;)
+ax2.plot(-np.sin(th), H * np.cos(th), color=&quot;#2f7fb8&quot;, lw=2)
+ax2.scatter(np.sin(THETA_MAX * v), H * np.cos(THETA_MAX * v), s=14, color=&quot;#e0952f&quot;, zorder=3, label=&quot;36줄의 자리&quot;)
+ax2.annotate(&quot;v=0.5 (18번째 줄)&quot;, (np.sin(t), H*np.cos(t)), (-0.35, 0.3), arrowprops=dict(arrowstyle=&quot;-&gt;&quot;))
+ax2.set_aspect(&quot;equal&quot;); ax2.legend(loc=&quot;lower center&quot;, fontsize=8); ax2.set_title(&quot;옆에서 본 모습: 줄마다 높이와 반지름이 정해짐&quot;)
+ax2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch01_sphere.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">점 개수: 4608
+θ=0.86  r=sin θ=0.758  y=0.82·cos θ=0.535  → (x,y,z)=(0.000, 0.535, 0.758)</div>
+  </div></details>
+  <figure class="result"><img src="img/py/ch01_sphere.webp" alt="점을 어디에 찍을까 — 구면좌표 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch01_sphere.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 해파리 종 모양 점 구름을 그리는 코드를 써 줘.
+- 위에서 아래로 36줄, 둘레로 128개, 모두 4,608개 점.
+- 줄 번호 i는 1부터 36까지 쓰고 v = i/36으로 한다. 꼭대기(v=0)는 넣지 않는다(한 점에 128개가 겹치지 않게).
+- 기울기 각도 θ = 1.72 × v (라디안), 둘레 각도 φ = 2π × j/128 (j = 0~127).
+- r = sin θ, 높이 y = 0.82 × cos θ, x = r cos φ, z = r sin φ.
+- 왼쪽에는 3D 산점도, 오른쪽에는 옆에서 본 종 윤곽과 36줄의 자리를 그린다.
+- 점 개수와 v=0.5, φ=90°인 점의 (x, y, z)를 소수 셋째 자리까지 출력한다.
+- 한글 축 이름이 깨지지 않게 컴퓨터에 있는 한글 글꼴을 골라 쓴다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>θ를 0에서 π(180°)까지 써서 공 전체를 만드는지 — 해파리 종은 1.72(약 99°)에서 멈춰야 합니다.</li><li>linspace(0, …)로 꼭대기를 넣어서 128개 점이 한 자리에 겹치는지 — 점 개수가 4,608이 맞는지 확인하세요.</li><li>높이에 0.82를 곱하지 않아 종이 둥근 반구가 되는지 — 출력된 y가 0.535인지 보세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">AI가 낸 결과도 같은 숫자가 나오는지 위 '숫자로 한 번 해 보기'와 맞춰 보세요.</p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. y = 0.82 × 0.652 = 0.535입니다." data-wrong="높이는 cos θ에 0.82를 곱한 값이에요. 0.82 × 0.652를 계산해 보세요."><b>36줄 × 128자리 해파리에서 18번째 줄, 둘레 32번째 점의 높이 y는? (θ = 0.86, cos 0.86 = 0.652)</b><div class="opts"><button class="opt" data-ok="0">0.652</button><button class="opt" data-ok="1">0.535</button><button class="opt" data-ok="0">0.758</button></div><div class="fb" aria-live="polite"></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>두 숫자로 자리를 정하는 이 방법은 지도, 카메라, 게임에서 똑같이 쓰입니다. 다음 장에서는 이 점들 중 어느 것을 더 밝게 할지 정합니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="index.html"><small>← 처음으로</small>해파리 수학 연구실</a><a class="next" href="ch02.html"><small>다음 장 →</small>2장 가장자리 빛</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>구면좌표</dt><dd>각도 두 개(θ, φ)로 둥근 면 위의 자리를 정하는 방법</dd><dt>삼각함수</dt><dd>각도를 길이로 바꾸는 sin, cos</dd><dt>점 구름</dt><dd>점을 많이 찍어 모양을 나타내는 방법</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

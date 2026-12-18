@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7장 은은한 빛 번짐 — 가우시안 흐림 · 해파리 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="밝은 점 주변에 빛이 은은하게 번지는 효과를 만듭니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7장 은은한 빛 번짐 — 가우시안 흐림">
+<meta property="og:description" content="밝은 점 주변에 빛이 은은하게 번지는 효과를 만듭니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/cover_jellyfish.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "은은한 빛 번짐 — 가우시안 흐림", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["가우시안 흐림", "정규화", "빛 번짐(블룸)"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch07.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 구면좌표</a><a href="ch02.html">2 가장자리 빛</a><a href="ch03.html">3 박동</a><a href="ch04.html">4 헤엄</a><a href="ch05.html">5 촉수</a><a href="ch06.html">6 원근</a><a href="ch07.html" class=on>7 빛 번짐</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">해파리 수학 연구실 · 7장</div>
+<h1>은은한 빛 번짐 — 가우시안 흐림</h1>
+<figure class="hero"><img src="img/cover_jellyfish.webp" alt="연구실 식구 표지: 수조 속 해파리 봇이 은은하게 빛나고, 식구들이 저마다 해파리를 살핀다." width="1200" height="675"><figcaption>연구실 식구 표지: 수조 속 해파리 봇이 은은하게 빛나고, 식구들이 저마다 해파리를 살핀다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 밝은 점 주변에 빛이 은은하게 번지는 효과를 만듭니다.</li><li><b>왜 중요한가:</b> 빛 번짐이 없으면 해파리가 딱딱한 점 모음으로 보이고, 너무 세면 화면 전체가 하얗게 됩니다.</li><li><b>현장에서는:</b> 사진 앱의 흐림 효과, 의료 영상의 잡음 줄이기, 카메라 노출 보정에 같은 계산이 들어갑니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 구면좌표</span><i>→</i><span class="">2 가장자리 빛</span><i>→</i><span class="">3 박동</span><i>→</i><span class="">4 헤엄</span><i>→</i><span class="">5 촉수</span><i>→</i><span class="">6 원근</span><i>→</i><span class="on">7 빛 번짐</span></div>
+</div>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 우리 놀이터를 처음 만들었을 때 화면이 어땠는지 기억하나요?</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>온통 하얗게 번져서 해파리가 안 보였어요. 초파리가 번짐을 너무 세게 올렸다고 했죠.</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>내 탓 아니야! 밝은 것만 골라야 하는데 배경까지 다 번지게 한 게 문제였지.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>둘 다 맞아요. 오늘은 &#x27;얼마나, 어디까지, 무엇을&#x27; 번지게 할지 숫자로 정합니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 점 하나하나는 또렷하지만, 물속 해파리는 빛이 주변으로 퍼져 보입니다.</p>
+      <p><b>앞 방법의 한계</b> — 모든 점을 똑같이 키우면 뭉개지고, 화면 전체를 흐리면 배경까지 뿌옇게 됩니다.</p>
+      <p><b>해법</b> — ① 밝은 점만 고르고 ② 가운데는 많이, 멀수록 적게 나눠 주는 가우시안으로 흐리고 ③ 원래 그림에 더합니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 물 한 방울을 휴지에 떨어뜨리면 가운데가 가장 진하고 바깥으로 갈수록 옅어집니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> σ(시그마)는 뭐고, 왜 &#x27;나눠 주는 몫&#x27;의 합을 1로 맞춰요?</div></div>
+      <p class="school">학교 수학으로 보면: 지수함수 e^(−x²), 확률에서의 정규분포 모양</p>
+      <div class="formula">나눠 주는 몫(x) = e^(−x² ÷ (2σ²)),  그다음 모든 몫을 합으로 나눠 합을 1로</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>x</b></td><td>가운데 점에서 떨어진 거리 (−2, −1, 0, 1, 2 …)</td></tr><tr><td><b>σ (시그마)</b></td><td>퍼지는 넓이. 클수록 넓게 번짐</td></tr><tr><td><b>합을 1로</b></td><td>빛의 총량을 그대로 두기. 안 하면 흐릴 때마다 화면이 밝아짐</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>σ = 1일 때 x = 0, ±1, ±2의 몫: 1, 0.607, 0.135 → 합계 1 + 2×0.607 + 2×0.135 = 2.484</li><li>합으로 나누기: 1 ÷ 2.484 = <b>0.403</b>,  0.607 ÷ 2.484 = <b>0.244</b>,  0.135 ÷ 2.484 = <b>0.054</b></li><li>다시 더하면 0.403 + 2×0.244 + 2×0.054 = <b>1.0</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> 밝은 점 하나의 빛을 이웃에게 나눠 주되, 총량은 그대로 두는 거네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 240" role="img" aria-label="밝은 점 하나가 가우시안 몫에 따라 이웃 다섯 점에 0.054, 0.244, 0.403, 0.244, 0.054로 나뉘는 막대 그림과, 밝은 것만 골라 흐린 뒤 더하는 세 단계">
+<rect width="860" height="240" fill="#fff"/>
+<rect x="160" y="40" width="40" height="160" fill="#c9d3dd"/><text x="120" y="30" font-size="13" fill="#5b6878">원래: 밝기 1인 점 하나</text>
+<g fill="#e0952f"><rect x="40" y="191" width="34" height="9"/><rect x="84" y="161" width="34" height="39"/><rect x="128" y="136" width="34" height="64"/><rect x="172" y="161" width="34" height="39"/><rect x="216" y="191" width="34" height="9"/></g>
+<text x="40" y="222" font-size="12" fill="#e0952f">0.054   0.244   0.403   0.244   0.054</text>
+<line x1="30" y1="200" x2="270" y2="200" stroke="#c9d3dd"/>
+<text x="360" y="70" font-size="15" fill="#1b2430">빛 번짐 세 단계</text>
+<text x="360" y="104" font-size="14" fill="#1b2430">① 밝은 점만 고르기</text>
+<text x="360" y="134" font-size="14" fill="#1b2430">② 가우시안으로 흐리기 (가로 한 번, 세로 한 번)</text>
+<text x="360" y="164" font-size="14" fill="#1b2430">③ 원래 그림에 세기만큼 더하기</text>
+<text x="360" y="200" font-size="12" fill="#5b6878">①을 빼면 배경까지 번져 화면이 뿌옇게 됩니다</text>
+</svg><figcaption>가운데가 가장 많이 받고, 멀수록 적게 받습니다. 몫의 합은 언제나 1입니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>몫의 합을 1로 맞추지 않으면 어떻게 될까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>빛이 많아지니 더 예뻐집니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>한 번은 그렇지. 근데 매 장면 반복하면? 첫째 상자를 꺼 봐.</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>합계가 2.48이 돼요. 그만큼 밝아지니까 몇 번 반복하면 화면이 하얗게 날아가요.</div></div></div>
+  <div id="anim" data-hint="두 상자를 하나씩 꺼 보며 무엇이 달라지는지 보세요." data-alt="은은한 빛 번짐 — 가우시안 흐림 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?glow=1.2">3D 놀이터에서 이 값 바꿔 보기 →</a>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>안개 낀 밤에 가로등을 보면 등 주변이 둥글게 번져 보입니다. 가운데가 가장 밝고 바깥으로 옅어집니다.</p></div><div><h3>현장에서는</h3><p>스마트폰 인물 사진의 배경 흐림, 병원 CT 영상의 잡음 줄이기, 위성 사진 보정에 가우시안 흐림을 씁니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>놀이터의 빛 번짐(Three.js의 UnrealBloomPass)은 크기를 줄인 그림 여러 장을 흐려서 겹치는 방식입니다. 여기서는 한 번 흐리는 핵심만 보여 주었습니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch07_glow.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>np.exp(-x**2 / (2 * sigma**2))</code></td><td>가우시안 몫</td></tr><tr><td><code>w / w.sum()</code></td><td>몫의 합을 1로</td></tr><tr><td><code>np.where(img &gt; 0.5, img, 0)</code></td><td>밝은 점만 고르기</td></tr></table>
+    <pre class="code"><code># 7장 빛 번짐 — 밝은 부분만 골라 가우시안으로 흐리게 한 뒤 다시 더하기
+# 실행: python ch07_glow.py  →  ch07_glow.png
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib import font_manager as _fm                  # 한글 글꼴: 컴퓨터에 있는 것 하나 고르기
+_have = {f.name for f in _fm.fontManager.ttflist}
+plt.rcParams[&quot;font.family&quot;] = [n for n in (&quot;Malgun Gothic&quot;, &quot;AppleGothic&quot;, &quot;NanumGothic&quot;, &quot;Noto Sans CJK KR&quot;, &quot;Noto Sans KR&quot;) if n in _have][:1] or [&quot;sans-serif&quot;]
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def gaussian_weights(sigma, radius):
+    x = np.arange(-radius, radius + 1)
+    w = np.exp(-x**2 / (2 * sigma**2))
+    return w / w.sum()                                 # 나눠 주는 몫의 합을 1로 (안 하면 화면이 점점 밝아짐)
+
+w = gaussian_weights(1.0, 2)
+print(&quot;나누기 전:&quot;, np.round(np.exp(-np.arange(-2, 3)**2 / 2), 3), &quot; 합&quot;, round(np.exp(-np.arange(-2, 3)**2 / 2).sum(), 3))
+print(&quot;나눈 뒤  :&quot;, np.round(w, 3), &quot; 합&quot;, round(w.sum(), 3))
+
+def blur(img, sigma):                                  # 가로로 한 번, 세로로 한 번
+    r = int(3 * sigma); k = gaussian_weights(sigma, r)
+    pad = np.pad(img, r, mode=&quot;constant&quot;)
+    h = np.apply_along_axis(lambda row: np.convolve(row, k, mode=&quot;valid&quot;), 1, pad)
+    return np.apply_along_axis(lambda col: np.convolve(col, k, mode=&quot;valid&quot;), 0, h)
+
+rng = np.random.default_rng(3)
+img = np.zeros((120, 200))
+th = np.linspace(0.15, np.pi - 0.15, 60)              # 종 모양 테두리 점들
+for x, y in zip(100 + 70 * np.cos(th), 85 - 60 * np.sin(th)):
+    img[int(y), int(x)] = 1.0
+img += (rng.random(img.shape) &gt; 0.995) * 0.25          # 흐린 배경 점
+bright = np.where(img &gt; 0.5, img, 0)                   # ① 밝은 것만 고르기
+glow = blur(bright, 4) * 18                            # ② 흐리게 ③ 세기
+out = np.clip(img + glow, 0, 1)                        # ④ 원래 그림에 더하기
+
+fig, ax = plt.subplots(1, 3, figsize=(9, 2.6), dpi=110)
+for a, im, tt in zip(ax, (img, glow.clip(0, 1), out), (&quot;원래 점&quot;, &quot;밝은 점만 흐리게&quot;, &quot;더한 결과 (빛 번짐)&quot;)):
+    a.imshow(im, cmap=&quot;magma&quot;, vmin=0, vmax=1); a.set_title(tt); a.axis(&quot;off&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_glow.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">나누기 전: [0.135 0.607 1.    0.607 0.135]  합 2.484
+나눈 뒤  : [0.054 0.244 0.403 0.244 0.054]  합 1.0</div>
+  </div></details>
+  <figure class="result"><img src="img/py/ch07_glow.webp" alt="은은한 빛 번짐 — 가우시안 흐림 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch07_glow.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;밝은 점만 골라 가우시안으로 흐린 뒤 더하는&#x27; 빛 번짐 코드를 써 줘.
+- gaussian_weights(σ, 반지름): e^(−x²/(2σ²))를 만들고 합으로 나눠 합을 1로 맞춘다.
+- σ=1, 반지름 2일 때 나누기 전과 나눈 뒤의 값과 합계를 출력한다.
+- 120×200 검은 그림에 종 모양 호를 따라 밝은 점 60개, 흐린 배경 점을 조금 찍는다.
+- 밝기 0.5보다 큰 점만 골라 σ=4로 가로 한 번, 세로 한 번 흐리고, 18배 해서 원래 그림에 더한다.
+- 원래 그림, 흐린 것, 더한 결과를 나란히 그린다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>몫을 합으로 나누지 않으면 출력 합계가 2.484처럼 1보다 커집니다. 매 장면 반복하면 화면이 점점 밝아집니다.</li><li>밝은 점을 고르지 않고 그림 전체를 흐리면 배경까지 뿌옇게 됩니다(이 놀이터의 첫 화면이 그랬습니다).</li><li>2차원 가우시안을 한 번에 계산하면 느립니다. 가로 한 번, 세로 한 번으로 나눠도 결과가 같은지 확인해 보세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">AI가 낸 결과도 같은 숫자가 나오는지 위 '숫자로 한 번 해 보기'와 맞춰 보세요.</p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 1 ÷ 2.484 = 0.403입니다." data-wrong="가운데의 나누기 전 값 1을 합계 2.484로 나눠 보세요."><b>σ = 1, 반지름 2일 때 가운데 점이 받는 몫은? (나누기 전 합계 2.484)</b><div class="opts"><button class="opt" data-ok="0">1</button><button class="opt" data-ok="1">0.403</button><button class="opt" data-ok="0">0.244</button></div><div class="fb" aria-live="polite"></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>일곱 장을 모두 지나왔습니다. 놀이터로 가서 일곱 가지를 한꺼번에 바꿔 보세요.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch06.html"><small>← 앞 장</small>6장 원근</a><a class="next" href="playground.html"><small>마지막 →</small>3D 놀이터에서 모두 바꿔 보기</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>가우시안 흐림</dt><dd>가운데는 많이, 멀수록 적게 나눠 주는 흐림</dd><dt>정규화</dt><dd>몫의 합을 1로 맞춰 총량을 지키는 처리</dd><dt>빛 번짐(블룸)</dt><dd>밝은 부분만 골라 흐린 뒤 원래 그림에 더하는 효과</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6장 멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 · 해파리 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="해파리 40마리를 깊이에 따라 놓고, 멀수록 작게 보이게 합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6장 멀리 있는 해파리는 왜 작아 보일까 — 원근 투영">
+<meta property="og:description" content="해파리 40마리를 깊이에 따라 놓고, 멀수록 작게 보이게 합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/cover_jellyfish.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "멀리 있는 해파리는 왜 작아 보일까 — 원근 투영", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["원근 투영", "닮은 삼각형", "연무"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch06.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 구면좌표</a><a href="ch02.html">2 가장자리 빛</a><a href="ch03.html">3 박동</a><a href="ch04.html">4 헤엄</a><a href="ch05.html">5 촉수</a><a href="ch06.html" class=on>6 원근</a><a href="ch07.html">7 빛 번짐</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">해파리 수학 연구실 · 6장</div>
+<h1>멀리 있는 해파리는 왜 작아 보일까 — 원근 투영</h1>
+<figure class="hero"><img src="img/scene_04_swarm_play.webp" alt="벽만 한 수조 속 해파리 봇 여러 마리. 가까운 것은 크고 밝고, 먼 것은 작고 흐리다." width="1200" height="675"><figcaption>벽만 한 수조 속 해파리 봇 여러 마리. 가까운 것은 크고 밝고, 먼 것은 작고 흐리다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 해파리 40마리를 깊이에 따라 놓고, 멀수록 작게 보이게 합니다.</li><li><b>왜 중요한가:</b> 3D 공간의 점을 평평한 화면에 옮기는 규칙이 없으면 거리감이 사라집니다.</li><li><b>현장에서는:</b> 사진, 건축 투시도, 자율주행 카메라의 거리 추정이 모두 같은 원리입니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 구면좌표</span><i>→</i><span class="">2 가장자리 빛</span><i>→</i><span class="">3 박동</span><i>→</i><span class="">4 헤엄</span><i>→</i><span class="">5 촉수</span><i>→</i><span class="on">6 원근</span><i>→</i><span class="">7 빛 번짐</span></div>
+</div>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 같은 크기 해파리가 두 배 멀리 있으면 화면에서 얼마나 크게 보일까요?</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>반쯤…? 정확히 반인지는 모르겠어요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>정확히 반입니다. 오늘은 나눗셈 하나로 그 이유를 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 해파리 40마리는 3D 공간에 있지만 화면은 평평합니다. 깊이를 화면에 옮길 규칙이 필요합니다.</p>
+      <p><b>앞 방법의 한계</b> — 깊이를 무시하고 x, y만 쓰면 멀고 가까움이 사라져 모두 한 판에 붙은 것처럼 보입니다.</p>
+      <p><b>해법</b> — 화면 위 자리 = 옆 거리 ÷ 앞 거리. 멀수록 나누는 수가 커져 작게 보입니다. 흐려짐은 거리에 따라 따로 정합니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 창문에 대고 멀리 있는 산을 따라 그리면, 큰 산도 손톱만 하게 그려집니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> x ÷ z 하나로 정말 원근이 다 돼요?</div></div>
+      <p class="school">학교 수학으로 보면: 닮은 삼각형의 비, 반비례 y = 1/x</p>
+      <div class="formula">화면 위 자리 = x ÷ z,   흐림 계수 = 1.15 − 거리 ÷ 26 (0.18 ~ 1 사이)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>x</b></td><td>눈에서 옆으로 떨어진 거리</td></tr><tr><td><b>z</b></td><td>눈에서 앞으로 떨어진 거리 (0보다 커야 함)</td></tr><tr><td><b>÷ z</b></td><td>멀수록 작아짐 = 반비례</td></tr><tr><td><b>흐림 계수</b></td><td>원근과 별개로 정한 규칙. 멀수록 흐리게</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>옆 1, 앞 2 → 1 ÷ 2 = <b>0.5</b></li><li>옆 1, 앞 4 → 1 ÷ 4 = <b>0.25</b> (거리 2배 → 크기 절반)</li><li>거리 20의 흐림 계수 = 1.15 − 20 ÷ 26 = 1.15 − 0.769 = <b>0.38</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> 작아지는 건 나눗셈이고, 흐려지는 건 따로 정한 규칙이었네요. 둘을 헷갈리면 안 되겠어요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 260" role="img" aria-label="눈에서 뻗은 두 선이 화면을 지나 가까운 해파리와 먼 해파리에 닿는 그림. 같은 크기라도 먼 것은 화면에서 절반으로 보인다">
+<rect width="860" height="260" fill="#fff"/>
+<circle cx="50" cy="130" r="8" fill="#1b2430"/><text x="34" y="160" font-size="13" fill="#5b6878">눈</text>
+<line x1="150" y1="20" x2="150" y2="240" stroke="#2e9d6a" stroke-width="3"/><text x="132" y="16" font-size="12" fill="#2e9d6a">화면</text>
+<line x1="50" y1="130" x2="350" y2="70" stroke="#9bb7cc"/><line x1="50" y1="130" x2="350" y2="190" stroke="#9bb7cc"/>
+<line x1="350" y1="70" x2="350" y2="190" stroke="#2f7fb8" stroke-width="5"/><text x="330" y="212" font-size="12" fill="#2f7fb8">거리 2</text>
+<line x1="50" y1="130" x2="650" y2="70" stroke="#e2577f" stroke-opacity=".5"/><line x1="50" y1="130" x2="650" y2="190" stroke="#e2577f" stroke-opacity=".5"/>
+<line x1="650" y1="70" x2="650" y2="190" stroke="#2f7fb8" stroke-width="5" opacity=".45"/><text x="630" y="212" font-size="12" fill="#2f7fb8">거리 4</text>
+<line x1="156" y1="110" x2="156" y2="150" stroke="#2f7fb8" stroke-width="5"/>
+<line x1="164" y1="120" x2="164" y2="140" stroke="#e2577f" stroke-width="5"/>
+<text x="176" y="112" font-size="12" fill="#1b2430">화면에서: 0.5</text><text x="176" y="148" font-size="12" fill="#e2577f">화면에서: 0.25</text>
+<text x="420" y="250" font-size="12" fill="#5b6878">같은 크기라도 거리가 2배면 화면 크기는 절반</text>
+</svg><figcaption>닮은 삼각형: 화면 위 크기 ÷ 화면까지 거리 = 실제 크기 ÷ 해파리까지 거리.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>멀리 있는 해파리가 흐린 것도 x ÷ z 때문일까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>네! 나누면 작아지니까 흐려지는 것도 같은 이유입니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>정말 그래? &#x27;연무 켜기&#x27;를 꺼 봐. 작아지는데도 밝기는 그대로일걸.</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>꺼 보니 작아지기만 하고 밝기는 그대로예요. 흐려짐은 따로 넣은 규칙이었어요.</div></div></div>
+  <div id="anim" data-hint="멈춘 뒤 슬라이더로 거리를 직접 바꿔 보세요." data-alt="멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=40">3D 놀이터에서 이 값 바꿔 보기 →</a>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>기찻길 두 레일은 나란하지만, 멀리 갈수록 가까워져 한 점에서 만나는 것처럼 보입니다.</p></div><div><h3>현장에서는</h3><p>자율주행차와 주차 보조 카메라는 &#x27;알려진 크기의 물체가 화면에서 얼마나 작은가&#x27;로 거리를 거꾸로 추정합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>실제 카메라는 렌즈 화각(시야각)과 화면 크기도 곱합니다. 여기서는 그 상수를 빼고 &#x27;÷ 거리&#x27;만 남겼습니다. 흐림 계수 1.15, 26은 보기 좋게 정한 값이지 물리 측정값이 아닙니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch06_perspective.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>return x / z</code></td><td>원근 투영: 옆 거리 ÷ 앞 거리</td></tr><tr><td><code>if z &lt;= 0: raise</code></td><td>눈 뒤에 있는 점은 그리지 않음</td></tr><tr><td><code>np.clip(1.15 - dist / 26, 0.18, 1.0)</code></td><td>흐림 계수: 따로 정한 규칙</td></tr></table>
+    <pre class="code"><code># 6장 원근 — 화면 위 크기 = 실제 크기 ÷ 거리, 흐려짐은 따로 계산
+# 실행: python ch06_perspective.py  →  ch06_perspective.png
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib import font_manager as _fm                  # 한글 글꼴: 컴퓨터에 있는 것 하나 고르기
+_have = {f.name for f in _fm.fontManager.ttflist}
+plt.rcParams[&quot;font.family&quot;] = [n for n in (&quot;Malgun Gothic&quot;, &quot;AppleGothic&quot;, &quot;NanumGothic&quot;, &quot;Noto Sans CJK KR&quot;, &quot;Noto Sans KR&quot;) if n in _have][:1] or [&quot;sans-serif&quot;]
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def project(x, z):
+    &quot;&quot;&quot;눈에서 z만큼 떨어진 곳, 옆으로 x만큼 있는 점 → 화면 위 자리 (z는 0보다 커야 함)&quot;&quot;&quot;
+    if z &lt;= 0:
+        raise ValueError(&quot;눈 뒤(z≤0)에 있는 점은 화면에 그리지 않습니다&quot;)
+    return x / z
+
+def haze(dist):
+    &quot;&quot;&quot;멀수록 흐리게: 원근과는 별개로 정한 규칙 (놀이터 셰이더와 같은 식)&quot;&quot;&quot;
+    return np.clip(1.15 - dist / 26, 0.18, 1.0)
+
+for z in (2, 4, 8, 20):
+    print(f&quot;거리 {z:&gt;2} → 옆 1만큼인 점이 화면에서 {project(1, z):.3f}, 흐림 계수 {haze(z):.2f}&quot;)
+
+d = np.linspace(1, 30, 300)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+a1.plot(d, 1 / d, color=&quot;#2f7fb8&quot;, lw=2); a1.set_title(&quot;크기: 거리가 2배면 화면 크기는 절반 (원근 투영)&quot;)
+a1.set_xlabel(&quot;거리&quot;); a1.grid(alpha=.3)
+a2.plot(d, haze(d), color=&quot;#e0952f&quot;, lw=2); a2.set_title(&quot;밝기: 멀수록 흐리게 (거리별 연무, 따로 정한 규칙)&quot;)
+a2.set_xlabel(&quot;거리&quot;); a2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch06_perspective.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">거리  2 → 옆 1만큼인 점이 화면에서 0.500, 흐림 계수 1.00
+거리  4 → 옆 1만큼인 점이 화면에서 0.250, 흐림 계수 1.00
+거리  8 → 옆 1만큼인 점이 화면에서 0.125, 흐림 계수 0.84
+거리 20 → 옆 1만큼인 점이 화면에서 0.050, 흐림 계수 0.38</div>
+  </div></details>
+  <figure class="result"><img src="img/py/ch06_perspective.webp" alt="멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch06_perspective.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 원근 투영과 거리별 흐림을 비교하는 코드를 써 줘.
+- project(x, z) = x / z. z가 0 이하이면 &#x27;눈 뒤의 점&#x27;이라는 오류를 낸다.
+- haze(거리) = 1.15 − 거리/26을 0.18~1 사이로 자른 값. 원근 투영과는 별개의 규칙이라고 주석에 적는다.
+- 거리 2, 4, 8, 20일 때 project(1, 거리)와 haze(거리)를 출력한다.
+- 왼쪽에 거리 1~30에서 1/거리 곡선, 오른쪽에 흐림 계수 곡선을 그린다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>z가 0이거나 음수일 때 그대로 나누는 코드는, 눈 뒤에 있는 물체를 뒤집어 그리거나 무한대 값을 냅니다.</li><li>&#x27;멀수록 흐려지는 것도 원근 투영 때문&#x27;이라고 설명하면 틀린 것입니다. 흐려짐은 따로 정한 규칙(연무)입니다.</li><li>출력에서 거리 2 → 0.5, 4 → 0.25처럼 거리 2배에 크기 절반이 맞는지 확인하세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">AI가 낸 결과도 같은 숫자가 나오는지 위 '숫자로 한 번 해 보기'와 맞춰 보세요.</p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 1 ÷ 8 = 0.125입니다. 0.84는 거리 8의 흐림 계수예요." data-wrong="화면 위 자리는 옆 거리 ÷ 앞 거리예요. 1 ÷ 8을 계산해 보세요."><b>옆으로 1만큼, 앞으로 8만큼 떨어진 점은 화면에서 얼마에 놓일까요?</b><div class="opts"><button class="opt" data-ok="0">8</button><button class="opt" data-ok="1">0.125</button><button class="opt" data-ok="0">0.84</button></div><div class="fb" aria-live="polite"></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>작아짐은 나눗셈, 흐려짐은 따로 정한 규칙입니다. 다음 장에서는 마지막으로 은은한 빛 번짐을 더합니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch05.html"><small>← 앞 장</small>5장 촉수</a><a class="next" href="ch07.html"><small>다음 장 →</small>7장 빛 번짐</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>원근 투영</dt><dd>3D의 점을 x ÷ z로 평평한 화면에 옮기는 규칙</dd><dt>닮은 삼각형</dt><dd>모양이 같고 크기만 다른 삼각형. 대응하는 변의 비가 같음</dd><dt>연무</dt><dd>멀수록 흐리게 보이게 따로 정한 규칙</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

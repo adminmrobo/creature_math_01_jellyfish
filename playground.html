@@ -119,7 +119,9 @@ import { createView } from './js/jelly-render.js';
 
 const Q = new URLSearchParams(location.search);
 const capture = Q.has('capture');
-const swarm = new Swarm({}, { count: +(Q.get('n') || 1) });
+const preset = {};                                   // 주소로 값 미리 정하기: playground.html?drag=0.9&period=2
+for (const k of ['rings', 'fresnel', 'film', 'period', 'fast', 'slow', 'thrust', 'water', 'drag', 'glow']) if (Q.has(k) && isFinite(+Q.get(k))) preset[k] = +Q.get(k);
+const swarm = new Swarm(preset, { count: +(Q.get('n') || 1) });
 const view = createView(document.getElementById('stage'), swarm, { capture, pixelRatio: capture ? 1 : undefined });
 addEventListener('resize', view.resize);
 

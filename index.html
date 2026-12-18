@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>해파리 수학 연구실 · creature_math_01_jellyfish</title>
 <meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="해파리 수학 연구실">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/cover_jellyfish.webp">
 <meta name="description" content="숫자와 한글 자모로 만든 해파리 — 코드 한 줄마다 들어 있는 수학을 직접 바꿔 보며 확인하는 연구실 콘텐츠">
 <style>
   :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; }
@@ -54,6 +57,16 @@
 
   <p>이 해파리는 몸통이 숫자 0~9, 촉수가 한글 자음, 입팔이 모음으로 되어 있습니다. 1.5초마다 오므렸다 펴며 위로 헤엄치고, 촉수는 앞 점을 따라 흐느적거립니다. 이 움직임은 모두 몇 줄의 수학으로 계산됩니다. 놀이터에서 값을 바꾸면 그 수학이 어떻게 움직임을 바꾸는지 바로 볼 수 있습니다.</p>
 
+  <div class="three" style="border:1px solid var(--line);background:#f6f8fb;border-radius:14px;padding:18px 20px;margin:20px 0">
+    <h3 style="margin:0 0 8px;font-size:15px">처음 오신 분께 — 이 연구실을 3줄로</h3>
+    <ol style="margin:0;padding-left:20px">
+      <li><b>무엇을:</b> 숫자와 한글 자모로 만든 해파리가 헤엄치는 원리를 일곱 장으로 나눠 봅니다.</li>
+      <li><b>왜 중요한가:</b> 점 찍기, 밝기, 박동, 헤엄, 촉수, 원근, 빛 번짐 — 3D 화면을 만드는 기본 수학이 모두 들어 있습니다.</li>
+      <li><b>현장에서는:</b> 지도·카메라·게임·의료 영상·자율주행에서 같은 계산을 씁니다.</li>
+    </ol>
+    <p style="font-size:13px;color:var(--sub);margin:8px 0 0">코드와 수식을 몰라도 됩니다. 장마다 그림 → 움직이는 실험 → 숫자 한 번 → 파이썬 코드(접기) → 그 코드를 만드는 프롬프트 순서로 갑니다.</p>
+  </div>
+
   <h2>해파리 봇과 노는 연구실 식구</h2>
   <div class="cast">
     <figure><img src="img/scene_01_haru_pulse.webp" alt="하루가 큰 다이얼을 돌리자 해파리 봇이 위로 뛰어오르고 아래에 움직임 곡선이 남는 장면" loading="lazy">
@@ -66,24 +79,54 @@
       <figcaption><b>6장 원근 · 2장 가장자리 빛</b> — 가까운 해파리는 크고, 멀수록 작고 흐려집니다. 시아의 손전등이 몸통을 비춥니다.</figcaption></figure>
   </div>
 
+  <h2>등장인물</h2>
+  <table>
+    <tr><td><b>박사</b></td><td>연구실 책임자이자 친절한 선생님. 장마다 질문으로 문을 엽니다.</td></tr>
+    <tr><td><b>주판봇</b></td><td>계산은 빠르지만 성급하게 확신합니다. 'AI가 낸 결과'를 맡습니다.</td></tr>
+    <tr><td><b>초파리</b></td><td>의심이 많습니다. "이걸 눌러 봐"로 실험을 망가뜨려 원리를 드러냅니다.</td></tr>
+    <tr><td><b>하루 · 시아 · 모아</b></td><td>조수들. 수식이 낯선 분 대신 질문하고, 실험 결과를 보고합니다.</td></tr>
+  </table>
+
   <h2>실제 놀이터 화면</h2>
   <a class="shot" href="playground.html?n=40"><img src="img/preview_swarm.webp" alt="3D 놀이터에서 숫자와 자모로 만든 해파리 40마리가 헤엄치는 화면" loading="lazy"></a>
 
-  <h2>해파리 속 수학 일곱 가지</h2>
+  <h2 id="toc">목차 — 해파리 속 수학 일곱 가지</h2>
   <table>
-    <tr><th>장</th><th>무엇을 하나</th><th>수학</th><th>놀이터 속 이름</th></tr>
-    <tr><td>1</td><td>위에서 아래 36줄 × 둘레 128개 = 4,608개 점 자리</td><td>구면좌표</td><td><code>rings</code></td></tr>
-    <tr><td>2</td><td>가장자리일수록 밝게</td><td>내적, 거듭제곱</td><td><code>fresnel</code></td></tr>
-    <tr><td>3</td><td>1.5초마다 0.18초 만에 오므리고 천천히 펴기</td><td>나머지 연산, 지수 감쇠</td><td><code>period</code> <code>fast</code> <code>slow</code></td></tr>
-    <tr><td>4</td><td>오므릴 때 밀고, 1/30초마다 속도의 98%만 남기</td><td>감쇠 운동</td><td><code>thrust</code> <code>water</code></td></tr>
-    <tr><td>5</td><td>점 72개 촉수가 앞 점을 따라가기</td><td>베를레 적분, 거리 고정</td><td><code>drag</code></td></tr>
-    <tr><td>6</td><td>멀수록 작고 흐리게</td><td>원근 투영</td><td>해파리 수 버튼</td></tr>
-    <tr><td>7</td><td>은은한 빛 번짐</td><td>가우시안 흐림</td><td><code>glow</code></td></tr>
+    <tr><th>장</th><th>제목</th><th>핵심 개념</th></tr><tr><td>1</td><td><a href="ch01.html">점을 어디에 찍을까 — 구면좌표</a></td><td>구면좌표</td></tr><tr><td>2</td><td><a href="ch02.html">가장자리는 왜 더 빛날까 — 내적과 거듭제곱</a></td><td>내적</td></tr><tr><td>3</td><td><a href="ch03.html">1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠</a></td><td>나머지 연산</td></tr><tr><td>4</td><td><a href="ch04.html">오므리면 왜 위로 갈까 — 감쇠 운동</a></td><td>감쇠 운동</td></tr><tr><td>5</td><td><a href="ch05.html">촉수는 어떻게 흐느적거릴까 — 베를레 적분과 거리 고정</a></td><td>베를레 적분</td></tr><tr><td>6</td><td><a href="ch06.html">멀리 있는 해파리는 왜 작아 보일까 — 원근 투영</a></td><td>원근 투영</td></tr><tr><td>7</td><td><a href="ch07.html">은은한 빛 번짐 — 가우시안 흐림</a></td><td>가우시안 흐림</td></tr>
+    <tr><td>놀이터</td><td><a href="playground.html">3D 놀이터 — 일곱 가지를 한꺼번에 바꿔 보기</a></td><td>종합</td></tr>
   </table>
 
-  <div class="soon">박사·주판봇·초파리·하루가 일곱 장을 작은 숫자로 하나씩 풀어 주는 해설 페이지와, 코드 한 줄마다 해파리가 완성되는 3D 영상을 준비하고 있습니다.</div>
+  <section id="kg" style="margin-top:36px">
+    <h2>지식 색인</h2>
+    <dl style="display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:14px"><dt>구면좌표</dt><dd>각도 두 개(θ, φ)로 둥근 면 위의 자리를 정하는 방법 <a href="ch01.html">(1장)</a></dd>
+<dt>삼각함수</dt><dd>각도를 길이로 바꾸는 sin, cos <a href="ch01.html">(1장)</a></dd>
+<dt>점 구름</dt><dd>점을 많이 찍어 모양을 나타내는 방법 <a href="ch01.html">(1장)</a></dd>
+<dt>내적</dt><dd>두 화살표가 얼마나 같은 쪽을 보는지 재는 수 <a href="ch02.html">(2장)</a></dd>
+<dt>프레넬 효과</dt><dd>비스듬히 볼수록 표면이 더 밝게 보이는 현상 <a href="ch02.html">(2장)</a></dd>
+<dt>거듭제곱</dt><dd>같은 수를 여러 번 곱하기. 지수가 클수록 변화가 끝에 몰림 <a href="ch02.html">(2장)</a></dd>
+<dt>나머지 연산</dt><dd>나누고 남은 수. 되풀이되는 움직임을 만들 때 씀 <a href="ch03.html">(3장)</a></dd>
+<dt>주기 함수</dt><dd>일정한 시간마다 같은 값이 되풀이되는 함수 <a href="ch03.html">(3장)</a></dd>
+<dt>지수 감쇠</dt><dd>남은 양이 일정 비율씩 줄어드는 변화 <a href="ch03.html">(3장)</a></dd>
+<dt>감쇠 운동</dt><dd>미는 힘과 깎는 힘이 함께 있는 움직임 <a href="ch04.html">(4장)</a></dd>
+<dt>등비수열</dt><dd>같은 비율을 계속 곱해 만든 수의 줄 <a href="ch04.html">(4장)</a></dd>
+<dt>고정 간격 계산</dt><dd>1/30초처럼 정해진 간격으로 한 단계씩 계산하는 방법 <a href="ch04.html">(4장)</a></dd>
+<dt>베를레 적분</dt><dd>지난 자리와 지금 자리의 차이로 다음 자리를 정하는 방법 <a href="ch05.html">(5장)</a></dd>
+<dt>거리 고정</dt><dd>이웃 점 사이 거리를 매 장면 원래대로 되돌리는 처리 <a href="ch05.html">(5장)</a></dd>
+<dt>속도 보정</dt><dd>거리를 맞추느라 생긴 가짜 속도를 지우는 처리 <a href="ch05.html">(5장)</a></dd>
+<dt>원근 투영</dt><dd>3D의 점을 x ÷ z로 평평한 화면에 옮기는 규칙 <a href="ch06.html">(6장)</a></dd>
+<dt>닮은 삼각형</dt><dd>모양이 같고 크기만 다른 삼각형. 대응하는 변의 비가 같음 <a href="ch06.html">(6장)</a></dd>
+<dt>연무</dt><dd>멀수록 흐리게 보이게 따로 정한 규칙 <a href="ch06.html">(6장)</a></dd>
+<dt>가우시안 흐림</dt><dd>가운데는 많이, 멀수록 적게 나눠 주는 흐림 <a href="ch07.html">(7장)</a></dd>
+<dt>정규화</dt><dd>몫의 합을 1로 맞춰 총량을 지키는 처리 <a href="ch07.html">(7장)</a></dd>
+<dt>빛 번짐(블룸)</dt><dd>밝은 부분만 골라 흐린 뒤 원래 그림에 더하는 효과 <a href="ch07.html">(7장)</a></dd></dl>
+  </section>
+  <section id="export" style="margin-top:28px">
+    <h2>꾸러미 (온톨로지·서지)</h2>
+    <p style="font-size:14px">장·개념·관계(앞 장 → 다음 장, 박동 → 헤엄 → 촉수 등)와 참고 문헌을 JSON 하나로 묶었습니다. <a href="data/ontology.json" download>ontology.json 받기</a></p>
+  </section>
 
   <footer>
+    글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표<br>
     creature_math_01_jellyfish · 엔진 <a href="js/jelly-core.js">jelly-core.js</a> · 그리기 Three.js (MIT)
   </footer>
 </main>

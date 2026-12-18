@@ -1,0 +1,347 @@
+{
+ "series": "해파리 수학 연구실 (creature_math_01_jellyfish)",
+ "author": "안상선",
+ "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/",
+ "language": "ko",
+ "nodes": [
+  {
+   "id": "ch01",
+   "type": "Chapter",
+   "label": "1장 점을 어디에 찍을까 — 구면좌표",
+   "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch01.html"
+  },
+  {
+   "id": "구면좌표",
+   "type": "Concept",
+   "label": "구면좌표",
+   "definition": "각도 두 개(θ, φ)로 둥근 면 위의 자리를 정하는 방법"
+  },
+  {
+   "id": "삼각함수",
+   "type": "Concept",
+   "label": "삼각함수",
+   "definition": "각도를 길이로 바꾸는 sin, cos"
+  },
+  {
+   "id": "점 구름",
+   "type": "Concept",
+   "label": "점 구름",
+   "definition": "점을 많이 찍어 모양을 나타내는 방법"
+  },
+  {
+   "id": "ch02",
+   "type": "Chapter",
+   "label": "2장 가장자리는 왜 더 빛날까 — 내적과 거듭제곱",
+   "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch02.html"
+  },
+  {
+   "id": "내적",
+   "type": "Concept",
+   "label": "내적",
+   "definition": "두 화살표가 얼마나 같은 쪽을 보는지 재는 수"
+  },
+  {
+   "id": "프레넬 효과",
+   "type": "Concept",
+   "label": "프레넬 효과",
+   "definition": "비스듬히 볼수록 표면이 더 밝게 보이는 현상"
+  },
+  {
+   "id": "거듭제곱",
+   "type": "Concept",
+   "label": "거듭제곱",
+   "definition": "같은 수를 여러 번 곱하기. 지수가 클수록 변화가 끝에 몰림"
+  },
+  {
+   "id": "ch03",
+   "type": "Chapter",
+   "label": "3장 1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠",
+   "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch03.html"
+  },
+  {
+   "id": "나머지 연산",
+   "type": "Concept",
+   "label": "나머지 연산",
+   "definition": "나누고 남은 수. 되풀이되는 움직임을 만들 때 씀"
+  },
+  {
+   "id": "주기 함수",
+   "type": "Concept",
+   "label": "주기 함수",
+   "definition": "일정한 시간마다 같은 값이 되풀이되는 함수"
+  },
+  {
+   "id": "지수 감쇠",
+   "type": "Concept",
+   "label": "지수 감쇠",
+   "definition": "남은 양이 일정 비율씩 줄어드는 변화"
+  },
+  {
+   "id": "ch04",
+   "type": "Chapter",
+   "label": "4장 오므리면 왜 위로 갈까 — 감쇠 운동",
+   "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch04.html"
+  },
+  {
+   "id": "감쇠 운동",
+   "type": "Concept",
+   "label": "감쇠 운동",
+   "definition": "미는 힘과 깎는 힘이 함께 있는 움직임"
+  },
+  {
+   "id": "등비수열",
+   "type": "Concept",
+   "label": "등비수열",
+   "definition": "같은 비율을 계속 곱해 만든 수의 줄"
+  },
+  {
+   "id": "고정 간격 계산",
+   "type": "Concept",
+   "label": "고정 간격 계산",
+   "definition": "1/30초처럼 정해진 간격으로 한 단계씩 계산하는 방법"
+  },
+  {
+   "id": "ch05",
+   "type": "Chapter",
+   "label": "5장 촉수는 어떻게 흐느적거릴까 — 베를레 적분과 거리 고정",
+   "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch05.html"
+  },
+  {
+   "id": "베를레 적분",
+   "type": "Concept",
+   "label": "베를레 적분",
+   "definition": "지난 자리와 지금 자리의 차이로 다음 자리를 정하는 방법"
+  },
+  {
+   "id": "거리 고정",
+   "type": "Concept",
+   "label": "거리 고정",
+   "definition": "이웃 점 사이 거리를 매 장면 원래대로 되돌리는 처리"
+  },
+  {
+   "id": "속도 보정",
+   "type": "Concept",
+   "label": "속도 보정",
+   "definition": "거리를 맞추느라 생긴 가짜 속도를 지우는 처리"
+  },
+  {
+   "id": "ch06",
+   "type": "Chapter",
+   "label": "6장 멀리 있는 해파리는 왜 작아 보일까 — 원근 투영",
+   "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch06.html"
+  },
+  {
+   "id": "원근 투영",
+   "type": "Concept",
+   "label": "원근 투영",
+   "definition": "3D의 점을 x ÷ z로 평평한 화면에 옮기는 규칙"
+  },
+  {
+   "id": "닮은 삼각형",
+   "type": "Concept",
+   "label": "닮은 삼각형",
+   "definition": "모양이 같고 크기만 다른 삼각형. 대응하는 변의 비가 같음"
+  },
+  {
+   "id": "연무",
+   "type": "Concept",
+   "label": "연무",
+   "definition": "멀수록 흐리게 보이게 따로 정한 규칙"
+  },
+  {
+   "id": "ch07",
+   "type": "Chapter",
+   "label": "7장 은은한 빛 번짐 — 가우시안 흐림",
+   "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch07.html"
+  },
+  {
+   "id": "가우시안 흐림",
+   "type": "Concept",
+   "label": "가우시안 흐림",
+   "definition": "가운데는 많이, 멀수록 적게 나눠 주는 흐림"
+  },
+  {
+   "id": "정규화",
+   "type": "Concept",
+   "label": "정규화",
+   "definition": "몫의 합을 1로 맞춰 총량을 지키는 처리"
+  },
+  {
+   "id": "빛 번짐(블룸)",
+   "type": "Concept",
+   "label": "빛 번짐(블룸)",
+   "definition": "밝은 부분만 골라 흐린 뒤 원래 그림에 더하는 효과"
+  }
+ ],
+ "edges": [
+  {
+   "from": "ch01",
+   "to": "구면좌표",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "삼각함수",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "점 구름",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "내적",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "프레넬 효과",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "거듭제곱",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "ch02",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch03",
+   "to": "나머지 연산",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "주기 함수",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "지수 감쇠",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "ch03",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch04",
+   "to": "감쇠 운동",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "등비수열",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "고정 간격 계산",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "ch04",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch05",
+   "to": "베를레 적분",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "거리 고정",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "속도 보정",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "ch05",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch06",
+   "to": "원근 투영",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "닮은 삼각형",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "연무",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "ch06",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch07",
+   "to": "가우시안 흐림",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch07",
+   "to": "정규화",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch07",
+   "to": "빛 번짐(블룸)",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "ch07",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "주기 함수",
+   "to": "감쇠 운동",
+   "rel": "drives"
+  },
+  {
+   "from": "감쇠 운동",
+   "to": "베를레 적분",
+   "rel": "drives"
+  },
+  {
+   "from": "구면좌표",
+   "to": "내적",
+   "rel": "providesNormalFor"
+  },
+  {
+   "from": "원근 투영",
+   "to": "연무",
+   "rel": "distinctFrom"
+  }
+ ],
+ "bibliography": [
+  {
+   "title": "Computer \"Experiments\" on Classical Fluids. I. Thermodynamical Properties of Lennard-Jones Molecules",
+   "note": "Verlet, L. (1967), Physical Review 159, 98–103 — 베를레 적분"
+  },
+  {
+   "title": "Three.js UnrealBloomPass",
+   "note": "빛 번짐 구현, MIT License"
+  },
+  {
+   "title": "영감",
+   "note": "volkhv glyphs 크리에이티브 코딩 영상(점으로 된 해파리). 원리만 참고, 코드·디자인은 새로 작성"
+  }
+ ]
+}

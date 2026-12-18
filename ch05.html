@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5장 촉수는 어떻게 흐느적거릴까 — 베를레 적분과 거리 고정 · 해파리 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="점 72개가 줄줄이 이어진 촉수가 몸통을 따라 흐느적거리게 만듭니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5장 촉수는 어떻게 흐느적거릴까 — 베를레 적분과 거리 고정">
+<meta property="og:description" content="점 72개가 줄줄이 이어진 촉수가 몸통을 따라 흐느적거리게 만듭니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/cover_jellyfish.webp">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "촉수는 어떻게 흐느적거릴까 — 베를레 적분과 거리 고정", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["베를레 적분", "거리 고정", "속도 보정"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch05.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 구면좌표</a><a href="ch02.html">2 가장자리 빛</a><a href="ch03.html">3 박동</a><a href="ch04.html">4 헤엄</a><a href="ch05.html" class=on>5 촉수</a><a href="ch06.html">6 원근</a><a href="ch07.html">7 빛 번짐</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">해파리 수학 연구실 · 5장</div>
+<h1>촉수는 어떻게 흐느적거릴까 — 베를레 적분과 거리 고정</h1>
+<figure class="hero"><img src="img/scene_02_moa_tentacles.webp" alt="모아가 해파리 봇의 촉수 한 가닥을 손바닥에 올리고, 구슬을 손끝으로 하나씩 세어 본다." width="1200" height="675"><figcaption>모아가 해파리 봇의 촉수 한 가닥을 손바닥에 올리고, 구슬을 손끝으로 하나씩 세어 본다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 점 72개가 줄줄이 이어진 촉수가 몸통을 따라 흐느적거리게 만듭니다.</li><li><b>왜 중요한가:</b> 점마다 속도를 따로 기억하지 않고 &#x27;지난 자리&#x27;만으로 움직임을 이어 가는 방법이라 간단하고 빠릅니다.</li><li><b>현장에서는:</b> 게임 캐릭터의 머리카락·망토, 로봇 팔 케이블, 다리 위 케이블의 흔들림 계산에 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 구면좌표</span><i>→</i><span class="">2 가장자리 빛</span><i>→</i><span class="">3 박동</span><i>→</i><span class="">4 헤엄</span><i>→</i><span class="on">5 촉수</span><i>→</i><span class="">6 원근</span><i>→</i><span class="">7 빛 번짐</span></div>
+</div>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 촉수 구슬 하나가 다음 순간 어디로 갈지 알려면 무엇이 필요할까요?</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>지금 어디 있는지랑… 방금 어디 있었는지요? 그러면 어느 쪽으로 가는 중인지 알 수 있잖아요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>정확해요. 그 두 자리만으로 계산하는 방법이 오늘의 주인공입니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 촉수 점 72개가 각자 움직이면서도 서로 끊어지지 않고, 몸통을 따라와야 합니다.</p>
+      <p><b>앞 방법의 한계</b> — 점마다 속도를 따로 계산하면 작은 오차가 쌓여 촉수가 늘어나거나 끊어집니다.</p>
+      <p><b>해법</b> — ① 지난 자리와 지금 자리의 차이로 다음 자리를 정하고(베를레 적분) ② 바로 앞 점과의 거리를 원래대로 되돌립니다(거리 고정).</p>
+      <div class="easy"><b>쉽게 말하면</b> 줄넘기 줄의 한쪽 끝을 흔들면, 줄의 각 부분이 앞부분을 따라 차례로 출렁입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> &#x27;베를레&#x27;는 사람 이름이에요? 식이 어떻게 생겼어요?</div></div>
+      <p class="school">학교 수학으로 보면: 계차수열 (다음 값 = 지금 값 + 차이)</p>
+      <div class="formula">새 자리 = 지금 + (지금 − 지난) × 0.985 + 아래로 당김,   그다음 앞 점과의 거리를 0.044로 되돌림</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>베를레</b></td><td>이 방법을 쓴 물리학자 이름 (Verlet)</td></tr><tr><td><b>지금 − 지난</b></td><td>한 장면 동안 움직인 거리 = 속도 대신 쓰는 값</td></tr><tr><td><b>0.985</b></td><td>움직임이 남는 비율 (물의 저항)</td></tr><tr><td><b>0.044</b></td><td>점 사이 거리 = 촉수 길이 3.2 ÷ 72</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>지금 높이 −1.00, 지난 높이 −0.98 → 움직인 거리 −0.02</li><li>−0.02 × 0.985 = −0.0197</li><li>아래로 당김 = 5 × (1/30)² = 0.0056</li><li>새 높이 = −1.00 − 0.0197 − 0.0056 = <b>−1.0253</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> 속도를 따로 안 들고 다녀도, 두 자리의 차이가 속도 역할을 하는 거네요!</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 260" role="img" aria-label="점 세 개짜리 사슬에서 흐린 지난 자리, 진한 지금 자리, 점선 새 자리를 보여 주고, 새 자리를 앞 점과의 거리에 맞게 당겨 오는 그림">
+<rect width="860" height="260" fill="#fff"/>
+<circle cx="120" cy="60" r="10" fill="#1b2430"/><text x="138" y="64" font-size="13" fill="#5b6878">몸통에 붙은 점</text>
+<line x1="120" y1="60" x2="150" y2="130" stroke="#8a6fd1" stroke-width="3"/>
+<circle cx="150" cy="130" r="9" fill="#8a6fd1"/>
+<circle cx="130" cy="118" r="8" fill="#8a6fd1" opacity=".25"/><text x="70" y="112" font-size="12" fill="#5b6878">지난 자리</text>
+<circle cx="172" cy="148" r="8" fill="none" stroke="#e2577f" stroke-width="2" stroke-dasharray="3 3"/><text x="186" y="152" font-size="12" fill="#e2577f">① 새 자리 = 지금 + (지금 − 지난) × 0.985</text>
+<line x1="150" y1="130" x2="180" y2="200" stroke="#8a6fd1" stroke-width="3"/>
+<circle cx="180" cy="200" r="9" fill="#8a6fd1"/>
+<line x1="480" y1="60" x2="520" y2="140" stroke="#c9d3dd" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="480" cy="60" r="9" fill="#1b2430"/>
+<circle cx="540" cy="180" r="8" fill="none" stroke="#e2577f" stroke-width="2" stroke-dasharray="3 3"/>
+<circle cx="514" cy="128" r="9" fill="#8a6fd1"/>
+<path d="M538 176 L518 136" stroke="#e0952f" stroke-width="2.5"/>
+<text x="560" y="150" font-size="12" fill="#e0952f">② 앞 점과의 거리를 0.044로 되돌림</text>
+<text x="560" y="172" font-size="12" fill="#2f7fb8">③ 끌려간 만큼의 90%는 '지난 자리'도 함께 옮김</text>
+<text x="480" y="232" font-size="12" fill="#5b6878">③이 없으면 끌려간 거리가 속도로 쌓여 촉수가 튑니다</text>
+</svg><figcaption>① 관성으로 가 보고 ② 거리를 맞추고 ③ 맞추느라 생긴 가짜 속도를 지웁니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>③ 보정은 교과서의 베를레 적분에는 없는 단계예요. 빼면 어떻게 될까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>교과서에 없으니 필요 없는 단계입니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>우리 해파리도 처음엔 촉수가 1초 만에 머리 위로 튀었잖아. &#x27;보정 켜기&#x27;를 꺼 봐.</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>꺼 보니 끝점이 몸통 위로 자꾸 튀어 올라요. 켜면 얌전히 늘어져요.</div></div></div>
+  <div id="anim" data-hint="흰 점을 손가락이나 마우스로 끌어서 촉수를 흔들어 보세요." data-alt="촉수는 어떻게 흐느적거릴까 — 베를레 적분과 거리 고정 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?drag=0.985">3D 놀이터에서 이 값 바꿔 보기 →</a>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>기차 객차는 앞 객차를 따라가지만, 연결 고리 길이는 늘 같습니다. 촉수 점도 앞 점과의 거리를 지킵니다.</p></div><div><h3>현장에서는</h3><p>게임·애니메이션의 머리카락, 옷자락, 밧줄, 산업용 로봇 팔에 늘어진 케이블 모의 실험에 같은 방법을 씁니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>이 촉수는 순수한 베를레 적분이 아니라, 거리를 맞추느라 끌려간 거리의 90%를 &#x27;지난 자리&#x27;에도 반영하는 보정을 섞었습니다. 덕분에 튀지 않지만, 출렁임은 실제보다 빨리 잦아듭니다. 또 물속 촉수는 물살과 서로 부딪힘도 받는데 여기서는 뺐습니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch05_tentacle.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>P[k] = now + (now - Q[k]) * DRAG</code></td><td>① 베를레: 지난 자리와의 차이로 다음 자리</td></tr><tr><td><code>d * SEG / np.linalg.norm(d)</code></td><td>② 앞 점과의 거리를 SEG로 맞추기</td></tr><tr><td><code>Q[k] += (new - P[k]) * correction</code></td><td>③ 보정: 끌려간 만큼 지난 자리도 옮기기</td></tr></table>
+    <pre class="code"><code># 5장 촉수 — 베를레 적분 + 앞 점과의 거리 고정 (+ 속도 보정)
+# 실행: python ch05_tentacle.py  →  ch05_tentacle.png
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib import font_manager as _fm                  # 한글 글꼴: 컴퓨터에 있는 것 하나 고르기
+_have = {f.name for f in _fm.fontManager.ttflist}
+plt.rcParams[&quot;font.family&quot;] = [n for n in (&quot;Malgun Gothic&quot;, &quot;AppleGothic&quot;, &quot;NanumGothic&quot;, &quot;Noto Sans CJK KR&quot;, &quot;Noto Sans KR&quot;) if n in _have][:1] or [&quot;sans-serif&quot;]
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+N, LENGTH, DRAG, GRAV = 72, 3.2, 0.985, 5.0
+SEG, DT = LENGTH / N, 1 / 30
+
+def run(correction, seconds=8):
+    &quot;&quot;&quot;correction: 거리를 맞추려고 끌려간 만큼을 &#x27;지난 자리&#x27;에도 얼마나 반영할지 (0 = 반영 안 함)&quot;&quot;&quot;
+    P = np.zeros((N, 2)); P[:, 1] = -np.arange(N) * SEG     # (가로, 높이), 처음엔 곧게 늘어뜨림
+    Q = P.copy()                                              # 지난 자리
+    tips = []
+    for i in range(int(seconds / DT)):
+        t = i * DT
+        anchor = np.array([0.6 * np.sin(2 * np.pi * t / 1.5), 0.25 * np.sin(2 * np.pi * t / 1.5) ** 2])  # 몸통 테두리가 흔들림
+        P[0] = anchor
+        for k in range(1, N):                                 # ① 베를레: 새 = 지금 + (지금 − 지난) × 0.985 + 당김
+            now = P[k].copy()
+            P[k] = now + (now - Q[k]) * DRAG + np.array([0, -GRAV * DT * DT])
+            Q[k] = now
+        for k in range(1, N):                                 # ② 앞 점과의 거리를 SEG로 되돌림
+            d = P[k] - P[k - 1]
+            new = P[k - 1] + d * SEG / np.linalg.norm(d)
+            Q[k] += (new - P[k]) * correction                 # ③ 보정: 끌려간 만큼 속도가 붙지 않게
+            P[k] = new
+        tips.append(P[-1, 1] - P[0, 1])
+    return np.arange(len(tips)) * DT, np.array(tips), P
+
+# 숫자로 한 번: 점 하나의 한 장면
+now, prev = -1.00, -0.98
+new = now + (now - prev) * DRAG - GRAV * DT * DT
+print(f&quot;지금 {now}, 지난 {prev} → 움직임 {(now-prev):.2f} × 0.985 = {(now-prev)*DRAG:.4f}, 당김 {-GRAV*DT*DT:.4f} → 새 자리 {new:.4f}&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 4), dpi=110)
+for c, col, lab in ((0.0, &quot;#e2577f&quot;, &quot;보정 없음&quot;), (0.9, &quot;#2f7fb8&quot;, &quot;보정 90%&quot;)):
+    t, tip, P = run(c)
+    print(lab, &quot;→ 끝점 높이(몸통 기준) 최고:&quot;, round(tip[30:].max(), 2), &quot; 평균:&quot;, round(tip[30:].mean(), 2))
+    a1.plot(t, tip, color=col, label=lab)
+    a2.plot(P[:, 0], P[:, 1] - P[0, 1], color=col, marker=&quot;o&quot;, ms=2, lw=1, label=lab)
+a1.axhline(0, color=&quot;k&quot;, lw=.8); a1.set_title(&quot;촉수 끝 높이 (0보다 크면 몸통 위로 튐)&quot;); a1.set_xlabel(&quot;시각 (초)&quot;); a1.legend(); a1.grid(alpha=.3)
+a2.set_title(&quot;8초 뒤 촉수 모양&quot;); a2.set_aspect(&quot;equal&quot;); a2.legend(); a2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch05_tentacle.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">지금 -1.0, 지난 -0.98 → 움직임 -0.02 × 0.985 = -0.0197, 당김 -0.0056 → 새 자리 -1.0253
+보정 없음 → 끝점 높이(몸통 기준) 최고: 2.43  평균: -0.06
+보정 90% → 끝점 높이(몸통 기준) 최고: -0.85  평균: -1.2</div>
+  </div></details>
+  <figure class="result"><img src="img/py/ch05_tentacle.webp" alt="촉수는 어떻게 흐느적거릴까 — 베를레 적분과 거리 고정 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch05_tentacle.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 2차원 촉수(점 72개 사슬)를 계산하는 코드를 써 줘.
+- 촉수 길이 3.2, 점 사이 거리 3.2/72. 한 장면은 1/30초, 8초 동안 계산한다.
+- 맨 윗점은 몸통 테두리에 붙어 있고, 1.5초 주기로 좌우 0.6만큼 흔들린다.
+- 나머지 점은 베를레 적분으로 움직인다: 새 자리 = 지금 + (지금 − 지난) × 0.985 + (0, −5 × (1/30)²).
+- 그다음 위에서부터 차례로, 앞 점과의 거리를 3.2/72로 되돌린다.
+- 거리를 되돌리며 옮긴 만큼에 &#x27;보정 비율&#x27;을 곱해 지난 자리에도 더한다.
+- 보정 비율 0(보정 없음)과 0.9를 비교한다. 왼쪽에 시간에 따른 끝점 높이(몸통 기준), 오른쪽에 8초 뒤 촉수 모양을 그린다.
+- 두 경우의 끝점 높이 최고값과 평균을 출력한다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>보정(③)을 빼먹은 코드가 자주 나옵니다. 출력에서 &#x27;보정 없음&#x27;의 끝점 최고값이 0보다 크면(몸통 위로 튐) 보정이 필요하다는 뜻입니다.</li><li>거리를 되돌릴 때 앞 점과 뒷점을 반씩 옮기는 방식이면 맨 윗점이 몸통에서 떨어질 수 있습니다. 맨 윗점은 늘 몸통에 붙어 있어야 합니다.</li><li>&#x27;이것이 베를레 적분 그대로&#x27;라고 설명하면 틀린 것입니다. 보정을 섞은 변형이라고 밝혀야 합니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">AI가 낸 결과도 같은 숫자가 나오는지 위 '숫자로 한 번 해 보기'와 맞춰 보세요.</p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. −1.00 + (−0.02 × 0.985) = −1.0197입니다." data-wrong="움직인 거리 −0.02에 0.985를 곱해 지금 자리에 더해 보세요."><b>지금 높이 −1.00, 지난 높이 −0.98, 남는 비율 0.985일 때 (당김은 빼고) 다음 높이는?</b><div class="opts"><button class="opt" data-ok="0">−0.98</button><button class="opt" data-ok="1">−1.0197</button><button class="opt" data-ok="0">−1.02</button></div><div class="fb" aria-live="polite"></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>두 자리의 차이가 속도를 대신하고, 거리 고정이 촉수를 이어 줍니다. 다음 장에서는 해파리 여러 마리를 깊이에 따라 배치합니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch04.html"><small>← 앞 장</small>4장 헤엄</a><a class="next" href="ch06.html"><small>다음 장 →</small>6장 원근</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>베를레 적분</dt><dd>지난 자리와 지금 자리의 차이로 다음 자리를 정하는 방법</dd><dt>거리 고정</dt><dd>이웃 점 사이 거리를 매 장면 원래대로 되돌리는 처리</dd><dt>속도 보정</dt><dd>거리를 맞추느라 생긴 가짜 속도를 지우는 처리</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>
