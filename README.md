@@ -4,7 +4,7 @@
 
 글 · 안상선 ((주)M-Robo 대표) · Ahn Sangsun
 
-![40마리 군무](img/preview_swarm.webp)
+![연구실 식구 표지](img/cover_jellyfish.webp)
 
 ## 지금 들어 있는 것 (1단계)
 
@@ -48,3 +48,7 @@ python3 -m http.server 8000
 4. 검토 후 GitHub Pages 공개
 
 영감: 크리에이티브 코딩 영상 한 편(점으로 된 해파리가 코드 한 줄마다 완성되는 구성). 원리만 참고했고, 코드·디자인은 이 저장소에서 새로 만들었습니다.
+
+## 그림
+
+`img/`의 표지와 장면 그림 4장은 GPT 이미지 API로 만들었습니다(요청 목록 `img/jobs/gpt_jobs_r1.jsonl`, 해파리 봇 설정 시트 `img/refs/ref_jellybot_sheet.png`). 연구실 공통 수위 기준을 따랐습니다.

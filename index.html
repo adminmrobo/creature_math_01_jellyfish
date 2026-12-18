@@ -26,6 +26,14 @@
   th { color:var(--sub); font-weight:600; font-size:13px; }
   code { font-size:12.5px; background:#f3f6f9; padding:1px 5px; border-radius:4px; }
   .soon { margin-top:28px; padding:14px 16px; border:1px dashed var(--line); border-radius:12px; color:var(--sub); font-size:14px; }
+  .cast { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  @media (max-width:640px){ .cast { grid-template-columns:1fr; } }
+  .cast figure { margin:0; }
+  .cast img { width:100%; display:block; border-radius:12px; border:1px solid var(--line); }
+  .cast figcaption { font-size:13px; color:var(--sub); margin-top:6px; line-height:1.5; }
+  .cast figcaption b { color:var(--ink); }
+  .shot { margin-top:14px; }
+  .shot img { width:100%; border-radius:12px; display:block; }
   footer { margin-top:36px; font-size:12px; color:var(--sub); }
   footer a { color:var(--accent); }
 </style>
@@ -36,7 +44,7 @@
   <h1>해파리 수학 연구실</h1>
   <p class="by">글 · 안상선 ((주)M-Robo 대표)</p>
 
-  <a class="hero" href="playground.html"><img src="img/preview_swarm.webp" alt="숫자와 자모로 만든 해파리 40마리가 바다 속을 헤엄치는 장면"></a>
+  <a class="hero" href="playground.html"><img src="img/cover_jellyfish.webp" alt="연구실 식구 픽셀 표지: 하얀 연구실 가운데 둥근 수조 속 해파리 봇. 하루는 다이얼을 돌리고, 시아는 돋보기로 들여다보고, 모아는 웃으며 가리키고, 박사가 수조를 가리키며, 주판봇은 주판을 들고, 초파리는 촉수에 엉켜 있다"></a>
 
   <div class="cta">
     <a class="main" href="playground.html">3D 놀이터 열기</a>
@@ -45,6 +53,21 @@
   </div>
 
   <p>이 해파리는 몸통이 숫자 0~9, 촉수가 한글 자음, 입팔이 모음으로 되어 있습니다. 1.5초마다 오므렸다 펴며 위로 헤엄치고, 촉수는 앞 점을 따라 흐느적거립니다. 이 움직임은 모두 몇 줄의 수학으로 계산됩니다. 놀이터에서 값을 바꾸면 그 수학이 어떻게 움직임을 바꾸는지 바로 볼 수 있습니다.</p>
+
+  <h2>해파리 봇과 노는 연구실 식구</h2>
+  <div class="cast">
+    <figure><img src="img/scene_01_haru_pulse.webp" alt="하루가 큰 다이얼을 돌리자 해파리 봇이 위로 뛰어오르고 아래에 움직임 곡선이 남는 장면" loading="lazy">
+      <figcaption><b>3·4장 박동과 헤엄</b> — 하루가 다이얼을 돌리자 해파리 봇이 위로 튀어 오릅니다. 오므리는 짧은 순간에 미는 힘이 생깁니다.</figcaption></figure>
+    <figure><img src="img/scene_02_moa_tentacles.webp" alt="모아가 해파리 봇의 촉수 한 가닥을 손바닥에 올리고 구슬을 손끝으로 세어 보는 장면" loading="lazy">
+      <figcaption><b>5장 촉수</b> — 모아가 촉수 구슬을 하나씩 세어 봅니다. 구슬마다 바로 앞 구슬을 따라갑니다.</figcaption></figure>
+    <figure><img src="img/scene_03_sia_magnifier.webp" alt="시아가 돋보기로 해파리 봇 몸통을 들여다보니 빛나는 점들이 가로줄과 세로줄로 가지런히 놓여 있는 장면" loading="lazy">
+      <figcaption><b>1장 구면좌표</b> — 시아의 돋보기 속에서 점들이 지구본의 위도·경도선처럼 줄지어 있습니다. 위에서 몇 번째 줄, 둘레 몇 번째 자리, 두 숫자면 점 하나가 정해집니다.</figcaption></figure>
+    <figure><img src="img/scene_04_swarm_play.webp" alt="벽만 한 수조 속 해파리 봇 여러 마리 앞에서 하루는 손을 뻗고 모아는 손을 흔들고 시아는 손전등을 비추는 장면. 가까운 해파리는 크고 먼 해파리는 작다" loading="lazy">
+      <figcaption><b>6장 원근 · 2장 가장자리 빛</b> — 가까운 해파리는 크고, 멀수록 작고 흐려집니다. 시아의 손전등이 몸통을 비춥니다.</figcaption></figure>
+  </div>
+
+  <h2>실제 놀이터 화면</h2>
+  <a class="shot" href="playground.html?n=40"><img src="img/preview_swarm.webp" alt="3D 놀이터에서 숫자와 자모로 만든 해파리 40마리가 헤엄치는 화면" loading="lazy"></a>
 
   <h2>해파리 속 수학 일곱 가지</h2>
   <table>
