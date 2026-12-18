@@ -25,6 +25,7 @@ export function panel(root, { w = 880, h = 420, sliders = [], toggles = [] }) {
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
   cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', root.dataset.alt || '실험 애니메이션');
   stage.appendChild(cv); root.appendChild(stage);
+  const swipe = document.createElement('div'); swipe.className = 'swipe'; swipe.textContent = '← 화면을 옆으로 밀면 나머지가 보입니다 →'; root.appendChild(swipe);
   const ctl = document.createElement('div'); ctl.className = 'ctl'; root.appendChild(ctl);
   const val = {};
   for (const s of sliders) {
@@ -55,6 +56,8 @@ export function panel(root, { w = 880, h = 420, sliders = [], toggles = [] }) {
   play.onclick = () => { st.running = !st.running; play.textContent = st.running ? '⏸ 멈춤' : '▶ 움직이기'; };
   reset.onclick = () => { st.t = 0; st.onReset && st.onReset(); };
   const g = cv.getContext('2d');
+  const fit = () => { const k = cv.getBoundingClientRect().width / w; g.__fs = k && k < 0.8 ? 1.3 : 1; };   // 작게 보이면 글자를 1.3배로
+  fit(); addEventListener('resize', fit);
   return { cv, g, val, read, st, w, h };
 }
 
@@ -77,5 +80,6 @@ export function loop(p, step, draw) {
 
 export const C = { bg: '#0b1d2b', grid: 'rgba(255,255,255,.08)', text: '#cfe0ee', sub: '#8ea6b8', cyan: '#7fd3ff', amber: '#f2b155', coral: '#ff7a9c', lilac: '#c7a6ff', white: '#ffffff', green: '#7be0a8' };
 export function label(g, txt, x, y, col = C.text, size = 14, align = 'left') {
+  size *= g.__fs || 1;
   g.fillStyle = col; g.font = `${size}px 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif`; g.textAlign = align; g.fillText(txt, x, y);
 }

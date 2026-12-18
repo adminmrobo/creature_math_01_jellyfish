@@ -28,6 +28,7 @@
   <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
   <div class="map" aria-label="전체 지도"><span class="">1 구면좌표</span><i>→</i><span class="">2 가장자리 빛</span><i>→</i><span class="">3 박동</span><i>→</i><span class="">4 헤엄</span><i>→</i><span class="">5 촉수</span><i>→</i><span class="on">6 원근</span><i>→</i><span class="">7 빛 번짐</span></div>
 </div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
 
 <section class="step" id="situation">
   <h2>① 상황 — 오늘의 질문</h2>
@@ -132,6 +133,7 @@ plt.tight_layout(); plt.savefig(&quot;ch06_perspective.png&quot;)
 거리  8 → 옆 1만큼인 점이 화면에서 0.125, 흐림 계수 0.84
 거리 20 → 옆 1만큼인 점이 화면에서 0.050, 흐림 계수 0.38</div>
   </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch06_perspective.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
   <figure class="result"><img src="img/py/ch06_perspective.webp" alt="멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch06_perspective.py 실행 결과</figcaption></figure>
 </section>
 
@@ -143,12 +145,13 @@ plt.tight_layout(); plt.savefig(&quot;ch06_perspective.png&quot;)
 - 거리 2, 4, 8, 20일 때 project(1, 거리)와 haze(거리)를 출력한다.
 - 왼쪽에 거리 1~30에서 1/거리 곡선, 오른쪽에 흐림 계수 곡선을 그린다.</pre></div>
   <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>z가 0이거나 음수일 때 그대로 나누는 코드는, 눈 뒤에 있는 물체를 뒤집어 그리거나 무한대 값을 냅니다.</li><li>&#x27;멀수록 흐려지는 것도 원근 투영 때문&#x27;이라고 설명하면 틀린 것입니다. 흐려짐은 따로 정한 규칙(연무)입니다.</li><li>출력에서 거리 2 → 0.5, 4 → 0.25처럼 거리 2배에 크기 절반이 맞는지 확인하세요.</li></ol>
-  <p class="kicker" style="margin:8px 0 0">AI가 낸 결과도 같은 숫자가 나오는지 위 '숫자로 한 번 해 보기'와 맞춰 보세요.</p></div>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch06 ai.py</code></p></div>
 </section>
 
 <section class="step" id="quiz">
   <h2>⑧ 확인 질문</h2>
   <div class="quiz" data-right="맞아요. 1 ÷ 8 = 0.125입니다. 0.84는 거리 8의 흐림 계수예요." data-wrong="화면 위 자리는 옆 거리 ÷ 앞 거리예요. 1 ÷ 8을 계산해 보세요."><b>질문 1. 옆으로 1만큼, 앞으로 8만큼 떨어진 점은 화면에서 얼마에 놓일까요?</b><div class="opts"><button class="opt" data-ok="0">8</button><button class="opt" data-ok="1">0.125</button><button class="opt" data-ok="0">0.84</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 20 ÷ 26 = 0.769, 1.15 − 0.769 = 0.38입니다." data-wrong="20 ÷ 26을 먼저 구한 뒤 1.15에서 빼 보세요."><b>질문 2. 거리 20에 있는 해파리의 흐림 계수는? (1.15 − 거리 ÷ 26)</b><div class="opts"><button class="opt" data-ok="0">0.05</button><button class="opt" data-ok="1">0.38</button><button class="opt" data-ok="0">0.77</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 작아지는 것은 원근 투영(÷ 거리), 흐려지는 것은 따로 정한 규칙이라 서로 따로 움직입니다." data-wrong="6장 실험에서 연무 상자를 끄고 크기와 밝기를 따로 보세요."><b>질문 3. 연무(멀수록 흐리게)를 끄면 멀리 있는 해파리는 어떻게 보일까요?</b><div class="opts"><button class="opt" data-ok="1">작아지기는 그대로, 밝기는 줄지 않는다</button><button class="opt" data-ok="0">크기도 그대로다</button><button class="opt" data-ok="0">화면에서 사라진다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
   <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>작아짐은 나눗셈, 흐려짐은 따로 정한 규칙입니다. 다음 장에서는 마지막으로 은은한 빛 번짐을 더합니다.</div></div></div>
 </section>
 

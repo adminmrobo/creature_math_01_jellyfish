@@ -28,6 +28,7 @@
   <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
   <div class="map" aria-label="전체 지도"><span class="">1 구면좌표</span><i>→</i><span class="">2 가장자리 빛</span><i>→</i><span class="">3 박동</span><i>→</i><span class="">4 헤엄</span><i>→</i><span class="on">5 촉수</span><i>→</i><span class="">6 원근</span><i>→</i><span class="">7 빛 번짐</span></div>
 </div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
 
 <section class="step" id="situation">
   <h2>① 상황 — 오늘의 질문</h2>
@@ -154,6 +155,7 @@ plt.tight_layout(); plt.savefig(&quot;ch05_tentacle.png&quot;)
 보정 없음 → 끝점 높이(몸통 기준) 최고: 2.43  평균: -0.06
 보정 90% → 끝점 높이(몸통 기준) 최고: -0.85  평균: -1.2</div>
   </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch05_tentacle.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
   <figure class="result"><img src="img/py/ch05_tentacle.webp" alt="촉수는 어떻게 흐느적거릴까 — 베를레 적분과 거리 고정 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch05_tentacle.py 실행 결과</figcaption></figure>
 </section>
 
@@ -168,12 +170,13 @@ plt.tight_layout(); plt.savefig(&quot;ch05_tentacle.png&quot;)
 - 보정 비율 0(보정 없음)과 0.9를 비교한다. 왼쪽에 시간에 따른 끝점 높이(몸통 기준), 오른쪽에 8초 뒤 촉수 모양을 그린다.
 - 두 경우의 끝점 높이 최고값과 평균을 출력한다.</pre></div>
   <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>보정(③)을 빼먹은 코드가 자주 나옵니다. 출력에서 &#x27;보정 없음&#x27;의 끝점 최고값이 0보다 크면(몸통 위로 튐) 보정이 필요하다는 뜻입니다.</li><li>거리를 되돌릴 때 앞 점과 뒷점을 반씩 옮기는 방식이면 맨 윗점이 몸통에서 떨어질 수 있습니다. 맨 윗점은 늘 몸통에 붙어 있어야 합니다.</li><li>&#x27;이것이 베를레 적분 그대로&#x27;라고 설명하면 틀린 것입니다. 보정을 섞은 변형이라고 밝혀야 합니다.</li></ol>
-  <p class="kicker" style="margin:8px 0 0">AI가 낸 결과도 같은 숫자가 나오는지 위 '숫자로 한 번 해 보기'와 맞춰 보세요.</p></div>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch05 ai.py</code></p></div>
 </section>
 
 <section class="step" id="quiz">
   <h2>⑧ 확인 질문</h2>
   <div class="quiz" data-right="맞아요. −1.00 + (−0.02 × 0.985) = −1.0197입니다." data-wrong="움직인 거리 −0.02에 0.985를 곱해 지금 자리에 더해 보세요."><b>질문 1. 지금 높이 −1.00, 지난 높이 −0.98, 남는 비율 0.985일 때 (당김은 빼고) 다음 높이는?</b><div class="opts"><button class="opt" data-ok="0">−0.98</button><button class="opt" data-ok="1">−1.0197</button><button class="opt" data-ok="0">−1.02</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 3.2 ÷ 72 = 0.0444입니다." data-wrong="길이를 점 개수로 나눠 보세요."><b>질문 2. 촉수 길이 3.2를 점 72개로 나누면 점 사이 거리는?</b><div class="opts"><button class="opt" data-ok="1">0.044</button><button class="opt" data-ok="0">0.072</button><button class="opt" data-ok="0">0.32</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 파이썬 출력에서도 보정 없음의 끝점 최고가 몸통보다 2.43 위였습니다." data-wrong="실험 패널에서 &#x27;보정 켜기&#x27;를 끄고 튄 횟수를 세어 보세요."><b>질문 3. 보정(끌려간 만큼 지난 자리도 옮기기)을 빼면 어떻게 될까요?</b><div class="opts"><button class="opt" data-ok="0">촉수가 짧아진다</button><button class="opt" data-ok="1">끌려간 거리가 속도로 쌓여 끝점이 몸통 위로 튄다</button><button class="opt" data-ok="0">계산이 멈춘다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
   <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>두 자리의 차이가 속도를 대신하고, 거리 고정이 촉수를 이어 줍니다. 다음 장에서는 해파리 여러 마리를 깊이에 따라 배치합니다.</div></div></div>
 </section>
 

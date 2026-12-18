@@ -82,6 +82,7 @@ def page(c):
   <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
   {chmap(c['num'])}
 </div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
 
 <section class="step" id="situation">
   <h2>① 상황 — 오늘의 질문</h2>
@@ -102,7 +103,7 @@ def page(c):
       <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
       <div class="qa"><img src="{asker[1]}" alt="{asker[0]}"><div><b>{asker[0]}</b> {E(m['q'])}</div></div>
       <p class="school">{E(m['school'])}</p>
-      <div class="formula">{E(m['formula'])}</div>
+      <div class="formula">{E(m['formula']).replace(chr(10), '<br>')}</div>
       <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr>{''.join(f'<tr><td><b>{E(a)}</b></td><td>{E(b)}</td></tr>' for a, b in m['parts'])}</table>
       <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
       <ul class="calc">{''.join(f'<li>{x}</li>' for x in m['calc'])}</ul>
@@ -130,7 +131,7 @@ def page(c):
 <section class="step" id="meaning">
   <h2>⑤ 이 숫자가 뜻하는 것</h2>
   <div class="cols"><div><h3>일상으로 치면</h3><p>{E(c['daily'])}</p></div><div><h3>현장에서는</h3><p>{E(c['field'])}</p></div></div>
-  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>{E(c['limit'])}</p></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>{E(c['limit'])}</p>{c.get('limit_ref', '')}</div>
 </section>
 
 <section class="step" id="python">
@@ -142,6 +143,7 @@ def page(c):
     <h3>실행하면 나오는 출력</h3>
     <div class="out">{E(out)}</div>
   </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/{REPO}/blob/main/python/notebooks/{c['py'].replace('.py', '.ipynb')}">Colab에서 바로 실행하기 (설치 없이) →</a></p>
   <figure class="result"><img src="{c['pyimg']}" alt="{E(c['title'])} 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/{c['py']} 실행 결과</figcaption></figure>
 </section>
 
@@ -149,12 +151,13 @@ def page(c):
   <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
   <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>{E(c['prompt'])}</pre></div>
   <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol>{''.join(f'<li>{E(x)}</li>' for x in c['aicheck'])}</ol>
-  <p class="kicker" style="margin:8px 0 0">AI가 낸 결과도 같은 숫자가 나오는지 위 '숫자로 한 번 해 보기'와 맞춰 보세요.</p></div>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py {c['slug']} ai.py</code></p></div>
 </section>
 
 <section class="step" id="quiz">
   <h2>⑧ 확인 질문</h2>
   {quiz_html}
+  <p><a class="playlink" href="worksheet/{c['slug']}.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
   {say([('doctor', c['close'])])}
 </section>
 
@@ -177,6 +180,66 @@ initPage(); mount(document.getElementById('anim'));
 </html>
 """
 
+
+REPO = "adminmrobo/creature_math_01_jellyfish"
+TRY = {
+ 1: ["위에서 아래 줄 수를 2로", "줄 수를 36으로", "짚어 볼 줄을 1에서 36까지"],
+ 2: ["가장자리 빛 지수를 1로", "지수를 6으로", "멈춘 뒤 점의 각도를 0°와 90°로"],
+ 3: ["박동 주기를 0.8초로", "오므리는 시간을 0.6초로", "'끝 맞춤 빼기'를 켜기"],
+ 4: ["미는 힘을 0으로", "남는 속도를 0.90으로", "남는 속도를 0.995로"],
+ 5: ["'보정 켜기'를 끄기", "움직임이 남는 비율을 0.999로", "흰 점을 끌어서 빠르게 흔들기"],
+ 6: ["멈춘 뒤 거리를 2와 4로", "거리를 20으로", "'연무 켜기'를 끄기"],
+ 7: ["σ를 0.5와 3으로", "'몫의 합을 1로 맞추기'를 끄기", "'밝은 것만 골라서 흐리기'를 끄기"],
+}
+
+def notebook(c):
+    code = open(os.path.join(ROOT, "python", c["py"]), encoding="utf-8").read().rstrip() + "\nplt.show()\n"
+    font = ("# Colab에서 한글 글꼴 준비 (다른 곳에서는 건너뜀)\ntry:\n    import google.colab  # noqa: F401\n    import subprocess\n"
+            "    subprocess.run('apt-get -qq install -y fonts-nanum > /dev/null', shell=True)\n"
+            "    import matplotlib.font_manager as fm\n    fm.fontManager.addfont('/usr/share/fonts/truetype/nanum/NanumGothic.ttf')\nexcept ImportError:\n    pass\n")
+    md = (f"# {c['num']}장 {c['title']}\n\n해파리 수학 연구실 · 글 안상선 ((주)M-Robo 대표)\n\n"
+          f"- 해설: {SITE}{c['slug']}.html\n- 이 노트북은 저장소의 `python/{c['py']}`와 같은 코드입니다. 위에서부터 차례로 실행하세요.\n")
+    md2 = ("## AI가 만든 코드 확인하기\n\n장 페이지 ⑦의 프롬프트로 AI가 만든 코드를 `ai.py`로 저장한 뒤, 저장소의 `python/check_ai.py`로 기준값과 맞는지 볼 수 있습니다.\n\n"
+           f"```\npython check_ai.py ch0{c['num']} ai.py\n```")
+    ids = iter(f"c{c['num']}-{k}" for k in range(10))
+    cell = lambda t, src: {"cell_type": t, "id": next(ids), "metadata": {}, "source": src.splitlines(True), **({"outputs": [], "execution_count": None} if t == "code" else {})}
+    return {"nbformat": 4, "nbformat_minor": 5, "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3"}, "language_info": {"name": "python"}},
+            "cells": [cell("markdown", md), cell("code", font), cell("code", code), cell("markdown", md2)]}
+
+def worksheet(c):
+    qs = [c["quiz"]] + MORE_QUIZ.get(c["num"], [])
+    qhtml = "".join(f'<li><p>{E(q["q"])}</p><ol type="a">' + "".join(f"<li>{E(t)}</li>" for t, _ in q["opts"]) + '</ol><p class="blank">내 답과 이유: </p></li>' for q in qs)
+    rows = "".join(f"<tr><td>{E(t)}</td><td></td><td></td></tr>" for t in TRY[c["num"]])
+    ans = "".join(f'<li>{E(next(t for t, ok in q["opts"] if ok))} — {E(q["right"])}</li>' for q in qs)
+    m = c["math"]
+    return f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 {c['num']}장 · 해파리 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body {{ font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }}
+ h1 {{ font-size:22px; margin:0 0 4px; }} h2 {{ font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }}
+ .meta {{ color:#5b6878; font-size:13px; }} .name {{ display:flex; gap:24px; margin:12px 0; font-size:14px; }} .name span {{ flex:1; border-bottom:1px solid #9aa8b6; }}
+ table {{ width:100%; border-collapse:collapse; font-size:14px; }} td, th {{ border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; }} th {{ background:#f3f6f9; text-align:left; }}
+ .blank {{ border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; }} .formula {{ font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }}
+ .no-print {{ margin:10px 0; }} .teacher {{ break-before:page; page-break-before:always; }}
+ @media print {{ .no-print {{ display:none; }} body {{ margin:0 auto; }} }}
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../{c['slug']}.html">{c['num']}장 해설로</a></div>
+<div class="meta">해파리 수학 연구실 · 활동지</div>
+<h1>{c['num']}장 {E(c['title'])}</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — {E(c['three'][0])}</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">{E(m['formula']).replace(chr(10), '<br>')}</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr>{rows}</table>
+<h2>3. 확인 질문</h2><ol>{qhtml}</ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol>{ans}</ol><p class="meta">숫자는 저장소의 python/{c['py']} 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>"""
+
 def ontology():
     nodes, edges = [], []
     for c in CHAPTERS:
@@ -195,6 +258,7 @@ def ontology():
             "nodes": uniq, "edges": edges,
             "bibliography": [
                 {"title": "Computer \"Experiments\" on Classical Fluids. I. Thermodynamical Properties of Lennard-Jones Molecules", "note": "Verlet, L. (1967), Physical Review 159, 98–103 — 베를레 적분"},
+                {"title": "Passive energy recapture in jellyfish contributes to propulsive advantage over other metazoans", "note": "Gemmell, B. J. 외 (2013), PNAS 110(44), 17904–17909, doi:10.1073/pnas.1306983110 — 4장 한계(펼 때의 추가 추진)"},
                 {"title": "Three.js UnrealBloomPass", "note": "빛 번짐 구현, MIT License"},
                 {"title": "영감", "note": "volkhv glyphs 크리에이티브 코딩 영상(점으로 된 해파리). 원리만 참고, 코드·디자인은 새로 작성"}]}
 
@@ -202,6 +266,12 @@ if __name__ == "__main__":
     for c in CHAPTERS:
         with open(os.path.join(ROOT, c["slug"] + ".html"), "w", encoding="utf-8") as f: f.write(page(c))
         print("wrote", c["slug"] + ".html")
+    os.makedirs(os.path.join(ROOT, "python", "notebooks"), exist_ok=True); os.makedirs(os.path.join(ROOT, "worksheet"), exist_ok=True)
+    for c in CHAPTERS:
+        nb = c["py"].replace(".py", ".ipynb")
+        with open(os.path.join(ROOT, "python", "notebooks", nb), "w", encoding="utf-8") as f: json.dump(notebook(c), f, ensure_ascii=False, indent=1)
+        with open(os.path.join(ROOT, "worksheet", c["slug"] + ".html"), "w", encoding="utf-8") as f: f.write(worksheet(c))
+    print("wrote notebooks, worksheets")
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
     with open(os.path.join(ROOT, "data", "ontology.json"), "w", encoding="utf-8") as f: json.dump(ontology(), f, ensure_ascii=False, indent=1)
     print("wrote data/ontology.json")

@@ -50,7 +50,11 @@ python3 -m http.server 8000
    - `video/shorts/short_ch1~7.mp4` — 장별 15초 쇼츠 (`video/short.html?ch=N`)
    - `video/ng_fruitfly.mp4` — 초파리의 NG 모음 30초 (`video/short.html?ng=1`)
    - `video/cinematic_16x9.mp4` — 가로 30초 시네마틱 (`video/cinematic.html`)
-5. 지식 색인·꾸러미 `data/ontology.json`, 페이지 빌드 `python3 build/build.py`
+5. ✅ 수업 자료
+   - `worksheet/ch01~07.html` — 인쇄용 활동지(질문 3개, 실험 기록표, AI 결과 확인표, 교사용 답)
+   - `python/notebooks/*.ipynb` — Colab에서 설치 없이 실행 (장 페이지 ⑥의 링크)
+   - `python/check_ai.py` — 프롬프트로 AI가 만든 코드를 실행해 기준값과 대조: `python check_ai.py ch03 ai.py`
+6. 지식 색인·꾸러미 `data/ontology.json`(서지 포함), 페이지 빌드 `python3 build/build.py`
 
 영감: volkhv glyphs의 크리에이티브 코딩 영상(점으로 된 해파리가 코드 한 줄마다 완성되는 구성). 원리만 참고했고, 코드·디자인·글자 구성(숫자·한글 자모)은 이 저장소에서 새로 만들었습니다.
 

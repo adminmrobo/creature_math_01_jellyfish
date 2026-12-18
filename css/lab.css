@@ -130,3 +130,18 @@ pre.code { max-width:100%; }
 main img, main video { max-width:100%; height:auto; }
 figure.hero, figure.result, figure.diagram { margin-left:0; margin-right:0; }
 .say img { height:52px; } .box .qa img { height:40px; }
+
+.jump { display:flex; flex-wrap:wrap; gap:6px; margin:-6px 0 10px; font-size:13px; }
+.jump a { text-decoration:none; border:1px solid var(--line); border-radius:8px; padding:4px 9px; color:var(--sub); background:#fff; }
+section.step { scroll-margin-top:12px; }
+/* 폰: 다이어그램·실험 화면을 최소 640px로 두고 옆으로 밀어 보기, 글자 키우기 */
+.swipe { display:none; font-size:12.5px; color:var(--sub); padding:6px 12px 0; }
+@media (max-width:640px){
+  .diagram { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .diagram svg { min-width:640px; }
+  .diagram svg text { font-size:17px; }
+  .panel .stage { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .panel canvas { min-width:640px; }
+  .swipe { display:block; }
+}
+@media (max-width:640px){ .diagram::before { content:"← 그림을 옆으로 밀면 나머지가 보입니다 →"; display:block; font-size:12.5px; color:var(--sub); margin-bottom:6px; } }

@@ -28,6 +28,7 @@
   <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
   <div class="map" aria-label="전체 지도"><span class="">1 구면좌표</span><i>→</i><span class="on">2 가장자리 빛</span><i>→</i><span class="">3 박동</span><i>→</i><span class="">4 헤엄</span><i>→</i><span class="">5 촉수</span><i>→</i><span class="">6 원근</span><i>→</i><span class="">7 빛 번짐</span></div>
 </div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
 
 <section class="step" id="situation">
   <h2>① 상황 — 오늘의 질문</h2>
@@ -142,6 +143,7 @@ plt.tight_layout(); plt.savefig(&quot;ch02_fresnel.png&quot;)
 맞는 정도 0.0 → 1-0.0=1.0 → 1.0^2.2=1.000 → 밝기 1.620
 내적 = 0.8 = 0.8</div>
   </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch02_fresnel.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
   <figure class="result"><img src="img/py/ch02_fresnel.webp" alt="가장자리는 왜 더 빛날까 — 내적과 거듭제곱 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch02_fresnel.py 실행 결과</figcaption></figure>
 </section>
 
@@ -155,12 +157,13 @@ plt.tight_layout(); plt.savefig(&quot;ch02_fresnel.png&quot;)
 - 내적이 1.0, 0.5, 0.2, 0.0일 때 밝기를 소수 셋째 자리까지 출력한다.
 - 한글 글꼴은 컴퓨터에 있는 것을 골라 쓴다.</pre></div>
   <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>절댓값을 빼서 뒷면 밝기가 1.62를 넘거나 이상하게 튀는지 확인하세요.</li><li>바깥 방향 화살표 길이를 1로 맞추지 않아 내적이 1보다 커지는지 — 그러면 1 − 내적이 음수가 되고, 2.2제곱에서 계산 오류(NaN)가 납니다.</li><li>&#x27;지수를 키우면 전체가 밝아진다&#x27;고 설명하면 틀린 것입니다. 출력에서 내적 0.5일 때 밝기가 지수에 따라 줄어드는지 보세요.</li></ol>
-  <p class="kicker" style="margin:8px 0 0">AI가 낸 결과도 같은 숫자가 나오는지 위 '숫자로 한 번 해 보기'와 맞춰 보세요.</p></div>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch02 ai.py</code></p></div>
 </section>
 
 <section class="step" id="quiz">
   <h2>⑧ 확인 질문</h2>
   <div class="quiz" data-right="맞아요. 0.12 + 1.5 × 0.612 = 1.038입니다." data-wrong="0.612는 중간값이에요. 0.12 + 1.5 × 0.612까지 계산해야 밝기가 됩니다."><b>질문 1. 내적이 0.2인 점의 밝기는? (0.8^2.2 = 0.612)</b><div class="opts"><button class="opt" data-ok="0">0.12</button><button class="opt" data-ok="0">0.612</button><button class="opt" data-ok="1">1.038</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 − 1 = 0이고 0의 2.2제곱도 0이라, 가장 어두운 값 0.12만 남습니다." data-wrong="1 − 내적을 먼저 구해 보세요. 정면이면 0입니다."><b>질문 2. 정면(내적 1)에 있는 점의 밝기는?</b><div class="opts"><button class="opt" data-ok="0">0</button><button class="opt" data-ok="1">0.12</button><button class="opt" data-ok="0">1.62</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1보다 작은 수를 여러 번 곱할수록 작아져서, 1에 가까운 아주 끝만 밝게 남습니다." data-wrong="0.5를 2번 곱할 때와 6번 곱할 때를 비교해 보세요."><b>질문 3. 지수를 2.2에서 6으로 올리면 어떻게 될까요?</b><div class="opts"><button class="opt" data-ok="0">전체가 고르게 밝아진다</button><button class="opt" data-ok="1">아주 끝만 밝아지고 테두리가 얇아진다</button><button class="opt" data-ok="0">정면이 가장 밝아진다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
   <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>같은 점이라도 보는 방향에 따라 밝기가 달라집니다. 다음 장에서는 이 몸통을 시간에 따라 움직입니다.</div></div></div>
 </section>
 

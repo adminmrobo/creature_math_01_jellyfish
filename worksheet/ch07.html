@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 7장 · 해파리 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch07.html">7장 해설로</a></div>
+<div class="meta">해파리 수학 연구실 · 활동지</div>
+<h1>7장 은은한 빛 번짐 — 가우시안 흐림</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 밝은 점 주변에 빛이 은은하게 번지는 효과를 만듭니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">나눠 주는 몫(x) = e^(−x² ÷ (2σ²)),  그다음 모든 몫을 합으로 나눠 합을 1로</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>σ를 0.5와 3으로</td><td></td><td></td></tr><tr><td>&#x27;몫의 합을 1로 맞추기&#x27;를 끄기</td><td></td><td></td></tr><tr><td>&#x27;밝은 것만 골라서 흐리기&#x27;를 끄기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>σ = 1, 반지름 2일 때 가운데 점이 받는 몫은? (나누기 전 합계 2.484)</p><ol type="a"><li>1</li><li>0.403</li><li>0.244</li></ol><p class="blank">내 답과 이유: </p></li><li><p>σ = 1, 반지름 2에서 바로 옆 점이 받는 몫은?</p><ol type="a"><li>0.607</li><li>0.244</li><li>0.054</li></ol><p class="blank">내 답과 이유: </p></li><li><p>밝은 점만 고르지 않고 그림 전체를 흐려서 더하면?</p><ol type="a"><li>점이 더 또렷해진다</li><li>아무 변화가 없다</li><li>배경까지 뿌옇게 된다</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>0.403 — 맞아요. 1 ÷ 2.484 = 0.403입니다.</li><li>0.244 — 맞아요. 0.607 ÷ 2.484 = 0.244입니다.</li><li>배경까지 뿌옇게 된다 — 맞아요. 이 놀이터를 처음 만들었을 때 화면이 하얗게 번진 이유가 바로 이것이었습니다.</li></ol><p class="meta">숫자는 저장소의 python/ch07_glow.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

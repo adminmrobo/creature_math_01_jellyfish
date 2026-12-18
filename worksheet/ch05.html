@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 5장 · 해파리 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch05.html">5장 해설로</a></div>
+<div class="meta">해파리 수학 연구실 · 활동지</div>
+<h1>5장 촉수는 어떻게 흐느적거릴까 — 베를레 적분과 거리 고정</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 점 72개가 줄줄이 이어진 촉수가 몸통을 따라 흐느적거리게 만듭니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">새 자리 = 지금 + (지금 − 지난) × 0.985 + 아래로 당김,   그다음 앞 점과의 거리를 0.044로 되돌림</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>&#x27;보정 켜기&#x27;를 끄기</td><td></td><td></td></tr><tr><td>움직임이 남는 비율을 0.999로</td><td></td><td></td></tr><tr><td>흰 점을 끌어서 빠르게 흔들기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>지금 높이 −1.00, 지난 높이 −0.98, 남는 비율 0.985일 때 (당김은 빼고) 다음 높이는?</p><ol type="a"><li>−0.98</li><li>−1.0197</li><li>−1.02</li></ol><p class="blank">내 답과 이유: </p></li><li><p>촉수 길이 3.2를 점 72개로 나누면 점 사이 거리는?</p><ol type="a"><li>0.044</li><li>0.072</li><li>0.32</li></ol><p class="blank">내 답과 이유: </p></li><li><p>보정(끌려간 만큼 지난 자리도 옮기기)을 빼면 어떻게 될까요?</p><ol type="a"><li>촉수가 짧아진다</li><li>끌려간 거리가 속도로 쌓여 끝점이 몸통 위로 튄다</li><li>계산이 멈춘다</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>−1.0197 — 맞아요. −1.00 + (−0.02 × 0.985) = −1.0197입니다.</li><li>0.044 — 맞아요. 3.2 ÷ 72 = 0.0444입니다.</li><li>끌려간 거리가 속도로 쌓여 끝점이 몸통 위로 튄다 — 맞아요. 파이썬 출력에서도 보정 없음의 끝점 최고가 몸통보다 2.43 위였습니다.</li></ol><p class="meta">숫자는 저장소의 python/ch05_tentacle.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

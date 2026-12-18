@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 1장 · 해파리 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch01.html">1장 해설로</a></div>
+<div class="meta">해파리 수학 연구실 · 활동지</div>
+<h1>1장 점을 어디에 찍을까 — 구면좌표</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 해파리 몸통 위 4,608개 점의 자리를 정합니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">r = sin θ,  y = 0.82 × cos θ,  x = r × cos φ,  z = r × sin φ</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>위에서 아래 줄 수를 2로</td><td></td><td></td></tr><tr><td>줄 수를 36으로</td><td></td><td></td></tr><tr><td>짚어 볼 줄을 1에서 36까지</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>36줄 × 128자리 해파리에서 18번째 줄, 둘레 32번째 점의 높이 y는? (θ = 0.86, cos 0.86 = 0.652)</p><ol type="a"><li>0.652</li><li>0.535</li><li>0.758</li></ol><p class="blank">내 답과 이유: </p></li><li><p>줄 수를 36에서 18로 줄이면 점은 몇 개가 될까요? (둘레는 128개 그대로)</p><ol type="a"><li>1,152개</li><li>2,304개</li><li>4,608개</li></ol><p class="blank">내 답과 이유: </p></li><li><p>꼭대기 줄(v = 0)을 빼지 않고 넣으면 어떤 일이 생길까요?</p><ol type="a"><li>128개 점이 한 자리에 겹친다</li><li>종이 납작해진다</li><li>점이 모두 사라진다</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>0.535 — 맞아요. y = 0.82 × 0.652 = 0.535입니다.</li><li>2,304개 — 맞아요. 18 × 128 = 2,304개입니다.</li><li>128개 점이 한 자리에 겹친다 — 맞아요. θ = 0이면 sin θ = 0이라 둘레 128개가 모두 꼭대기 한 점에 모입니다.</li></ol><p class="meta">숫자는 저장소의 python/ch01_sphere.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

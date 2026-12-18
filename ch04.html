@@ -28,6 +28,7 @@
   <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
   <div class="map" aria-label="전체 지도"><span class="">1 구면좌표</span><i>→</i><span class="">2 가장자리 빛</span><i>→</i><span class="">3 박동</span><i>→</i><span class="on">4 헤엄</span><i>→</i><span class="">5 촉수</span><i>→</i><span class="">6 원근</span><i>→</i><span class="">7 빛 번짐</span></div>
 </div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
 
 <section class="step" id="situation">
   <h2>① 상황 — 오늘의 질문</h2>
@@ -90,7 +91,7 @@
 <section class="step" id="meaning">
   <h2>⑤ 이 숫자가 뜻하는 것</h2>
   <div class="cols"><div><h3>일상으로 치면</h3><p>자전거 페달을 한 번 세게 밟고 멈추면, 처음엔 쭉 나가다가 점점 느려집니다.</p></div><div><h3>현장에서는</h3><p>엘리베이터와 지하철은 멈출 때 속도를 일정 비율씩 줄여 부드럽게 섭니다. 주가 그래프의 &#x27;지수 이동평균&#x27;도 지난 값을 일정 비율씩 남기는 같은 계산입니다.</p></div></div>
-  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>실제 해파리는 몸통을 펼 때도 몸 아래 소용돌이로 조금 더 밀려 올라간다는 연구가 있습니다. 이 모형은 오므릴 때만 민다고 단순하게 봤습니다. 또 놀이터에서는 해파리가 화면 밖으로 나가지 않게 제자리로 당기는 힘을 조금 더했습니다. 놀이터 아래 &#x27;깊이 140 m&#x27;도 실제 수심이 아니라 위치로 계산한 놀이용 값입니다.</p></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>실제 보름달물해파리는 몸통을 펼 때도 몸 아래 소용돌이 고리가 만드는 압력으로 한 번 더 밀려, 박동마다 약 30% 더 멀리 간다는 연구가 있습니다(Gemmell 외, 2013, PNAS 110(44):17904–17909). 이 모형은 오므릴 때만 민다고 단순하게 봤습니다. 또 놀이터에서는 해파리가 화면 밖으로 나가지 않게 제자리로 당기는 힘을 조금 더했습니다. 놀이터 아래 &#x27;깊이 140 m&#x27;도 실제 수심이 아니라 위치로 계산한 놀이용 값입니다.</p><p class="kicker" style="margin:6px 0 0">출처: <a href="https://doi.org/10.1073/pnas.1306983110">Gemmell 외 (2013) Passive energy recapture in jellyfish…, PNAS</a></p></div>
 </section>
 
 <section class="step" id="python">
@@ -141,6 +142,7 @@ plt.tight_layout(); plt.savefig(&quot;ch04_swim.png&quot;)
 1초(30장면) 뒤 남는 비율: 0.98^30 = 0.5455
 첫 오므림 직후 최고 속도: 0.392  6초 뒤 높이: 1.95</div>
   </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch04_swim.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
   <figure class="result"><img src="img/py/ch04_swim.webp" alt="오므리면 왜 위로 갈까 — 감쇠 운동 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch04_swim.py 실행 결과</figcaption></figure>
 </section>
 
@@ -155,12 +157,13 @@ plt.tight_layout(); plt.savefig(&quot;ch04_swim.png&quot;)
 - 왼쪽에 속도, 오른쪽에 남는 비율 0.98, 0.90, 0.995일 때의 높이를 그린다.
 - 0.98^30, 첫 오므림 직후 최고 속도, 6초 뒤 높이를 출력한다.</pre></div>
   <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>0.98을 &#x27;장면마다&#x27; 그냥 곱해서, 장면을 1/60초로 바꾸면 물이 두 배로 세게 막는지 확인하세요. 0.98^(장면 간격×30)으로 써야 합니다.</li><li>오므리는 동안이 아니라 매 장면 미는 코드가 나오면 해파리가 일정한 속도로 올라갑니다. 속도 그래프가 톱니 모양인지 보세요.</li><li>&#x27;실제 해파리는 오므릴 때만 민다&#x27;고 단정하는 설명이 붙으면 고쳐야 합니다. 펼 때의 추가 추진에 관한 연구도 있습니다.</li></ol>
-  <p class="kicker" style="margin:8px 0 0">AI가 낸 결과도 같은 숫자가 나오는지 위 '숫자로 한 번 해 보기'와 맞춰 보세요.</p></div>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch04 ai.py</code></p></div>
 </section>
 
 <section class="step" id="quiz">
   <h2>⑧ 확인 질문</h2>
   <div class="quiz" data-right="맞아요. 0.98을 30번 곱하면 0.545, 약 55%입니다." data-wrong="한 번이 아니라 30번 곱해야 해요. 0.98^30을 계산해 보세요."><b>질문 1. 1/30초마다 속도의 98%가 남는다면, 1초 뒤에는 약 몇 %가 남을까요?</b><div class="opts"><button class="opt" data-ok="0">약 98%</button><button class="opt" data-ok="1">약 55%</button><button class="opt" data-ok="0">약 40%</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.9^30 = 0.042, 1초 만에 속도의 96%가 사라집니다." data-wrong="0.9를 한 번이 아니라 30번 곱해야 해요."><b>질문 2. 남는 비율이 0.9라면 1초(30장면) 뒤 남는 속도 비율은?</b><div class="opts"><button class="opt" data-ok="0">약 0.9</button><button class="opt" data-ok="0">약 0.27</button><button class="opt" data-ok="1">약 0.04</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 60번 곱해 0.98^30과 같아지려면 0.98^(1/2) ≈ 0.990을 곱해야 합니다." data-wrong="1초에 60번 곱한 결과가 0.98을 30번 곱한 것과 같아야 해요."><b>질문 3. 장면 간격을 1/60초로 바꾸면, 1초에 같은 비율이 남게 하려면 장면마다 무엇을 곱해야 할까요?</b><div class="opts"><button class="opt" data-ok="0">0.98</button><button class="opt" data-ok="1">약 0.990 (0.98의 제곱근)</button><button class="opt" data-ok="0">0.96</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
   <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>미는 짧은 순간과 매번 깎이는 긴 시간이 &#x27;울컥울컥&#x27; 헤엄을 만듭니다. 다음 장에서는 이 움직임을 촉수가 어떻게 따라가는지 봅니다.</div></div></div>
 </section>
 

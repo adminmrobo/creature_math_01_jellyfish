@@ -28,6 +28,7 @@
   <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
   <div class="map" aria-label="전체 지도"><span class="on">1 구면좌표</span><i>→</i><span class="">2 가장자리 빛</span><i>→</i><span class="">3 박동</span><i>→</i><span class="">4 헤엄</span><i>→</i><span class="">5 촉수</span><i>→</i><span class="">6 원근</span><i>→</i><span class="">7 빛 번짐</span></div>
 </div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
 
 <section class="step" id="situation">
   <h2>① 상황 — 오늘의 질문</h2>
@@ -147,6 +148,7 @@ plt.tight_layout(); plt.savefig(&quot;ch01_sphere.png&quot;)
     <div class="out">점 개수: 4608
 θ=0.86  r=sin θ=0.758  y=0.82·cos θ=0.535  → (x,y,z)=(0.000, 0.535, 0.758)</div>
   </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch01_sphere.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
   <figure class="result"><img src="img/py/ch01_sphere.webp" alt="점을 어디에 찍을까 — 구면좌표 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch01_sphere.py 실행 결과</figcaption></figure>
 </section>
 
@@ -161,12 +163,13 @@ plt.tight_layout(); plt.savefig(&quot;ch01_sphere.png&quot;)
 - 점 개수와 v=0.5, φ=90°인 점의 (x, y, z)를 소수 셋째 자리까지 출력한다.
 - 한글 축 이름이 깨지지 않게 컴퓨터에 있는 한글 글꼴을 골라 쓴다.</pre></div>
   <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>θ를 0에서 π(180°)까지 써서 공 전체를 만드는지 — 해파리 종은 1.72(약 99°)에서 멈춰야 합니다.</li><li>linspace(0, …)로 꼭대기를 넣어서 128개 점이 한 자리에 겹치는지 — 점 개수가 4,608이 맞는지 확인하세요.</li><li>높이에 0.82를 곱하지 않아 종이 둥근 반구가 되는지 — 출력된 y가 0.535인지 보세요.</li></ol>
-  <p class="kicker" style="margin:8px 0 0">AI가 낸 결과도 같은 숫자가 나오는지 위 '숫자로 한 번 해 보기'와 맞춰 보세요.</p></div>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch01 ai.py</code></p></div>
 </section>
 
 <section class="step" id="quiz">
   <h2>⑧ 확인 질문</h2>
   <div class="quiz" data-right="맞아요. y = 0.82 × 0.652 = 0.535입니다." data-wrong="높이는 cos θ에 0.82를 곱한 값이에요. 0.82 × 0.652를 계산해 보세요."><b>질문 1. 36줄 × 128자리 해파리에서 18번째 줄, 둘레 32번째 점의 높이 y는? (θ = 0.86, cos 0.86 = 0.652)</b><div class="opts"><button class="opt" data-ok="0">0.652</button><button class="opt" data-ok="1">0.535</button><button class="opt" data-ok="0">0.758</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 18 × 128 = 2,304개입니다." data-wrong="줄 수 × 둘레 개수를 계산해 보세요."><b>질문 2. 줄 수를 36에서 18로 줄이면 점은 몇 개가 될까요? (둘레는 128개 그대로)</b><div class="opts"><button class="opt" data-ok="0">1,152개</button><button class="opt" data-ok="1">2,304개</button><button class="opt" data-ok="0">4,608개</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. θ = 0이면 sin θ = 0이라 둘레 128개가 모두 꼭대기 한 점에 모입니다." data-wrong="θ = 0일 때 반지름 r = sin 0이 얼마인지 생각해 보세요."><b>질문 3. 꼭대기 줄(v = 0)을 빼지 않고 넣으면 어떤 일이 생길까요?</b><div class="opts"><button class="opt" data-ok="1">128개 점이 한 자리에 겹친다</button><button class="opt" data-ok="0">종이 납작해진다</button><button class="opt" data-ok="0">점이 모두 사라진다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
   <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>두 숫자로 자리를 정하는 이 방법은 지도, 카메라, 게임에서 똑같이 쓰입니다. 다음 장에서는 이 점들 중 어느 것을 더 밝게 할지 정합니다.</div></div></div>
 </section>
 

@@ -14,6 +14,7 @@ export function mount(root) {
   p.cv.addEventListener('pointermove', e => { if (drag) drag = toWorld(e); });
   p.cv.addEventListener('pointerup', () => { drag = null; });
   p.cv.style.touchAction = 'none';
+  requestAnimationFrame(() => { const st = p.cv.parentElement; st.scrollLeft = (st.scrollWidth - st.clientWidth) / 2; });   // 폰: 촉수가 있는 가운데부터 보이게
   loop(p, () => {
     const t = p.st.t;
     P[0] = drag ? drag : [0.9 * Math.sin(2 * Math.PI * t / 3), 0.25 * Math.sin(2 * Math.PI * t / 1.5) ** 2];  // 몸통이 3초에 한 번 좌우로 흔들림
