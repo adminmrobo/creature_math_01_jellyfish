@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>장별 쇼츠 · NG 모음 렌더링 · creature_math_01_jellyfish</title>
+<!-- 주소: short.html?ch=1 ~ 7 (장별 쇼츠 15초), short.html?ng=1 (초파리의 NG 모음 30초). 브라우저에서 열면 그대로 재생됩니다. -->
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  html, body { margin:0; background:#fff; }
+  #frame { position:relative; width:720px; height:1280px; overflow:hidden; background:#fff; }
+  .clip { position:absolute; inset:0; display:none; flex-direction:column; gap:24px; padding:44px 30px 34px; box-sizing:border-box; }
+  .clip.on { display:flex; }
+  .head .k { font-size:22px; color:#5b6878; letter-spacing:.3px; }
+  .head h1 { font-size:46px; line-height:1.25; margin:8px 0 0; letter-spacing:-1px; }
+  .bubble { display:flex; gap:16px; align-items:flex-start; min-height:150px; }
+  .bubble img { width:92px; height:92px; border-radius:50%; border:3px solid #e3e8ee; object-fit:cover; flex:none; }
+  .bubble .b { background:#f6f8fb; border:1px solid #e3e8ee; border-radius:6px 22px 22px 22px; padding:16px 20px; font-size:29px; line-height:1.45; }
+  .bubble .who { display:block; font-size:19px; color:#5b6878; font-weight:700; margin-bottom:4px; }
+  .bubble.doctor .b { background:#eef5fb; border-color:#d5e5f3; } .bubble.fly .b { background:#fdf1f4; border-color:#f3d6de; }
+  .anim .panel { margin:0; }
+  .anim .ctl label { font-size:17px; } .anim .read { font-size:15px; } .anim .bar { display:none; }
+  .cap { font-size:42px; line-height:1.4; font-weight:700; color:#1b2430; min-height:120px; }
+  .cap em { font-style:normal; color:#e2577f; }
+  .foot { margin-top:auto; display:flex; justify-content:space-between; align-items:center; font-size:19px; color:#5b6878; }
+  .dots { display:flex; gap:7px; } .dots i { width:12px; height:12px; border-radius:50%; background:#e3e8ee; display:block; } .dots i.on { background:#2f7fb8; }
+  #intro { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:#fff; z-index:5; }
+  #intro img { width:220px; height:220px; border-radius:50%; border:4px solid #f3d6de; object-fit:cover; }
+  #intro h1 { font-size:60px; margin:28px 0 8px; } #intro p { font-size:26px; color:#5b6878; margin:0; }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="frame"><div id="intro"><img src="../img/cast/fruitfly.webp" alt="초파리"><h1>초파리의 NG 모음</h1><p>AI가 자주 빠뜨리는 한 줄, 그 결과는?</p></div></div>
+<script>window.__MANUAL = [];</script>
+<script type="module">
+const CAST = { doctor: ['박사', '../img/cast/doctor.webp'], fly: ['초파리', '../img/cast/fruitfly.webp'], haru: ['하루', '../img/cast/haru.webp'], sia: ['시아', '../img/cast/sia.webp'], moa: ['모아', '../img/cast/moa.webp'], bot: ['주판봇', '../img/cast/jupanbot.webp'] };
+const NAMES = ['', '구면좌표', '가장자리 빛', '박동', '헤엄', '촉수', '원근', '빛 번짐'];
+const TITLES = ['', '점을 어디에 찍을까', '가장자리는 왜 더 빛날까', '1.5초마다 다시 뛰는 심장', '오므리면 왜 위로 갈까', '촉수는 어떻게 흐느적거릴까', '멀리 있는 해파리는 왜 작을까', '은은한 빛 번짐'];
+// 장별 쇼츠 대본: s = [슬라이더 번호, [[시각, 값], …]], g = [켜고 끄기 번호, [[시각, 켜짐], …]], cap = [[시각, 자막]], talk = [[시각, 화자, 대사]]
+const SHORTS = {
+  1: { s: [[0, [[0, 2], [5, 2], [8, 36]]], [2, [[0, 18], [8, 1], [12, 36]]], [3, [[0, 32], [8, 0], [12, 96]]]],
+       cap: [[3, '줄 2개 → <em>테두리뿐</em>'], [6.5, '36줄 × 128개 = <em>4,608개</em> → 종 모양'], [9, '점 하나 = 두 각도 <em>θ와 φ</em>']],
+       talk: [[0, 'doctor', '둥근 종 위에 점 4,608개를 고르게 찍으려면?'], [12, 'sia', '줄 번호와 자리 번호, 숫자 두 개면 충분해요!']] },
+  2: { s: [[0, [[0, 2.2], [3, 1], [6, 1], [9, 6], [11, 6], [12, 2.2]]]],
+       cap: [[3, '지수 1 → <em>넓게</em> 밝아짐'], [7, '지수 6 → <em>아주 끝만</em> 밝아짐'], [10, '내적 0.2 → 0.8<sup>2.2</sup> = 0.612 → 밝기 <em>1.038</em>']],
+       talk: [[0, 'doctor', '해파리 몸통은 왜 테두리가 더 빛날까?'], [12, 'haru', '덜 마주 볼수록 밝게! 정면 0.12, 테두리 1.038이에요.']] },
+  3: { s: [[0, [[0, 1.5], [10, 1.5], [12, 0.8]]]], g: [[0, [[0, false], [6, true], [10, false]]]],
+       cap: [[3, '2.0초 ÷ 1.5 → 나머지 0.5 → 박동 <em>0.535</em>'], [6, '끝 맞춤을 빼면 → 주기마다 <em>뚝!</em>'], [10, '주기 0.8초 → <em>더 빠른</em> 박동']],
+       talk: [[0, 'doctor', '4.7초일 때 해파리는 박동 어디쯤일까?'], [12, 'haru', '1.5로 나눈 나머지 0.2초! 막 펴지기 시작할 때예요.']] },
+  4: { s: [[1, [[0, 0.98], [7, 0.98], [7.5, 0.9], [10, 0.9], [10.5, 0.995]]]],
+       cap: [[3, '오므리는 <em>0.18초</em> 동안만 위로 밀기'], [7.5, '남는 비율 0.90 → 1초 뒤 0.9<sup>30</sup> = <em>0.04</em>'], [10.5, '0.995 → 1초 뒤 <em>0.86</em>, 잘 안 멈춤']],
+       talk: [[0, 'doctor', '오므리면 왜 위로 가고, 왜 다시 느려질까?'], [12, 'haru', '1/30초마다 98%만 남아서, 1초면 55%만 남아요.']] },
+  5: { g: [[0, [[0, true], [6, false], [10, true]]]],
+       cap: [[3, '보정 켬 → <em>얌전히</em> 늘어짐'], [6, '보정 끔 → 끝점이 몸통 위로 <em>튐!</em>'], [10, '다시 켜면 → <em>튀지 않음</em>']],
+       talk: [[0, 'doctor', '촉수 구슬은 다음 순간 어디로 갈까?'], [12, 'moa', '지금 + (지금 − 지난) × 0.985. 그리고 보정 꼭 켜기!']] },
+  6: { g: [[0, [[0, true], [7, false], [11, true]]]],
+       cap: [[3, '거리 2배 → 크기 <em>절반</em> (1 ÷ 거리)'], [7, '연무 끄면 → 작아지기만, <em>밝기는 그대로</em>'], [11, '흐려짐은 <em>따로 정한</em> 규칙']],
+       talk: [[0, 'doctor', '같은 해파리가 두 배 멀면 얼마나 작게 보일까?'], [12, 'moa', '정확히 절반! 1 ÷ 2 = 0.5, 1 ÷ 4 = 0.25예요.']] },
+  7: { s: [[0, [[0, 1], [3, 0.6], [6, 3], [7.5, 1]]]], g: [[0, [[0, true], [8, false], [10, true]]], [1, [[0, true], [10.5, false], [12, true]]]],
+       cap: [[3, 'σ가 클수록 <em>넓게</em> 번짐'], [8, '몫의 합을 안 맞추면 → 합계 <em>2.48</em>, 점점 밝아짐'], [10.5, '밝은 것만 안 고르면 → <em>배경까지</em> 뿌옇게']],
+       talk: [[0, 'doctor', '빛은 어떻게 은은하게 번지게 할까?'], [12, 'sia', '가운데 0.403, 옆 0.244, 그 옆 0.054. 합은 늘 1!']] },
+};
+const NG = [
+  { ch: 5, title: 'NG 1 · 보정 빼먹기', g: [[0, [[0, false], [4, true]]]], talk: [[0, 'fly', '보정은 교과서에 없으니까 뺐지!'], [4, 'doctor', '끌려간 거리의 90%를 지난 자리에도. 다시 얌전해졌죠.']], cap: [[0, '촉수 끝이 몸통 위로 <em>튐</em>'], [4, '보정 켬 → <em>튀지 않음</em>']] },
+  { ch: 3, title: 'NG 2 · 끝 맞춤 빼먹기', g: [[0, [[0, true], [4, false]]]], talk: [[0, 'fly', '끝값 0.111쯤은 빼먹어도 되잖아?'], [4, 'doctor', '주기 끝에서 뚝 끊겨요. 끝값을 빼고 나눠야 매끄럽습니다.']], cap: [[0, '1.5초마다 박동이 <em>딸꾹!</em>'], [4, '끝 맞춤 → <em>매끄럽게</em>']] },
+  { ch: 7, title: 'NG 3 · 다 흐리고 다 더하기', s: [[1, [[0, 2.2], [4, 1.2]]]], g: [[0, [[0, false], [4, true]]], [1, [[0, false], [4, true]]]], talk: [[0, 'fly', '다 흐리고 다 더하면 더 예쁘겠지!'], [4, 'doctor', '합을 1로, 밝은 것만 골라야 화면이 안 날아가요.']], cap: [[0, '배경까지 <em>뿌옇게</em>, 점점 밝아짐'], [4, '합 1 + 밝은 것만 → <em>은은하게</em>']] },
+  { ch: 4, title: 'NG 4 · 0.9나 0.98이나', s: [[1, [[0, 0.9], [4, 0.9], [4.2, 0.98]]]], talk: [[0, 'fly', '0.9나 0.98이나 거기서 거기 아냐?'], [4, 'doctor', '30번 곱하면 0.04 대 0.55. 전혀 다릅니다.']], cap: [[0, '1초 만에 속도의 <em>96%</em>가 사라짐'], [4, '0.98 → 1초 뒤 <em>55%</em> 남음']] },
+];
+
+const Q = new URLSearchParams(location.search), FPS = 30, frameEl = document.getElementById('frame');
+const isNG = Q.has('ng'), chNum = +(Q.get('ch') || 1);
+const plan = isNG ? NG.map((c, i) => ({ ...c, start: 2 + i * 7, dur: 7 })) : [{ ...SHORTS[chNum], ch: chNum, start: 0, dur: 15 }];
+const TOTAL = (isNG ? 30 : 15) * FPS;
+const clips = [];
+for (const c of plan) {
+  const el = document.createElement('div'); el.className = 'clip';
+  const dots = Array.from({ length: 7 }, (_, i) => `<i class="${i + 1 === c.ch ? 'on' : ''}"></i>`).join('');
+  el.innerHTML = `<div class="head"><div class="k">${isNG ? '초파리의 NG 모음' : '해파리 수학 연구실'} · ${c.ch}장 ${NAMES[c.ch]}</div><h1>${isNG ? c.title : TITLES[c.ch]}</h1></div>
+    <div class="bubble"><img alt=""><div class="b"><span class="who"></span><span class="t"></span></div></div>
+    <div class="anim"><div></div></div><div class="cap"></div>
+    <div class="foot"><span>adminmrobo.github.io/creature_math_01_jellyfish</span><span class="dots">${dots}</span></div>`;
+  frameEl.appendChild(el);
+  const before = window.__MANUAL.length;
+  const mod = await import(`../js/anim/ch0${c.ch}.js`);
+  mod.mount(el.querySelector('.anim > div'));
+  clips.push({ c, el, loops: window.__MANUAL.slice(before), sliders: [...el.querySelectorAll('.anim input[type=range]')], toggles: [...el.querySelectorAll('.anim input[type=checkbox]')], lastTalk: -1, lastCap: -1 });
+}
+const at = (keys, t) => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) { const [t0, v0] = keys[i - 1], [t1, v1] = keys[i]; return typeof v0 === 'boolean' ? v0 : v0 + (v1 - v0) * (t - t0) / (t1 - t0); } return keys[keys.length - 1][1]; };
+const lastAt = (list, t) => { let k = -1; list.forEach((x, i) => { if (t >= x[0]) k = i; }); return k; };
+
+function frame(n) {
+  const T = n / FPS;
+  document.getElementById('intro').style.display = isNG && T < 2 ? 'flex' : 'none';
+  for (const C of clips) {
+    const on = T >= C.c.start && T < C.c.start + C.c.dur;
+    C.el.classList.toggle('on', on);
+    if (!on) continue;
+    const t = T - C.c.start;
+    for (const [i, keys] of C.c.s || []) { const inp = C.sliders[i], v = at(keys, t); if (Math.abs(+inp.value - v) > 1e-9) { inp.value = v; inp.dispatchEvent(new Event('input')); } }
+    for (const [i, keys] of C.c.g || []) { const inp = C.toggles[i], v = at(keys, t); if (inp.checked !== v) { inp.checked = v; inp.dispatchEvent(new Event('change')); } }
+    const k = lastAt(C.c.talk, t); if (k !== C.lastTalk && k >= 0) { C.lastTalk = k; const [, who, txt] = C.c.talk[k], b = C.el.querySelector('.bubble');
+      b.className = 'bubble ' + (who === 'doctor' ? 'doctor' : who === 'fly' ? 'fly' : ''); b.querySelector('img').src = CAST[who][1]; b.querySelector('.who').textContent = CAST[who][0]; b.querySelector('.t').textContent = txt; }
+    const j = lastAt(C.c.cap, t); if (j !== C.lastCap) { C.lastCap = j; C.el.querySelector('.cap').innerHTML = j >= 0 ? C.c.cap[j][1] : ''; }
+    for (const L of C.loops) { if (L.p.st.running) { L.p.st.t += 1 / FPS; L.step(1 / FPS); } L.draw(); }
+  }
+}
+window.VID = { frame, TOTAL, FPS, ready: true };
+if (!Q.has('capture')) { let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick(); }
+</script>
+</body>
+</html>

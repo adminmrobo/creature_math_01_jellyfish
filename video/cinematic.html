@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>가로 시네마틱 렌더링 · creature_math_01_jellyfish</title>
+<!-- 16:9 가로 30초. 브라우저에서 열면 그대로 재생됩니다. -->
+<style>
+  html, body { margin:0; background:#03090f; }
+  #frame { position:relative; width:1280px; height:720px; overflow:hidden; font-family:'Noto Sans KR','Noto Sans CJK KR',sans-serif; }
+  #stage { position:absolute; inset:0; }
+  .ov { position:absolute; left:0; right:0; text-align:center; color:#eaf5ff; text-shadow:0 2px 18px rgba(0,0,0,.75); opacity:0; }
+  #t1 { top:280px; } #t1 h1 { font-size:46px; margin:0; letter-spacing:-0.5px; } #t1 p { font-size:22px; color:#a9cbe2; margin:10px 0 0; }
+  #t2 { bottom:56px; } #t2 p { font-size:22px; margin:0; color:#cfe3f2; }
+  #t3 { top:400px; } #t3 h2 { font-size:40px; margin:0 0 12px; } #t3 p { font-size:21px; margin:4px 0; color:#cfe3f2; } #t3 small { display:block; margin-top:18px; font:17px 'DejaVu Sans Mono',monospace; color:#8fb3cc; }
+  #shade { position:absolute; inset:0; background:#03090f; opacity:0; }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="frame">
+  <div id="stage"></div><div id="shade"></div>
+  <div class="ov" id="t1"><h1>숫자와 자모로 만든 해파리 40마리</h1><p>creature_math_01 · 해파리 수학 연구실</p></div>
+  <div class="ov" id="t2"><p>점 4,608개 · 1.5초마다 박동 · 촉수 점 72개 · 멀수록 작고 흐리게</p></div>
+  <div class="ov" id="t3"><h2>수학 일곱 가지가 만든 바다</h2><p>구면좌표 · 내적 · 나머지 연산 · 감쇠 운동</p><p>베를레 적분 · 원근 투영 · 가우시안 흐림</p><small>adminmrobo.github.io/creature_math_01_jellyfish</small></div>
+</div>
+<script type="module">
+import { Swarm } from '../js/jelly-core.js';
+import { createView } from '../js/jelly-render.js';
+const FPS = 30, TOTAL = 30 * FPS;
+const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), ease = x => x * x * (3 - 2 * x);
+const swarm = new Swarm({ glow: 0.5 }, { count: 40, seed: 21 });
+const view = createView(document.getElementById('stage'), swarm, { capture: true, pixelRatio: 1 });
+view.setFollow(false);
+for (let i = 0; i < 90; i++) swarm.step(1 / FPS);             // 촉수가 자리 잡도록 3초 미리 돌림
+const op = (id, v) => (document.getElementById(id).style.opacity = String(v));
+function frame(n) {
+  const t = n / FPS;
+  swarm.step(1 / FPS);
+  const m = swarm.main.pos, tg = view.controls.target;
+  const push = ease(ramp(t, 0, 30));
+  tg.set(m[0] * 0.6, m[1] - 0.75, m[2] * 0.6 - 2.5);
+  const dist = 11.5 - 2.8 * push, az = -0.55 + 0.9 * push, el = 0.05 + 0.10 * Math.sin(t * 0.2);
+  view.camera.position.set(tg.x + dist * Math.sin(az) * Math.cos(el), tg.y + dist * Math.sin(el), tg.z + dist * Math.cos(az) * Math.cos(el));
+  view.camera.lookAt(tg);
+  view.render(1 / FPS);
+  op('shade', 1 - ease(ramp(t, 0, 1.5)) + ease(ramp(t, 29.2, 30)));
+  op('t1', ease(ramp(t, 0.8, 2)) * (1 - ease(ramp(t, 4.5, 5.5))));
+  op('t2', ease(ramp(t, 9, 10)) * (1 - ease(ramp(t, 15, 16))));
+  op('t3', ease(ramp(t, 24.5, 25.7)) * (1 - ease(ramp(t, 29.2, 30))));
+}
+window.VID = { frame, TOTAL, FPS };
+if (!new URLSearchParams(location.search).has('capture')) { let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick(); }
+</script>
+</body>
+</html>

@@ -60,6 +60,7 @@ export function panel(root, { w = 880, h = 420, sliders = [], toggles = [] }) {
 
 // 화면에 보일 때만 돌리는 고정 간격(1/30초) 반복
 export function loop(p, step, draw) {
+  if (window.__MANUAL) { window.__MANUAL.push({ p, step, draw }); draw(); return; }   // 영상 만들 때: 한 장면씩 직접 넘김
   let visible = true, last = performance.now(), acc = 0;
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(p.cv);
   const DT = 1 / 30;

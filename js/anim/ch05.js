@@ -5,11 +5,11 @@ export function mount(root) {
     { key: 'drag', label: '움직임이 남는 비율', min: 0.9, max: 0.999, step: 0.001, value: 0.985, dp: 3 },
     { key: 'grav', label: '아래로 당기는 힘', min: 0, max: 10, step: 0.5, value: 5, dp: 1 },
   ], toggles: [{ key: 'fix', label: '보정 켜기 (끌려간 거리의 90%를 지난 자리에도 반영)', value: true }] });
-  const g = p.g, N = 40, SEG = 0.08, S = 110, DT = 1 / 30;
+  const g = p.g, N = 40, SEG = 0.08, S = 85, DT = 1 / 30;
   let P = [], Q = [], drag = null, flips = 0, wasUp = false;
   const reset = () => { P = []; Q = []; for (let i = 0; i < N; i++) { P.push([0, -i * SEG]); Q.push([0, -i * SEG]); } flips = 0; };
   reset(); p.st.onReset = reset;
-  const toWorld = e => { const r = p.cv.getBoundingClientRect(); return [((e.clientX - r.left) * 880 / r.width - 440) / S, -((e.clientY - r.top) * 440 / r.height - 70) / S]; };
+  const toWorld = e => { const r = p.cv.getBoundingClientRect(); return [((e.clientX - r.left) * 880 / r.width - 440) / S, -((e.clientY - r.top) * 440 / r.height - 140) / S]; };
   p.cv.addEventListener('pointerdown', e => { drag = toWorld(e); p.cv.setPointerCapture(e.pointerId); });
   p.cv.addEventListener('pointermove', e => { if (drag) drag = toWorld(e); });
   p.cv.addEventListener('pointerup', () => { drag = null; });
@@ -28,7 +28,7 @@ export function mount(root) {
     const up = P[N - 1][1] > P[0][1]; if (up && !wasUp) flips++; wasUp = up;
   }, () => {
     g.fillStyle = C.bg; g.fillRect(0, 0, 880, 440);
-    const X = x => 440 + x * S, Y = y => 70 - y * S;
+    const X = x => 440 + x * S, Y = y => 140 - y * S;
     g.strokeStyle = C.grid; g.setLineDash([4, 6]); g.beginPath(); g.moveTo(0, Y(P[0][1])); g.lineTo(880, Y(P[0][1])); g.stroke(); g.setLineDash([]);
     label(g, '몸통 높이 — 촉수 끝이 이 선 위로 가면 "튀어 오름"', 12, Y(P[0][1]) - 8, C.sub, 12);
     for (let i = 1; i < N; i++) { g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(X(Q[i][0]) - 1.5, Y(Q[i][1]) - 1.5, 3, 3); }
