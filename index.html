@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해파리 수학 연구실 · creature_math_01_jellyfish</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="숫자와 한글 자모로 만든 해파리 — 코드 한 줄마다 들어 있는 수학을 직접 바꿔 보며 확인하는 연구실 콘텐츠">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; line-height:1.65; }
+  main { max-width:880px; margin:0 auto; padding:40px 24px 56px; }
+  .tag { font-size:13px; color:var(--sub); letter-spacing:.3px; }
+  h1 { font-size:30px; margin:6px 0 4px; letter-spacing:-.5px; }
+  .by { color:var(--sub); font-size:14px; margin:0 0 22px; }
+  .hero { display:block; border-radius:16px; overflow:hidden; box-shadow:0 8px 28px rgba(10,30,50,.18); }
+  .hero img { display:block; width:100%; }
+  .cta { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 8px; }
+  .cta a { text-decoration:none; padding:11px 18px; border-radius:10px; font-weight:600; font-size:15px; }
+  .cta a.main { background:var(--ink); color:#fff; }
+  .cta a.sub { border:1px solid var(--line); color:var(--ink); }
+  h2 { font-size:18px; margin:34px 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--sub); font-weight:600; font-size:13px; }
+  code { font-size:12.5px; background:#f3f6f9; padding:1px 5px; border-radius:4px; }
+  .soon { margin-top:28px; padding:14px 16px; border:1px dashed var(--line); border-radius:12px; color:var(--sub); font-size:14px; }
+  footer { margin-top:36px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="tag">creature_math_01 · 해파리</div>
+  <h1>해파리 수학 연구실</h1>
+  <p class="by">글 · 안상선 ((주)M-Robo 대표)</p>
+
+  <a class="hero" href="playground.html"><img src="img/preview_swarm.webp" alt="숫자와 자모로 만든 해파리 40마리가 바다 속을 헤엄치는 장면"></a>
+
+  <div class="cta">
+    <a class="main" href="playground.html">3D 놀이터 열기</a>
+    <a class="sub" href="playground.html?n=40">40마리 군무로 열기</a>
+    <a class="sub" href="https://github.com/adminmrobo/creature_math_01_jellyfish">저장소 보기</a>
+  </div>
+
+  <p>이 해파리는 몸통이 숫자 0~9, 촉수가 한글 자음, 입팔이 모음으로 되어 있습니다. 1.5초마다 오므렸다 펴며 위로 헤엄치고, 촉수는 앞 점을 따라 흐느적거립니다. 이 움직임은 모두 몇 줄의 수학으로 계산됩니다. 놀이터에서 값을 바꾸면 그 수학이 어떻게 움직임을 바꾸는지 바로 볼 수 있습니다.</p>
+
+  <h2>해파리 속 수학 일곱 가지</h2>
+  <table>
+    <tr><th>장</th><th>무엇을 하나</th><th>수학</th><th>놀이터 속 이름</th></tr>
+    <tr><td>1</td><td>위에서 아래 36줄 × 둘레 128개 = 4,608개 점 자리</td><td>구면좌표</td><td><code>rings</code></td></tr>
+    <tr><td>2</td><td>가장자리일수록 밝게</td><td>내적, 거듭제곱</td><td><code>fresnel</code></td></tr>
+    <tr><td>3</td><td>1.5초마다 0.18초 만에 오므리고 천천히 펴기</td><td>나머지 연산, 지수 감쇠</td><td><code>period</code> <code>fast</code> <code>slow</code></td></tr>
+    <tr><td>4</td><td>오므릴 때 밀고, 1/30초마다 속도의 98%만 남기</td><td>감쇠 운동</td><td><code>thrust</code> <code>water</code></td></tr>
+    <tr><td>5</td><td>점 72개 촉수가 앞 점을 따라가기</td><td>베를레 적분, 거리 고정</td><td><code>drag</code></td></tr>
+    <tr><td>6</td><td>멀수록 작고 흐리게</td><td>원근 투영</td><td>해파리 수 버튼</td></tr>
+    <tr><td>7</td><td>은은한 빛 번짐</td><td>가우시안 흐림</td><td><code>glow</code></td></tr>
+  </table>
+
+  <div class="soon">박사·주판봇·초파리·하루가 일곱 장을 작은 숫자로 하나씩 풀어 주는 해설 페이지와, 코드 한 줄마다 해파리가 완성되는 3D 영상을 준비하고 있습니다.</div>
+
+  <footer>
+    creature_math_01_jellyfish · 엔진 <a href="js/jelly-core.js">jelly-core.js</a> · 그리기 Three.js (MIT)
+  </footer>
+</main>
+</body>
+</html>
