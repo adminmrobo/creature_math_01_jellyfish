@@ -5,7 +5,7 @@ python3 build/build.py   (저장소 맨 위에서 실행)
 import html, json, os, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chapters import CAST, CHAPTERS
+from chapters import CAST, CHAPTERS, MORE_QUIZ
 
 SITE = "https://adminmrobo.github.io/creature_math_01_jellyfish/"
 AUTHOR = "안상선"
@@ -47,8 +47,11 @@ def page(c):
           "teaches": [k for k, _ in c["kg"]], "url": SITE + c["slug"] + ".html"}
     pager = '<div class="pager">' + (f'<a href="{prev_c["slug"]}.html"><small>← 앞 장</small>{prev_c["num"]}장 {E(prev_c["short"])}</a>' if prev_c else '<a href="index.html"><small>← 처음으로</small>해파리 수학 연구실</a>') \
             + (f'<a class="next" href="{next_c["slug"]}.html"><small>다음 장 →</small>{next_c["num"]}장 {E(next_c["short"])}</a>' if next_c else '<a class="next" href="practice/"><small>마지막 장 →</small>실전 연습장</a>') + "</div>"
-    quiz = c["quiz"]
-    opts = "".join(f'<button class="opt" data-ok="{1 if ok else 0}">{E(t)}</button>' for t, ok in quiz["opts"])
+    quizzes = [c["quiz"]] + MORE_QUIZ.get(c["num"], [])
+    def qhtml(k, q):
+        opts = "".join(f'<button class="opt" data-ok="{1 if ok else 0}">{E(t)}</button>' for t, ok in q["opts"])
+        return f'<div class="quiz" data-right="{E(q["right"])}" data-wrong="{E(q["wrong"])}"><b>질문 {k}. {E(q["q"])}</b><div class="opts">{opts}</div><div class="fb" aria-live="polite"></div></div>'
+    quiz_html = "".join(qhtml(k + 1, q) for k, q in enumerate(quizzes))
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -60,7 +63,8 @@ def page(c):
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:title" content="{c['num']}장 {E(c['title'])}">
 <meta property="og:description" content="{E(c['three'][0])}">
-<meta property="og:image" content="{SITE}img/cover_jellyfish.webp">
+<meta property="og:image" content="{SITE}img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -150,7 +154,7 @@ def page(c):
 
 <section class="step" id="quiz">
   <h2>⑧ 확인 질문</h2>
-  <div class="quiz" data-right="{E(quiz['right'])}" data-wrong="{E(quiz['wrong'])}"><b>{E(quiz['q'])}</b><div class="opts">{opts}</div><div class="fb" aria-live="polite"></div></div>
+  {quiz_html}
   {say([('doctor', c['close'])])}
 </section>
 

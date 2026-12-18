@@ -99,13 +99,17 @@ export function createView(container, swarm, opt = {}) {
   controls.minDistance = 1.2; controls.maxDistance = 30;
 
   const uniforms = {
-    uAtlas: { value: glyphAtlas() },
+    uAtlas: { value: glyphAtlas() },   // 먼저 기기 글꼴로 그리고, 미리 구운 글자판(img/glyph_atlas.png)이 오면 바꿈
     uFresnel: { value: swarm.p.fresnel },
     uFilm: { value: swarm.p.film },
     uScale: { value: 500 },
     uShade: { value: 1 },
     uColorMix: { value: 1 },
   };
+  new THREE.TextureLoader().load(new URL('../img/glyph_atlas.png', import.meta.url).href, t => {
+    t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
+    uniforms.uAtlas.value = t;          // 한글 글꼴이 없는 기기에서도 자모가 깨지지 않게
+  });
   const mat = new THREE.ShaderMaterial({
     uniforms, vertexShader: VERT, fragmentShader: FRAG,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -140,8 +144,14 @@ export function createView(container, swarm, opt = {}) {
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), swarm.p.glow, 0.42, 0.32);
   composer.addPass(bloom);
 
+  let fitted = false;
   function resize() {
     const w = container.clientWidth, h = container.clientHeight;
+    if (!fitted && !opt.capture && w / h < 0.8) {        // 폰처럼 세로로 긴 화면: 처음 한 번만 조금 멀리서 보기
+      const k = Math.pow(0.8 / (w / h), 0.85);
+      camera.position.sub(controls.target).multiplyScalar(k).add(controls.target);
+    }
+    fitted = true;
     renderer.setSize(w, h, false);
     renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
     composer.setSize(w, h);

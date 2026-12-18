@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg">
 <title>해파리 놀이터 · creature_math_01_jellyfish</title>
 <meta name="author" content="안상선 ((주)M-Robo 대표)">
 <style>
@@ -29,6 +30,8 @@
   .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
   .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
   .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .row small.hint { display:block; font-size:11.5px; color:var(--sub); line-height:1.45; margin-top:-2px; }
+  .row small.hint a { color:var(--accent); }
   .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
   button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
   button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
@@ -47,7 +50,7 @@
 <body>
 <header>
   <h1>해파리 놀이터 <span style="font-weight:400;color:var(--sub);font-size:15px">· 숫자와 자모로 만든 해파리</span></h1>
-  <p>마우스로 끌면 돌아가고, 휠로 가까이 가면 몸통이 숫자로, 촉수가 한글 자모로 되어 있는 것이 보입니다. 오른쪽 값을 바꾸며 수학이 움직임을 어떻게 바꾸는지 확인해 보세요.</p>
+  <p>마우스나 손가락으로 끌면 돌아가고, 휠이나 두 손가락으로 가까이 가면 몸통이 숫자로, 촉수가 한글 자모로 되어 있는 것이 보입니다. 값을 바꾸며(넓은 화면은 오른쪽, 폰은 아래) 수학이 움직임을 어떻게 바꾸는지 확인해 보세요.</p>
 </header>
 
 <div class="wrap">
@@ -61,7 +64,7 @@
     <p>괄호 안 영문은 엔진(<code>js/jelly-core.js</code>) 속 이름입니다.</p>
 
     <div class="group">
-      <h3>해파리 수 · 6장 원근</h3>
+      <h3>해파리 수 · <a href="ch06.html">6장 원근</a></h3>
       <div class="btns" id="countBtns">
         <button data-n="1" class="on">1마리</button><button data-n="10">10마리</button><button data-n="40">40마리 군무</button>
       </div>
@@ -69,33 +72,33 @@
 
     <div class="group">
       <h3>몸통 · 1장 구면좌표 / 2장 가장자리 빛</h3>
-      <div class="row"><label>위에서 아래 줄 수<code>rings</code><span class="v" id="v-rings"></span></label><input type="range" id="rings" min="4" max="36" step="1"></div>
-      <div class="row"><label>가장자리 빛 지수<code>fresnel</code><span class="v" id="v-fresnel"></span></label><input type="range" id="fresnel" min="0.5" max="6" step="0.1"></div>
-      <div class="row"><label>무지갯빛<code>film</code><span class="v" id="v-film"></span></label><input type="range" id="film" min="0" max="1" step="0.05"></div>
+      <div class="row"><label>위에서 아래 줄 수<code>rings</code><span class="v" id="v-rings"></span></label><input type="range" id="rings" min="4" max="36" step="1"><small class="hint">줄이 적으면 테두리만, 36줄이면 종 모양 · <a href="ch01.html">1장</a></small></div>
+      <div class="row"><label>가장자리 빛 지수<code>fresnel</code><span class="v" id="v-fresnel"></span></label><input type="range" id="fresnel" min="0.5" max="6" step="0.1"><small class="hint">올리면 아주 끝만 밝아지고 테두리가 얇아짐 · <a href="ch02.html">2장</a></small></div>
+      <div class="row"><label>무지갯빛<code>film</code><span class="v" id="v-film"></span></label><input type="range" id="film" min="0" max="1" step="0.05"><small class="hint">올리면 가장자리 무지갯빛이 진해짐</small></div>
     </div>
 
     <div class="group">
       <h3>박동 · 3장 주기 함수</h3>
       <canvas id="graph"></canvas>
-      <div class="row"><label>박동 주기(초)<code>period</code><span class="v" id="v-period"></span></label><input type="range" id="period" min="0.6" max="3" step="0.05"></div>
-      <div class="row"><label>오므리는 시간(초)<code>fast</code><span class="v" id="v-fast"></span></label><input type="range" id="fast" min="0.05" max="0.6" step="0.01"></div>
-      <div class="row"><label>펴지는 느림<code>slow</code><span class="v" id="v-slow"></span></label><input type="range" id="slow" min="0.1" max="1.5" step="0.05"></div>
+      <div class="row"><label>박동 주기(초)<code>period</code><span class="v" id="v-period"></span></label><input type="range" id="period" min="0.6" max="3" step="0.05"><small class="hint">올리면 박동이 느긋해짐 · <a href="ch03.html">3장</a></small></div>
+      <div class="row"><label>오므리는 시간(초)<code>fast</code><span class="v" id="v-fast"></span></label><input type="range" id="fast" min="0.05" max="0.6" step="0.01"><small class="hint">올리면 오므리는 동작이 느려짐</small></div>
+      <div class="row"><label>펴지는 느림<code>slow</code><span class="v" id="v-slow"></span></label><input type="range" id="slow" min="0.1" max="1.5" step="0.05"><small class="hint">올리면 더 천천히 펴짐</small></div>
     </div>
 
     <div class="group">
       <h3>헤엄 · 4장 감쇠 운동</h3>
-      <div class="row"><label>미는 힘<code>thrust</code><span class="v" id="v-thrust"></span></label><input type="range" id="thrust" min="0" max="6" step="0.1"></div>
-      <div class="row"><label>장면마다 남는 속도<code>water</code><span class="v" id="v-water"></span></label><input type="range" id="water" min="0.9" max="0.999" step="0.001"></div>
+      <div class="row"><label>미는 힘<code>thrust</code><span class="v" id="v-thrust"></span></label><input type="range" id="thrust" min="0" max="6" step="0.1"><small class="hint">올리면 한 번에 더 높이 뜀 · <a href="ch04.html">4장</a></small></div>
+      <div class="row"><label>장면마다 남는 속도<code>water</code><span class="v" id="v-water"></span></label><input type="range" id="water" min="0.9" max="0.999" step="0.001"><small class="hint">0.9로 내리면 1초 만에 속도의 96%가 사라짐 · <a href="ch04.html">4장</a></small></div>
     </div>
 
     <div class="group">
       <h3>촉수 · 5장 베를레 적분</h3>
-      <div class="row"><label>움직임이 남는 비율<code>drag</code><span class="v" id="v-drag"></span></label><input type="range" id="drag" min="0.9" max="0.999" step="0.001"></div>
+      <div class="row"><label>움직임이 남는 비율<code>drag</code><span class="v" id="v-drag"></span></label><input type="range" id="drag" min="0.9" max="0.999" step="0.001"><small class="hint">0.999면 출렁출렁, 0.9면 뻣뻣 · <a href="ch05.html">5장</a></small></div>
     </div>
 
     <div class="group">
       <h3>빛 번짐 · 7장 가우시안 흐림</h3>
-      <div class="row"><label>번짐 세기<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="3" step="0.05"></div>
+      <div class="row"><label>번짐 세기<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="3" step="0.05"><small class="hint">너무 올리면 화면이 하얗게 번짐 · <a href="ch07.html">7장</a></small></div>
     </div>
 
     <div class="group">
@@ -179,7 +182,7 @@ function status() {
     `<span>글자 <b>${swarm.count.toLocaleString()}</b></span>` +
     `<span>해파리 <b>${swarm.n}</b></span>` +
     `<span>박동 <b>${swarm.main.s.toFixed(2)}</b></span>` +
-    `<span>깊이 <b>${swarm.depthMeters} m</b></span>` +
+    `<span>깊이 <b>${swarm.depthMeters} m</b> <small style="color:#8a96a3">(놀이용 값)</small></span>` +
     `<span class="live">● ${paused ? '멈춤' : '움직이는 중'} · ${Math.round(fps)} fps</span>`;
 }
 

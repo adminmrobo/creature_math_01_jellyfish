@@ -52,7 +52,7 @@ python3 -m http.server 8000
    - `video/cinematic_16x9.mp4` — 가로 30초 시네마틱 (`video/cinematic.html`)
 5. 지식 색인·꾸러미 `data/ontology.json`, 페이지 빌드 `python3 build/build.py`
 
-영감: 크리에이티브 코딩 영상 한 편(점으로 된 해파리가 코드 한 줄마다 완성되는 구성). 원리만 참고했고, 코드·디자인은 이 저장소에서 새로 만들었습니다.
+영감: volkhv glyphs의 크리에이티브 코딩 영상(점으로 된 해파리가 코드 한 줄마다 완성되는 구성). 원리만 참고했고, 코드·디자인·글자 구성(숫자·한글 자모)은 이 저장소에서 새로 만들었습니다.
 
 ## 그림
 
