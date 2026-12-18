@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해파리 놀이터 · creature_math_01_jellyfish</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; --amber:#e0952f; --coral:#e2577f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  header { padding:22px 28px 10px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:22px; padding:10px 28px 28px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; height:min(78vh, 860px); min-height:460px; border-radius:16px; overflow:hidden; background:#02060b; box-shadow:0 6px 24px rgba(10,30,50,.18); }
+  .stage canvas { display:block; cursor:grab; }
+  .status { margin-top:10px; font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace; font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:18px; }
+  .status b { color:var(--ink); font-weight:600; }
+  .status .live { color:var(--accent); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; align-self:start; }
+  .panel h2 { font-size:15px; margin:0 0 4px; }
+  .panel h2 + p { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .group { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .group h3 { margin:0 0 6px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .row { margin:8px 0 10px; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
+  .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  canvas#graph { width:100%; height:86px; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 0; }
+  footer { padding:0 28px 26px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/build/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>해파리 놀이터 <span style="font-weight:400;color:var(--sub);font-size:15px">· 숫자와 자모로 만든 해파리</span></h1>
+  <p>마우스로 끌면 돌아가고, 휠로 가까이 가면 몸통이 숫자로, 촉수가 한글 자모로 되어 있는 것이 보입니다. 오른쪽 값을 바꾸며 수학이 움직임을 어떻게 바꾸는지 확인해 보세요.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage"></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <aside class="panel">
+    <h2>값 바꿔 보기</h2>
+    <p>괄호 안 영문은 엔진(<code>js/jelly-core.js</code>) 속 이름입니다.</p>
+
+    <div class="group">
+      <h3>해파리 수 · 6장 원근</h3>
+      <div class="btns" id="countBtns">
+        <button data-n="1" class="on">1마리</button><button data-n="10">10마리</button><button data-n="40">40마리 군무</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>몸통 · 1장 구면좌표 / 2장 가장자리 빛</h3>
+      <div class="row"><label>위에서 아래 줄 수<code>rings</code><span class="v" id="v-rings"></span></label><input type="range" id="rings" min="4" max="36" step="1"></div>
+      <div class="row"><label>가장자리 빛 지수<code>fresnel</code><span class="v" id="v-fresnel"></span></label><input type="range" id="fresnel" min="0.5" max="6" step="0.1"></div>
+      <div class="row"><label>무지갯빛<code>film</code><span class="v" id="v-film"></span></label><input type="range" id="film" min="0" max="1" step="0.05"></div>
+    </div>
+
+    <div class="group">
+      <h3>박동 · 3장 주기 함수</h3>
+      <canvas id="graph"></canvas>
+      <div class="row"><label>박동 주기(초)<code>period</code><span class="v" id="v-period"></span></label><input type="range" id="period" min="0.6" max="3" step="0.05"></div>
+      <div class="row"><label>오므리는 시간(초)<code>fast</code><span class="v" id="v-fast"></span></label><input type="range" id="fast" min="0.05" max="0.6" step="0.01"></div>
+      <div class="row"><label>펴지는 느림<code>slow</code><span class="v" id="v-slow"></span></label><input type="range" id="slow" min="0.1" max="1.5" step="0.05"></div>
+    </div>
+
+    <div class="group">
+      <h3>헤엄 · 4장 감쇠 운동</h3>
+      <div class="row"><label>미는 힘<code>thrust</code><span class="v" id="v-thrust"></span></label><input type="range" id="thrust" min="0" max="6" step="0.1"></div>
+      <div class="row"><label>장면마다 남는 속도<code>water</code><span class="v" id="v-water"></span></label><input type="range" id="water" min="0.9" max="0.999" step="0.001"></div>
+    </div>
+
+    <div class="group">
+      <h3>촉수 · 5장 베를레 적분</h3>
+      <div class="row"><label>움직임이 남는 비율<code>drag</code><span class="v" id="v-drag"></span></label><input type="range" id="drag" min="0.9" max="0.999" step="0.001"></div>
+    </div>
+
+    <div class="group">
+      <h3>빛 번짐 · 7장 가우시안 흐림</h3>
+      <div class="row"><label>번짐 세기<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="3" step="0.05"></div>
+    </div>
+
+    <div class="group">
+      <div class="btns">
+        <button id="pause">일시정지</button>
+        <button id="zoom">글자 가까이 보기</button>
+        <button id="reset">처음 값으로</button>
+      </div>
+      <p class="hint">초파리처럼 값을 끝까지 밀어 보세요. 촉수 비율을 0.999로 올리면 출렁거리고, 0.9로 내리면 뻣뻣해집니다.</p>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  creature_math_01_jellyfish · 글 · 안상선 ((주)M-Robo 대표) · 엔진 <a href="js/jelly-core.js">jelly-core.js</a> · 그리기 Three.js (MIT)
+</footer>
+
+<script type="module">
+import { Swarm, DEFAULTS, pulse } from './js/jelly-core.js';
+import { createView } from './js/jelly-render.js';
+
+const Q = new URLSearchParams(location.search);
+const capture = Q.has('capture');
+const swarm = new Swarm({}, { count: +(Q.get('n') || 1) });
+const view = createView(document.getElementById('stage'), swarm, { capture, pixelRatio: capture ? 1 : undefined });
+addEventListener('resize', view.resize);
+
+const keys = ['rings', 'fresnel', 'film', 'period', 'fast', 'slow', 'thrust', 'water', 'drag', 'glow'];
+const fmt = { rings: 0, period: 2, fast: 2, slow: 2, thrust: 1, water: 3, drag: 3, fresnel: 1, film: 2, glow: 2 };
+function syncUI() {
+  for (const k of keys) {
+    document.getElementById(k).value = swarm.p[k];
+    document.getElementById('v-' + k).textContent = (+swarm.p[k]).toFixed(fmt[k]);
+  }
+}
+for (const k of keys) {
+  document.getElementById(k).addEventListener('input', e => {
+    swarm.p[k] = +e.target.value;
+    document.getElementById('v-' + k).textContent = (+swarm.p[k]).toFixed(fmt[k]);
+    if (k === 'rings') { swarm.rebuild(); view.attach(); }
+  });
+}
+syncUI();
+
+document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === swarm.n));
+document.querySelectorAll('#countBtns button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', x === b));
+  swarm.n = +b.dataset.n; swarm.rebuild(); view.attach();
+}));
+let paused = false;
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? '다시 움직이기' : '일시정지'; e.target.classList.toggle('on', paused); };
+document.getElementById('zoom').onclick = () => view.zoomTo(2.2);
+document.getElementById('reset').onclick = () => { Object.assign(swarm.p, DEFAULTS); swarm.rebuild(); view.attach(); syncUI(); view.zoomTo(7.2); };
+
+// 박동 그래프 (3장)
+const gc = document.getElementById('graph'), g = gc.getContext('2d');
+function drawGraph() {
+  const w = gc.clientWidth, h = gc.clientHeight, dpr = devicePixelRatio || 1;
+  if (gc.width !== w * dpr) { gc.width = w * dpr; gc.height = h * dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const p = swarm.p, span = p.period * 2, pad = 8, top = 12, bot = h - 16;
+  g.strokeStyle = '#e3e8ee'; g.beginPath(); g.moveTo(pad, bot); g.lineTo(w - pad, bot); g.stroke();
+  g.fillStyle = 'rgba(224,149,47,.15)';
+  for (let c = 0; c < 2; c++) { const x0 = pad + (c * p.period / span) * (w - 2 * pad); g.fillRect(x0, top, (p.fast / span) * (w - 2 * pad), bot - top); }
+  g.strokeStyle = '#2f7fb8'; g.lineWidth = 2; g.beginPath();
+  for (let i = 0; i <= 200; i++) { const t = span * i / 200, x = pad + (i / 200) * (w - 2 * pad), y = bot - pulse(t, p.period, p.fast, p.slow) * (bot - top); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.stroke();
+  const tt = (swarm.main.t % span), x = pad + (tt / span) * (w - 2 * pad), y = bot - pulse(tt, p.period, p.fast, p.slow) * (bot - top);
+  g.fillStyle = '#e2577f'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill();
+  g.fillStyle = '#5b6878'; g.font = '11px sans-serif';
+  g.fillText('주황 구간 = 오므림 (fast)', pad, h - 3);
+  g.fillText(p.period.toFixed(2) + '초 × 2', w - pad - 62, h - 3);
+}
+
+const statusEl = document.getElementById('status');
+let fps = 30, last = performance.now();
+function status() {
+  statusEl.innerHTML =
+    `<span>글자 <b>${swarm.count.toLocaleString()}</b></span>` +
+    `<span>해파리 <b>${swarm.n}</b></span>` +
+    `<span>박동 <b>${swarm.main.s.toFixed(2)}</b></span>` +
+    `<span>깊이 <b>${swarm.depthMeters} m</b></span>` +
+    `<span class="live">● ${paused ? '멈춤' : '움직이는 중'} · ${Math.round(fps)} fps</span>`;
+}
+
+// 고정 간격(1/30초)으로 계산하고, 화면은 할 수 있는 만큼 그린다
+const DT = 1 / 30; let acc = 0;
+function loop(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  fps = fps * 0.95 + (1 / Math.max(real, 1e-3)) * 0.05;
+  if (!paused) { acc += real; while (acc >= DT) { swarm.step(DT); acc -= DT; } }
+  view.render(real); drawGraph(); status();
+  requestAnimationFrame(loop);
+}
+
+if (capture) {
+  window.JELLY = { swarm, view, step(n = 1) { for (let i = 0; i < n; i++) swarm.step(DT); }, render() { view.render(DT); drawGraph(); status(); } };
+  window.JELLY.render();
+} else requestAnimationFrame(loop);
+</script>
+</body>
+</html>
