@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>영상 렌더링 · creature_math_01_jellyfish</title>
+<!-- 이 페이지는 영상(jelly_build.mp4)을 한 장면씩 그리기 위한 것입니다. 브라우저에서 열면 그대로 재생됩니다. -->
+<style>
+  html, body { margin:0; background:#05101a; }
+  #frame { position:relative; width:720px; height:1280px; overflow:hidden; background:#05101a; font-family:'Noto Sans KR','Noto Sans CJK KR',sans-serif; }
+  #stage { position:absolute; left:0; top:0; width:720px; height:820px; }
+  #title { position:absolute; left:0; right:0; top:34px; text-align:center; color:#e8f4ff; transition:none; }
+  #title h1 { margin:0; font-size:40px; font-weight:700; letter-spacing:-0.5px; text-shadow:0 2px 18px rgba(0,0,0,.6); }
+  #title p { margin:6px 0 0; font-size:20px; color:#9fc3dc; }
+  #hud { position:absolute; left:24px; top:770px; font:15px 'DejaVu Sans Mono',monospace; color:#7fa7c2; }
+  #code { position:absolute; left:0; top:820px; width:720px; height:460px; background:#0b1219; border-top:1px solid #1d2b38; }
+  #bar { height:40px; display:flex; align-items:center; gap:8px; padding:0 18px; border-bottom:1px solid #1a2631; color:#6f8799; font:14px 'DejaVu Sans Mono',monospace; }
+  #bar i { width:11px; height:11px; border-radius:50%; display:inline-block; }
+  #lines { padding:14px 0 0; font:19px/1.75 'DejaVu Sans Mono',monospace; color:#d7e3ee; }
+  .ln { display:flex; white-space:pre; }
+  .ln .no { width:46px; text-align:right; padding-right:16px; color:#3d5163; }
+  .ln.active { background:rgba(127,211,255,.07); }
+  .kw { color:#ff9ac1; } .fn { color:#7fd3ff; } .num { color:#f2b155; } .cm { color:#5f7f62; } .arg { color:#c7a6ff; }
+  .cur { display:inline-block; width:10px; height:22px; background:#7fd3ff; vertical-align:-4px; }
+  #status { position:absolute; left:18px; bottom:14px; font:14px 'DejaVu Sans Mono',monospace; color:#6f8799; }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; background:rgba(3,10,16,.0); opacity:0; }
+  #end h2 { font-size:44px; margin:0 0 10px; text-shadow:0 2px 20px rgba(0,0,0,.7); }
+  #end p { font-size:21px; margin:4px 0; color:#cfe3f2; text-shadow:0 2px 12px rgba(0,0,0,.8); }
+  #end small { font:16px 'DejaVu Sans Mono',monospace; color:#8fb3cc; margin-top:16px; }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="frame">
+  <div id="stage"></div>
+  <div id="title"><h1>해파리 한 마리, 수학 몇 줄</h1><p>creature_math_01 · 해파리 수학 연구실</p></div>
+  <div id="hud"></div>
+  <div id="code"><div id="bar"><i style="background:#ff6b6b"></i><i style="background:#ffd166"></i><i style="background:#06d6a0"></i>&nbsp; jelly_summary.py — 장별 요약 코드</div><div id="lines"></div><div id="status"></div></div>
+  <div id="end"><h2>코드 몇 줄 = 수학 일곱 가지</h2><p>구면좌표 · 내적 · 나머지 연산 · 감쇠 운동</p><p>베를레 적분 · 원근 투영 · 가우시안 흐림</p><small>실제 코드와 해설: adminmrobo.github.io/creature_math_01_jellyfish</small></div>
+</div>
+<script type="module">
+import { Swarm } from '../js/jelly-core.js';
+import { createView } from '../js/jelly-render.js';
+
+const FPS = 30, TOTAL = 40 * FPS;
+const CODE = [
+  { t: [['kw', 'import'], ['', ' jelly'], ['cm', '                      # 요약 코드']], at: 2.4, fx: null },
+  { t: [['', 'j = jelly.'], ['fn', 'dome'], ['', '('], ['arg', 'rings'], ['', '='], ['num', '36'], ['', ', '], ['arg', 'ribs'], ['', '='], ['num', '128'], ['', ')'], ['cm', '  # 1장']], at: 3.4, fx: [5.0, 8.0] },
+  { t: [['', 'j.'], ['fn', 'shade'], ['', '('], ['arg', 'fresnel'], ['', '='], ['num', '2.2'], ['', ')'], ['cm', '              # 2장']], at: 8.0, fx: [9.0, 11.0] },
+  { t: [['', 'j.'], ['fn', 'color'], ['', '('], ['arg', 'canals'], ['', '='], ['num', '16'], ['', ', '], ['arg', 'gonads'], ['', '='], ['num', '4'], ['', ')']], at: 11.0, fx: [12.0, 13.5] },
+  { t: [['', 'j.'], ['fn', 'tentacles'], ['', '('], ['num', '16'], ['', ', '], ['arg', 'segs'], ['', '='], ['num', '72'], ['', ', '], ['arg', 'drag'], ['', '='], ['num', '.985'], ['', ')'], ['cm', ' # 5장']], at: 13.5, fx: [15.0, 18.0] },
+  { t: [['', 'j.'], ['fn', 'pulse'], ['', '('], ['arg', 'period'], ['', '='], ['num', '1.5'], ['', ', '], ['arg', 'fast'], ['', '='], ['num', '.18'], ['', ')'], ['cm', '    # 3장']], at: 18.0, fx: [19.0, 21.0] },
+  { t: [['', 'j.'], ['fn', 'swim'], ['', '('], ['arg', 'thrust'], ['', '='], ['num', '2.6'], ['', ', '], ['arg', 'water'], ['', '='], ['num', '.98'], ['', ')'], ['cm', '     # 4장']], at: 21.0, fx: [22.0, 24.0] },
+  { t: [['', 'j.'], ['fn', 'glow'], ['', '('], ['arg', 'radius'], ['', '='], ['num', '12'], ['', ')'], ['cm', '                 # 7장']], at: 24.0, fx: [25.0, 27.0] },
+  { t: [['', 'jelly.'], ['fn', 'spawn'], ['', '('], ['arg', 'count'], ['', '='], ['num', '40'], ['', ', '], ['arg', 'depth'], ['', '=('], ['num', '.3'], ['', ','], ['num', '.9'], ['', '))'], ['cm', ' # 6장']], at: 27.0, fx: [28.5, 33.0] },
+];
+const TYPE = 1.0;                                     // 한 줄 치는 데 1초
+const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const ease = x => x * x * (3 - 2 * x);
+
+const swarm = new Swarm({ glow: 0, fresnel: 2.2, film: 0, squeeze: 0, thrust: 0 }, { count: 40, seed: 7 });
+const view = createView(document.getElementById('stage'), swarm, { capture: true, pixelRatio: 1 });
+view.setFollow(false);
+const base = swarm.size.slice();
+const main = swarm.main;
+
+// 점마다 '언제 나타나는가' 정하기
+const role = new Uint8Array(swarm.count), frac = new Float32Array(swarm.count);
+{ const rings = swarm.p.rings, ribs = swarm.p.ribs, grid = rings * ribs; let i = 0;
+  for (; i < grid; i++) { role[i] = 1; frac[i] = (Math.floor(i / ribs) + 1) / rings; }      // 몸통: 줄 차례대로
+  for (; i < main.nSurf; i++) role[i] = swarm.kind[i] === 2 ? 2 : 3;                        // 2 = 생식선, 3 = 테두리 구슬
+  for (const c of main.chains) {
+    const per = c.type === 'tent' ? 1 : main.fr;
+    for (let k = 0; k < c.n; k++) for (let m = 0; m < per; m++) { role[i] = 4; frac[i] = (k + 1) / c.n; i++; }
+  }
+  for (; i < swarm.count; i++) role[i] = 5; }                                               // 다른 해파리
+
+const lines = document.getElementById('lines');
+function drawCode(t) {
+  let html = '', active = -1;
+  CODE.forEach((L, n) => {
+    if (t < L.at) return;
+    const full = L.t.map(x => x[1]).join(''), shown = Math.floor(full.length * Math.min(1, (t - L.at) / TYPE));
+    let left = shown, h = '';
+    for (const [cls, s] of L.t) { if (left <= 0) break; const part = s.slice(0, left); left -= part.length; h += cls ? `<span class="${cls}">${part.replace(/</g, '&lt;')}</span>` : part.replace(/</g, '&lt;'); }
+    const typing = shown < full.length; if (typing || n === CODE.length - 1 || t < (CODE[n + 1]?.at ?? 1e9)) active = n;
+    const cursor = (n === active && Math.floor(t * 2) % 2 === 0) ? '<span class="cur"></span>' : '';
+    html += `<div class="ln${n === active ? ' active' : ''}"><span class="no">${n + 1}</span>${h}${cursor}</div>`;
+  });
+  lines.innerHTML = html;
+}
+
+const hud = document.getElementById('hud'), status = document.getElementById('status'), title = document.getElementById('title'), end = document.getElementById('end');
+const sizeAttr = () => view.geo.attributes.aSize;
+let frameNo = -1;
+function frame(n, draw = true) {
+  if (n !== frameNo + 1) throw new Error('frames must be sequential');
+  frameNo = n;
+  const t = n / FPS, P = swarm.p;
+  // 단계별 값
+  const dome = ease(ramp(t, 5.0, 8.0)), shade = ease(ramp(t, 9.0, 11.0)), color = ease(ramp(t, 12.0, 13.5));
+  const tent = ease(ramp(t, 15.0, 18.0)), pulseOn = ease(ramp(t, 19.0, 21.0)), swim = ease(ramp(t, 22.0, 24.0));
+  const glow = ease(ramp(t, 25.0, 27.0)), spawn = ease(ramp(t, 28.5, 33.0));
+  P.squeeze = 0.24 * pulseOn; P.thrust = 2.6 * swim; P.glow = 0.45 * glow; P.film = 0.8 * color;
+  view.uniforms.uShade.value = shade; view.uniforms.uColorMix.value = color;
+  swarm.step(1 / FPS);
+  // 보이는 점만 크기 주기
+  const S = swarm.size;
+  for (let i = 0; i < S.length; i++) {
+    const r = role[i]; let k = 0;
+    if (r === 1) k = frac[i] <= dome * 1.0001 ? 1 : 0;
+    else if (r === 2) k = color;
+    else if (r === 3) k = ramp(dome, 0.95, 1);
+    else if (r === 4) k = frac[i] <= tent ? 1 : 0;
+    else k = spawn;
+    S[i] = base[i] * k;
+  }
+  sizeAttr().needsUpdate = true;
+  if (!draw) return;
+  // 카메라: 처음엔 가까이, 마지막에 멀리 + 천천히 돌기
+  const m = main.pos, tg = view.controls.target;
+  tg.set(m[0] * (1 - 0.7 * spawn), m[1] - 0.15 - 0.75 * tent - 0.2 * spawn, m[2] * (1 - 0.7 * spawn) - 3 * spawn);
+  const dist = 6.4 + 1.6 * tent + 4.0 * spawn, az = 0.3 + 0.01 * t - 0.25 * spawn, el = 0.18 - 0.06 * spawn;
+  view.camera.position.set(tg.x + dist * Math.sin(az) * Math.cos(el), tg.y + dist * Math.sin(el), tg.z + dist * Math.cos(az) * Math.cos(el));
+  view.camera.lookAt(tg);
+  view.render(1 / FPS);
+  // 글자 · 숫자
+  title.style.opacity = String(1 - ramp(t, 2.0, 3.2));
+  end.style.opacity = String(ease(ramp(t, 36.0, 37.2)));
+  end.style.background = `rgba(3,10,16,${0.55 * ease(ramp(t, 36.0, 37.2))})`;
+  let shown = 0; for (let i = 0; i < S.length; i++) if (S[i] > 0) shown++;
+  hud.textContent = t >= 5 ? `글자 ${shown.toLocaleString()} · 해파리 ${spawn > 0.02 ? 40 : 1} · 박동 ${pulseOn > 0.01 ? main.s.toFixed(2) : "—"} · 깊이 ${swarm.depthMeters} m(놀이용)` : '';
+  drawCode(t);
+  status.textContent = `● ${t.toFixed(1)}s  ·  ${Math.min(CODE.length, CODE.filter(L => t >= L.at).length)}/${CODE.length}줄`;
+}
+window.VID = { frame, TOTAL, FPS };
+if (!new URLSearchParams(location.search).has('capture')) {
+  let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick();
+}
+</script>
+</body>
+</html>

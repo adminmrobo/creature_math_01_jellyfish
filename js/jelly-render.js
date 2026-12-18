@@ -46,7 +46,7 @@ function seaBackground() {
 
 const VERT = /* glsl */`
 attribute vec3 aNormal; attribute vec3 aColor; attribute float aSize; attribute float aGlyph; attribute float aKind;
-uniform float uFresnel; uniform float uFilm; uniform float uScale;
+uniform float uFresnel; uniform float uFilm; uniform float uScale; uniform float uShade; uniform float uColorMix;
 varying vec3 vColor; varying float vGlyph;
 void main(){
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
@@ -58,10 +58,11 @@ void main(){
   float surf = step(aKind, 1.5);                         // 몸통(0)·호박색 줄(1)만 프레넬 적용
   vec3 film = 0.5 + 0.5 * cos(6.2831 * (vec3(0.0, 0.33, 0.67) + f * 0.9 + 0.12));
   vec3 c = mix(aColor, aColor * 0.55 + film * 0.6, uFilm * surf * step(aKind, 0.5));
-  float b = mix(1.0, 0.12 + 1.5 * f, surf);
+  float b = mix(1.0, mix(0.55, 0.12 + 1.5 * f, uShade), surf);   // uShade 0 = 고른 밝기(영상 앞부분), 1 = 가장자리 빛
   if (aKind > 2.5 && aKind < 3.5) b = 2.2;                // 테두리 구슬
   if (aKind > 1.5 && aKind < 2.5) b = 2.0;                // 산호색 고리는 또렷하게
-  if (aKind > 0.5 && aKind < 1.5) b = max(b, 1.2);       // 호박색 줄도 또렷하게
+  if (aKind > 0.5 && aKind < 1.5) b = max(b, mix(b, 1.2, uColorMix));       // 호박색 줄도 또렷하게
+  c = mix(vec3(0.78, 0.86, 1.0), c, uColorMix);        // uColorMix 0 = 색 입히기 전
   float dist = -mv.z;
   float haze = clamp(1.15 - dist / 26.0, 0.18, 1.0);   // 멀수록 흐리게
   vColor = c * b * haze * 0.36;
@@ -102,6 +103,8 @@ export function createView(container, swarm, opt = {}) {
     uFresnel: { value: swarm.p.fresnel },
     uFilm: { value: swarm.p.film },
     uScale: { value: 500 },
+    uShade: { value: 1 },
+    uColorMix: { value: 1 },
   };
   const mat = new THREE.ShaderMaterial({
     uniforms, vertexShader: VERT, fragmentShader: FRAG,
@@ -166,7 +169,7 @@ export function createView(container, swarm, opt = {}) {
   }
 
   return {
-    renderer, scene, camera, controls, bloom, composer, resize, render, attach,
+    renderer, scene, camera, controls, bloom, composer, resize, render, attach, uniforms, get geo() { return geo; },
     setFollow(v) { follow = v; },
     zoomTo(dist, off = dist < 4 ? 0.1 : 1.0) {
       lookOff = off;
