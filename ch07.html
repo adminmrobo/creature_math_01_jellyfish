@@ -17,7 +17,7 @@
 </head>
 <body>
 <main>
-<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 구면좌표</a><a href="ch02.html">2 가장자리 빛</a><a href="ch03.html">3 박동</a><a href="ch04.html">4 헤엄</a><a href="ch05.html">5 촉수</a><a href="ch06.html">6 원근</a><a href="ch07.html" class=on>7 빛 번짐</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 구면좌표</a><a href="ch02.html">2 가장자리 빛</a><a href="ch03.html">3 박동</a><a href="ch04.html">4 헤엄</a><a href="ch05.html">5 촉수</a><a href="ch06.html">6 원근</a><a href="ch07.html" class=on>7 빛 번짐</a><a href="ch08.html">8 소용돌이</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
 <div class="kicker">해파리 수학 연구실 · 7장</div>
 <h1>은은한 빛 번짐 — 가우시안 흐림</h1>
 <figure class="hero"><img src="img/cover_jellyfish.webp" alt="연구실 식구 표지: 수조 속 해파리 봇이 은은하게 빛나고, 식구들이 저마다 해파리를 살핀다." width="1200" height="675"><figcaption>연구실 식구 표지: 수조 속 해파리 봇이 은은하게 빛나고, 식구들이 저마다 해파리를 살핀다.</figcaption></figure>
@@ -26,7 +26,7 @@
   <h3>처음 오신 분께 — 이 장을 3줄로</h3>
   <ol><li><b>무엇을:</b> 밝은 점 주변에 빛이 은은하게 번지는 효과를 만듭니다.</li><li><b>왜 중요한가:</b> 빛 번짐이 없으면 해파리가 딱딱한 점 모음으로 보이고, 너무 세면 화면 전체가 하얗게 됩니다.</li><li><b>현장에서는:</b> 사진 앱의 흐림 효과, 의료 영상의 잡음 줄이기, 카메라 노출 보정에 같은 계산이 들어갑니다.</li></ol>
   <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
-  <div class="map" aria-label="전체 지도"><span class="">1 구면좌표</span><i>→</i><span class="">2 가장자리 빛</span><i>→</i><span class="">3 박동</span><i>→</i><span class="">4 헤엄</span><i>→</i><span class="">5 촉수</span><i>→</i><span class="">6 원근</span><i>→</i><span class="on">7 빛 번짐</span></div>
+  <div class="map" aria-label="전체 지도"><span class="">1 구면좌표</span><i>→</i><span class="">2 가장자리 빛</span><i>→</i><span class="">3 박동</span><i>→</i><span class="">4 헤엄</span><i>→</i><span class="">5 촉수</span><i>→</i><span class="">6 원근</span><i>→</i><span class="on">7 빛 번짐</span><i>→</i><span class="">8 소용돌이</span></div>
 </div>
 <nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
 
@@ -157,10 +157,10 @@ plt.tight_layout(); plt.savefig(&quot;ch07_glow.png&quot;)
   <h2>⑧ 확인 질문</h2>
   <div class="quiz" data-right="맞아요. 1 ÷ 2.484 = 0.403입니다." data-wrong="가운데의 나누기 전 값 1을 합계 2.484로 나눠 보세요."><b>질문 1. σ = 1, 반지름 2일 때 가운데 점이 받는 몫은? (나누기 전 합계 2.484)</b><div class="opts"><button class="opt" data-ok="0">1</button><button class="opt" data-ok="1">0.403</button><button class="opt" data-ok="0">0.244</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.607 ÷ 2.484 = 0.244입니다." data-wrong="0.607은 나누기 전 값이에요. 합계 2.484로 나눠 보세요."><b>질문 2. σ = 1, 반지름 2에서 바로 옆 점이 받는 몫은?</b><div class="opts"><button class="opt" data-ok="0">0.607</button><button class="opt" data-ok="1">0.244</button><button class="opt" data-ok="0">0.054</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 이 놀이터를 처음 만들었을 때 화면이 하얗게 번진 이유가 바로 이것이었습니다." data-wrong="7장 실험에서 &#x27;밝은 것만 골라서 흐리기&#x27;를 꺼 보세요."><b>질문 3. 밝은 점만 고르지 않고 그림 전체를 흐려서 더하면?</b><div class="opts"><button class="opt" data-ok="0">점이 더 또렷해진다</button><button class="opt" data-ok="0">아무 변화가 없다</button><button class="opt" data-ok="1">배경까지 뿌옇게 된다</button></div><div class="fb" aria-live="polite"></div></div>
   <p><a class="playlink" href="worksheet/ch07.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="64" height="64"><div class="b"><span class="who">박사</span>일곱 장을 모두 지나왔습니다. 놀이터로 가서 일곱 가지를 한꺼번에 바꿔 보세요.</div></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="64" height="64"><div class="b"><span class="who">박사</span>일곱 장으로 해파리 그림은 완성입니다. 보너스 8장에서는 해파리가 물에 남기는 소용돌이를 수학으로 봅니다.</div></div></div>
 </section>
 
-<div class="pager"><a href="ch06.html"><small>← 앞 장</small>6장 원근</a><a class="next" href="practice/"><small>마지막 장 →</small>실전 연습장</a></div>
+<div class="pager"><a href="ch06.html"><small>← 앞 장</small>6장 원근</a><a class="next" href="ch08.html"><small>다음 장 →</small>8장 소용돌이</a></div>
 
 <section id="kg" aria-label="지식 색인">
   <h3>지식 색인</h3>

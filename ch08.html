@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8장 해파리가 남기는 소용돌이 고리 — 스토크스 정리 · 해파리 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="해파리가 오므릴 때 갓 가장자리에 생기는 소용돌이의 세기(순환)를 숫자 하나로 잽니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="8장 해파리가 남기는 소용돌이 고리 — 스토크스 정리">
+<meta property="og:description" content="해파리가 오므릴 때 갓 가장자리에 생기는 소용돌이의 세기(순환)를 숫자 하나로 잽니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "해파리가 남기는 소용돌이 고리 — 스토크스 정리", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["순환(circulation)", "회전도(curl)", "스토크스 정리", "소용돌이 고리"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch08.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 구면좌표</a><a href="ch02.html">2 가장자리 빛</a><a href="ch03.html">3 박동</a><a href="ch04.html">4 헤엄</a><a href="ch05.html">5 촉수</a><a href="ch06.html">6 원근</a><a href="ch07.html">7 빛 번짐</a><a href="ch08.html" class=on>8 소용돌이</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">해파리 수학 연구실 · 8장</div>
+<h1>해파리가 남기는 소용돌이 고리 — 스토크스 정리</h1>
+<figure class="hero"><img src="img/scene_01_haru_pulse.webp" alt="하루가 다이얼을 돌리자 해파리 봇이 위로 튀어 오른다. 이번 장은 그 순간 갓 가장자리 아래에 말려 남는 물의 소용돌이를 본다." width="1200" height="675"><figcaption>하루가 다이얼을 돌리자 해파리 봇이 위로 튀어 오른다. 이번 장은 그 순간 갓 가장자리 아래에 말려 남는 물의 소용돌이를 본다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 해파리가 오므릴 때 갓 가장자리에 생기는 소용돌이의 세기(순환)를 숫자 하나로 잽니다.</li><li><b>왜 중요한가:</b> 물살을 점마다 다 재지 않아도, 둘레 한 바퀴만 걸으면 안쪽 소용돌이를 모두 더한 값을 얻습니다.</li><li><b>현장에서는:</b> 비행기 날개가 뜨는 힘, 태풍의 세기, 풍력 발전기 뒤 물살 분석에 같은 생각을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 구면좌표</span><i>→</i><span class="">2 가장자리 빛</span><i>→</i><span class="">3 박동</span><i>→</i><span class="">4 헤엄</span><i>→</i><span class="">5 촉수</span><i>→</i><span class="">6 원근</span><i>→</i><span class="">7 빛 번짐</span><i>→</i><span class="on">8 소용돌이</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="64" height="64"><div class="b"><span class="who">박사</span>하루 씨, 해파리가 한 번 오므리면 갓 아래 물속에 무엇이 남을까요?</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="64" height="64"><div class="b"><span class="who">하루</span>물이 아래로 밀려나요. 그런데 영상으로 보면 가장자리에서 물이 도넛처럼 말려 있어요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="64" height="64"><div class="b"><span class="who">박사</span>그 도넛이 소용돌이 고리입니다. 오늘은 그 고리가 얼마나 세게 도는지 숫자 하나로 재 볼 거예요.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 소용돌이가 얼마나 센지 알려면 물속 모든 점의 물살을 재서 &#x27;얼마나 도는지&#x27;를 더해야 할 것 같습니다. 점이 수만 개면 일이 끝이 없습니다.</p>
+      <p><b>앞 방법의 한계</b> — 물살의 빠르기만 평균 내면 안 됩니다. 한쪽으로 그냥 흘러가는 물도 빠르고, 제자리에서 도는 물도 빠릅니다. 빠르기만으로는 &#x27;도는 것&#x27;을 가려낼 수 없습니다.</p>
+      <p><b>해법</b> — 고리 하나를 정하고 그 둘레를 한 바퀴 걸으면서, 걸음 방향과 같은 쪽으로 미는 물살만 모읍니다(순환). 스토크스 정리는 이 값이 고리 안쪽의 작은 소용돌이를 모두 더한 값과 같다고 말해 줍니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 운동장 안에서 사람들이 제각각 빙글빙글 돌아도, 이웃끼리 맞닿은 쪽은 서로 반대로 움직여 지워집니다. 그래서 운동장 울타리를 따라 걸으며 느끼는 흐름만 재면 안쪽 전체를 안 셈입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> ∮랑 ∇×는 처음 봐요. 동그라미 붙은 적분은 뭐고, 세모에 곱하기는 뭐예요?</div></div>
+      <p class="school">학교 수학으로 보면: 원의 둘레 2πR와 넓이 πR², 그리고 &#x27;조금씩 잘라서 더하기&#x27;(적분)</p>
+      <div class="formula">∮ F · dr  =  ∬ (∇ × F) · n dS<br>(평면에서는) 둘레를 걸으며 모은 물살  =  Σ (칸마다 회전도 × 칸 넓이)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>F</b></td><td>물살. 점마다 &#x27;어느 쪽으로 얼마나 빠르게&#x27;를 가진 화살표</td></tr><tr><td><b>∮ … dr</b></td><td>닫힌 길을 한 바퀴 돌며 한 걸음(dr)씩 더하기. 걸음 방향 성분만 셈 → 순환 Γ</td></tr><tr><td><b>∇ × F (회전도, curl)</b></td><td>그 자리에 작은 바람개비를 놓았을 때 도는 세기. 통째로 도는 물이면 2ω</td></tr><tr><td><b>n dS</b></td><td>면을 잘게 나눈 조각 하나와, 그 조각이 향하는 방향(법선). 평면에서는 화면 밖 방향</td></tr><tr><td><b>오른손 규칙</b></td><td>네 손가락을 걷는 방향으로 감으면 엄지가 n. 거꾸로 걸으면 부호가 바뀜</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>통째로 도는 물(ω = 1), 반지름 1인 원: 둘레 빠르기 ωR = 1, 둘레 길이 2π → 둘레 합 = <b>6.283</b></li><li>안쪽으로 계산: 회전도 2ω = 2 × 넓이 π = <b>6.283</b> — 두 값이 같습니다</li><li>해파리 소용돌이 심(반지름 a = 0.3, ω = 5): Γ = 2π × 5 × 0.3² = <b>2.827</b></li><li>심보다 작은 고리(R = 0.2): 안쪽 회전도만 셈 → 2 × 5 × π × 0.2² = <b>1.257</b></li><li>심을 다 감싸면 R = 0.5든 1.0이든 2.827 그대로. 심 바깥의 물은 돌아 흘러도 회전도가 0이기 때문</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 아, 고리를 아무리 크게 그려도 안에 든 소용돌이가 같으면 값이 같구나. 둘레만 걸어도 안을 다 안 셈이네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 330" role="img" aria-label="왼쪽: 3×3 작은 칸마다 반시계 방향 작은 소용돌이가 있고, 이웃 칸이 맞닿은 변에서는 두 화살표가 반대로 달려 서로 지워지며, 바깥 둘레를 도는 주황 화살표만 남는다. 오른쪽: 해파리 갓 단면 아래 양쪽 가장자리에 반대로 도는 소용돌이 두 개. 오른쪽만 감싼 고리는 +2.827, 왼쪽만 감싼 고리는 −2.827, 둘을 함께 감싼 고리는 0">
+<rect width="860" height="330" fill="#fff"/>
+<rect x="40" y="60" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M87 88 A13 13 0 1 0 88 102" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M88 102 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="40" y="130" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M87 158 A13 13 0 1 0 88 172" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M88 172 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="40" y="200" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M87 228 A13 13 0 1 0 88 242" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M88 242 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="110" y="60" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M157 88 A13 13 0 1 0 158 102" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M158 102 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="110" y="130" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M157 158 A13 13 0 1 0 158 172" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M158 172 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="110" y="200" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M157 228 A13 13 0 1 0 158 242" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M158 242 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="180" y="60" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M227 88 A13 13 0 1 0 228 102" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M228 102 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="180" y="130" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M227 158 A13 13 0 1 0 228 172" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M228 172 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="180" y="200" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M227 228 A13 13 0 1 0 228 242" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M228 242 l-1 -8 l7 3z" fill="#2f7fb8"/>
+<rect x="40" y="60" width="210" height="210" fill="none" stroke="#e0952f" stroke-width="4"/>
+<path d="M250 175 v-20" stroke="#e0952f" stroke-width="4"/><path d="M250 140 l-8 14 h16z" fill="#e0952f"/>
+<path d="M120 275 h20" stroke="#e0952f" stroke-width="4"/><path d="M155 275 l-14 -8 v16z" fill="#e0952f"/>
+<line x1="110" y1="85" x2="110" y2="115" stroke="#e2577f" stroke-width="2"/><path d="M104 88 l6 -10 l6 10z" fill="#e2577f"/>
+<text x="270" y="96" font-size="14" fill="#e2577f">맞닿은 변: 한 칸은 위로,</text>
+<text x="270" y="116" font-size="14" fill="#e2577f">옆 칸은 아래로 → 서로 지움</text>
+<text x="270" y="170" font-size="14" fill="#e0952f">바깥 둘레만 남음</text>
+<text x="40" y="40" font-size="14" fill="#1b2430">안쪽 작은 소용돌이를 모두 더하면</text>
+<text x="40" y="310" font-size="13" fill="#5b6878">= 바깥 둘레를 한 바퀴 걸으며 모은 물살</text>
+<path d="M500 140 Q640 10 780 140" fill="none" stroke="#7fb9e0" stroke-width="5"/>
+<text x="610" y="70" font-size="13" fill="#5b6878">해파리 갓 (단면)</text>
+<path d="M640 150 v70" stroke="#9aa8b6" stroke-width="2" stroke-dasharray="5 5"/><path d="M640 232 l-7 -12 h14z" fill="#9aa8b6"/>
+<text x="650" y="200" font-size="12" fill="#5b6878">물이 아래로</text>
+<circle cx="500" cy="185" r="12" fill="#fde3ea"/><path d="M488 185 A12 12 0 1 1 500 197" fill="none" stroke="#e2577f" stroke-width="2"/>
+<circle cx="780" cy="185" r="12" fill="#fdeedb"/><path d="M792 185 A12 12 0 1 0 780 197" fill="none" stroke="#e0952f" stroke-width="2"/>
+<circle cx="500" cy="185" r="38" fill="none" stroke="#e2577f" stroke-width="2.5"/>
+<circle cx="780" cy="185" r="38" fill="none" stroke="#e0952f" stroke-width="2.5"/>
+<ellipse cx="640" cy="185" rx="200" ry="62" fill="none" stroke="#2f7fb8" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="440" y="282" font-size="15" fill="#e2577f">왼쪽만 −2.827</text>
+<text x="722" y="282" font-size="15" fill="#e0952f">오른쪽만 +2.827</text>
+<text x="590" y="315" font-size="15" fill="#2f7fb8">둘 다 감싸면 0</text>
+</svg><figcaption>왼쪽: 안쪽 변은 이웃끼리 지워져 바깥 둘레만 남습니다. 오른쪽: 해파리 단면의 두 소용돌이는 반대로 돌아서, 함께 감싸면 0이 됩니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="64" height="64"><div class="b"><span class="who">박사</span>고리를 더 크게 그리면 순환도 커질까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="64" height="64"><div class="b"><span class="who">주판봇</span>둘레가 길어지니 당연히 커집니다! 반지름 두 배면 두 배입니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="64" height="64"><div class="b"><span class="who">초파리</span>정말? 오른쪽 소용돌이를 감싼 채로 고리 반지름 슬라이더를 끝까지 올려 봐.</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="64" height="64"><div class="b"><span class="who">하루</span>0.3까지는 쑥쑥 크다가 그다음부터는 2.827에서 안 움직여요. 심 밖에는 새로 더해지는 소용돌이가 없어서예요.</div></div></div>
+  <div id="anim" data-hint="고리 가운데를 왼쪽·가운데·오른쪽으로 옮기고, 반지름도 바꿔 보세요." data-alt="해파리가 남기는 소용돌이 고리 — 스토크스 정리 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?thrust=4">3D 놀이터에서 이 값 바꿔 보기 →</a>
+
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>회전목마 바깥 울타리를 따라 한 바퀴 걸으면, 안에서 말들이 얼마나 많이 돌든 &#x27;전체가 얼마나 도는지&#x27;는 울타리에서 느끼는 흐름 하나로 정해집니다.</p></div><div><h3>현장에서는</h3><p>비행기 날개 둘레의 순환이 크면 뜨는 힘이 커집니다(쿠타–주코프스키 정리). 해양생물학자는 해파리 뒤 물살을 레이저로 찍어(PIV) 소용돌이 고리의 순환을 재고, 이것으로 헤엄 효율을 비교합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>실제 소용돌이 고리는 3차원 도넛이고, 물의 끈끈함 때문에 시간이 지나면 약해집니다. 여기서는 도넛을 세로로 자른 단면(평면)만 보고, 심 안은 통째로 돌고 바깥은 거리에 반비례하는 &#x27;랭킨 소용돌이&#x27;로 단순하게 봤습니다. 숫자(a = 0.3, ω = 5)도 놀이용 값입니다.</p><p class="kicker" style="margin:6px 0 0">출처: <a href="https://doi.org/10.1242/jeb.01519">Dabiri 외 (2005) Flow patterns generated by oblate medusan jellyfish: field measurements and laboratory analyses, Journal of Experimental Biology 208, 1257–1265</a> — 보름달물해파리류가 오므릴 때와 펼 때 소용돌이 고리를 남기는 것을 측정</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch08_vortex.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>np.sum(u * np.diff(x) + v * np.diff(y))</code></td><td>둘레를 걸으며 F · dr 더하기 (걸음 방향 성분만)</td></tr><tr><td><code>dvdx - dudy</code></td><td>회전도(평면의 curl) = 옆으로 갈 때 세로 물살 변화 − 위로 갈 때 가로 물살 변화</td></tr><tr><td><code>np.where(r2 &lt; a * a, w, w * a * a / r2)</code></td><td>랭킨 소용돌이: 심 안은 통째로 돌고, 밖은 거리에 반비례</td></tr></table>
+    <pre class="code"><code># 8장(보너스) 소용돌이 고리 — 스토크스 정리: 둘레를 따라 모은 물살 = 안쪽 작은 소용돌이의 합
+# 실행: python ch08_vortex.py  →  ch08_vortex.png
+import numpy as np
+import matplotlib.pyplot as plt
+# 그래프 글자는 영어로 둡니다 (Colab 등 한글 글꼴이 없는 곳에서도 깨지지 않게)
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+CORE, SPIN = 0.3, 5.0          # 소용돌이 심의 반지름 a, 심 안에서 도는 빠르기 ω
+VORTS = [(-0.8, 0.0, -1), (0.8, 0.0, +1)]   # 해파리 단면: 왼쪽은 시계 방향(−), 오른쪽은 반시계(+)
+
+def rigid(x, y, w=1.0):
+    &quot;&quot;&quot;통째로 도는 물 (강체 회전): F = (−ωy, ωx)&quot;&quot;&quot;
+    return -w * y, w * x
+
+def rankine(x, y, cx, cy, s, a=CORE, w=SPIN):
+    &quot;&quot;&quot;랭킨 소용돌이: 심 안은 통째로 돌고(빠르기 ωr), 심 밖은 ωa²/r로 줄어든다.&quot;&quot;&quot;
+    dx, dy = x - cx, y - cy
+    r2 = dx * dx + dy * dy
+    k = np.where(r2 &lt; a * a, w, w * a * a / np.maximum(r2, 1e-12))   # 가운데서 0으로 나누지 않게
+    return -s * k * dy, s * k * dx
+
+def jelly(x, y):
+    u = v = 0.0
+    for cx, cy, s in VORTS:
+        du, dv = rankine(x, y, cx, cy, s); u = u + du; v = v + dv
+    return u, v
+
+def walk(field, cx, cy, R, n=4000, reverse=False):
+    &quot;&quot;&quot;둘레를 n걸음으로 한 바퀴 돌며 F·dr(물살 × 한 걸음)을 모두 더한다.&quot;&quot;&quot;
+    t = np.linspace(0, 2 * np.pi, n + 1)
+    if reverse: t = t[::-1]
+    x, y = cx + R * np.cos(t), cy + R * np.sin(t)
+    xm, ym = (x[1:] + x[:-1]) / 2, (y[1:] + y[:-1]) / 2
+    u, v = field(xm, ym)
+    return float(np.sum(u * np.diff(x) + v * np.diff(y)))
+
+def curl_sum(field, cx, cy, R, h=0.004):
+    &quot;&quot;&quot;안쪽을 h×h 칸으로 쪼개, 칸마다 회전도(∂v/∂x − ∂u/∂y) × 칸 넓이를 더한다.&quot;&quot;&quot;
+    g = np.arange(-R + h / 2, R, h)
+    X, Y = np.meshgrid(cx + g, cy + g)
+    inside = (X - cx) ** 2 + (Y - cy) ** 2 &lt; R * R
+    e = 1e-5
+    dvdx = (field(X + e, Y)[1] - field(X - e, Y)[1]) / (2 * e)
+    dudy = (field(X, Y + e)[0] - field(X, Y - e)[0]) / (2 * e)
+    return float(np.sum((dvdx - dudy)[inside]) * h * h)
+
+r3 = lambda z: f&quot;{round(z, 3) + 0.0:.3f}&quot;
+print(&quot;① 통째로 도는 물 (ω = 1, 반지름 1인 원)&quot;)
+print(&quot;   둘레를 걸으며 모은 합:&quot;, r3(walk(rigid, 0, 0, 1)), &quot;  안쪽 회전도 2 × 넓이 π:&quot;, r3(2 * np.pi), &quot;  칸으로 더한 합(어림):&quot;, r3(curl_sum(rigid, 0, 0, 1)))
+
+G = 2 * np.pi * SPIN * CORE ** 2
+print(f&quot;② 해파리 소용돌이 하나의 세기 Γ = 2π × {SPIN} × {CORE}² =&quot;, r3(G))
+for R in (0.2, 0.5, 1.0):
+    print(f&quot;   오른쪽 소용돌이를 반지름 {R} 고리로 감싸면:&quot;, r3(walk(jelly, 0.8, 0, R)))
+print(&quot;   왼쪽 소용돌이를 감싸면:&quot;, r3(walk(jelly, -0.8, 0, 0.5)))
+print(&quot;   두 소용돌이를 함께 감싸면:&quot;, r3(walk(jelly, 0, 0, 1.5)))
+print(&quot;   소용돌이가 없는 곳(위쪽)을 감싸면:&quot;, r3(walk(jelly, 0, 1.0, 0.4)))
+print(&quot;   오른쪽을 반대 방향(시계)으로 돌면:&quot;, r3(walk(jelly, 0.8, 0, 0.5, reverse=True)))
+
+# ③ 작은 칸으로 쪼개도 안쪽 변은 서로 지워진다: 한 변 2인 정사각형을 20×20칸으로
+n, L = 20, 2.0
+h = L / n
+def edge(x0, y0, x1, y1, m=50):
+    t = np.linspace(0, 1, m + 1); x = x0 + (x1 - x0) * t; y = y0 + (y1 - y0) * t
+    u, v = rigid((x[1:] + x[:-1]) / 2, (y[1:] + y[:-1]) / 2)
+    return float(np.sum(u * np.diff(x) + v * np.diff(y)))
+def square(x0, y0, s):
+    return edge(x0, y0, x0 + s, y0) + edge(x0 + s, y0, x0 + s, y0 + s) + edge(x0 + s, y0 + s, x0, y0 + s) + edge(x0, y0 + s, x0, y0)
+cells = sum(square(-1 + i * h, -1 + j * h, h) for i in range(n) for j in range(n))
+print(&quot;③ 정사각형(한 변 2)을 20×20 = 400칸으로 쪼갬&quot;)
+print(&quot;   칸 하나의 둘레 합:&quot;, r3(square(-1, -1, h)), &quot;  400칸을 모두 더하면:&quot;, r3(cells), &quot;  바깥 둘레만 걸으면:&quot;, r3(square(-1, -1, L)))
+
+# 그림
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4), dpi=110)
+xs, ys = np.meshgrid(np.linspace(-2, 2, 36), np.linspace(-1.3, 1.3, 24))
+U, V = jelly(xs, ys)
+a1.streamplot(xs, ys, U, V, color=np.hypot(U, V), cmap=&quot;Blues&quot;, density=1.3, linewidth=.8)
+for (cx, cy, R, c, lab) in ((0.8, 0, 0.5, &quot;#e0952f&quot;, &quot;+2.827&quot;), (-0.8, 0, 0.5, &quot;#e2577f&quot;, &quot;-2.827&quot;), (0, 0, 1.5, &quot;#2f7fb8&quot;, &quot;0.000&quot;)):
+    a1.add_patch(plt.Circle((cx, cy), R, fill=False, ec=c, lw=2)); a1.text(cx, cy + R + 0.06, lab, color=c, ha=&quot;center&quot;, fontsize=9)
+a1.set_aspect(&quot;equal&quot;); a1.set_xlim(-2, 2); a1.set_ylim(-1.7, 1.7)
+a1.set_title(&quot;Jellyfish wake (cross-section of a vortex ring)&quot;)
+Rs = np.linspace(0.02, 1.2, 60)
+a2.plot(Rs, [walk(jelly, 0.8, 0, R, n=800) for R in Rs], color=&quot;#e0952f&quot;, label=&quot;walk around the loop&quot;)
+a2.plot(Rs, [curl_sum(jelly, 0.8, 0, R, h=0.01) for R in Rs], &quot;--&quot;, color=&quot;#2f7fb8&quot;, label=&quot;add up tiny whirls inside&quot;)
+a2.axvline(CORE, color=&quot;#999&quot;, lw=.8); a2.text(CORE + 0.02, 0.3, &quot;core edge a = 0.3&quot;, fontsize=8, color=&quot;#666&quot;)
+a2.set_xlabel(&quot;Loop radius R&quot;); a2.set_title(&quot;Circulation: grows as R², then stays at 2.827&quot;); a2.legend(); a2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch08_vortex.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">① 통째로 도는 물 (ω = 1, 반지름 1인 원)
+   둘레를 걸으며 모은 합: 6.283   안쪽 회전도 2 × 넓이 π: 6.283   칸으로 더한 합(어림): 6.284
+② 해파리 소용돌이 하나의 세기 Γ = 2π × 5.0 × 0.3² = 2.827
+   오른쪽 소용돌이를 반지름 0.2 고리로 감싸면: 1.257
+   오른쪽 소용돌이를 반지름 0.5 고리로 감싸면: 2.827
+   오른쪽 소용돌이를 반지름 1.0 고리로 감싸면: 2.827
+   왼쪽 소용돌이를 감싸면: -2.827
+   두 소용돌이를 함께 감싸면: 0.000
+   소용돌이가 없는 곳(위쪽)을 감싸면: 0.000
+   오른쪽을 반대 방향(시계)으로 돌면: -2.827
+③ 정사각형(한 변 2)을 20×20 = 400칸으로 쪼갬
+   칸 하나의 둘레 합: 0.020   400칸을 모두 더하면: 8.000   바깥 둘레만 걸으면: 8.000</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch08_vortex.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch08_vortex.webp" alt="해파리가 남기는 소용돌이 고리 — 스토크스 정리 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch08_vortex.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;둘레 한 바퀴 합 = 안쪽 회전도의 합&#x27;(평면의 스토크스 정리)을 숫자로 확인하는 코드를 써 줘.
+- 통째로 도는 물 F = (−ωy, ωx), ω = 1. 반지름 1인 원 둘레를 4000걸음으로 돌며 F·dr을 더하고, 회전도 2ω × 넓이 π와 비교해 소수 셋째 자리까지 출력한다.
+- 랭킨 소용돌이: 심 반지름 a = 0.3, ω = 5. 심 안 빠르기 ωr, 심 밖 빠르기 ωa²/r, 둘레 방향으로 흐른다. 가운데에서 0으로 나누지 않게 한다.
+- 해파리 단면처럼 (−0.8, 0)에 시계 방향, (0.8, 0)에 반시계 방향 소용돌이를 하나씩 둔다.
+- 오른쪽 소용돌이를 반지름 0.2, 0.5, 1.0 원으로 감쌌을 때, 왼쪽을 감쌌을 때, 둘 다 감쌌을 때(가운데 (0,0), 반지름 1.5), 소용돌이가 없는 위쪽(가운데 (0,1), 반지름 0.4)을 감쌌을 때, 반대 방향으로 돌 때의 순환을 출력한다.
+- 한 변 2인 정사각형을 20×20칸으로 쪼개 칸마다 둘레 합을 구하고, 400칸의 합과 바깥 둘레 합을 출력한다.
+- 왼쪽에는 유선 그림과 세 고리, 오른쪽에는 고리 반지름에 따른 순환 그래프를 그린다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>물살의 빠르기(크기)만 더하면 소용돌이가 없는 곳을 감싸도 0이 아닌 값이 나옵니다. 걸음 방향 성분(F · dr)만 더했는지 보세요 — 위쪽 빈 곳의 순환은 0.000이어야 합니다.</li><li>심 안에서도 Γ/(2πr) 식을 그대로 쓰면 가운데에서 0으로 나누기가 생깁니다. R = 0.2 고리가 1.257로 나오는지 확인하세요.</li><li>심 반지름 a 대신 고리 반지름 R을 넣어 Γ = 2πωR²로 계산하면 R = 0.5에서 7.854가 나옵니다. 기준값은 2.827입니다.</li><li>걷는 방향을 정하지 않으면 부호가 뒤죽박죽입니다. 반대로 돌면 −2.827, 두 소용돌이를 함께 감싸면 0.000인지 보세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch08 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 2π × 5 × 0.09 = 2.827입니다. 고리가 심보다 크면 고리 크기와 상관없이 같습니다." data-wrong="a에는 고리 반지름 0.5가 아니라 심 반지름 0.3을 넣어야 해요. 심 밖은 회전도가 0이라 더해질 것이 없습니다."><b>질문 1. 심 반지름 0.3, ω = 5인 소용돌이를 반지름 0.5 고리로 감싸면 순환은? (Γ = 2π × ω × a²)</b><div class="opts"><button class="opt" data-ok="0">1.257</button><button class="opt" data-ok="1">2.827</button><button class="opt" data-ok="0">7.854</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. −2.827 + 2.827 = 0입니다. 해파리 뒤 물살이 아래로 세차게 흘러도, 고리 전체로는 0이 됩니다." data-wrong="두 소용돌이는 서로 반대로 돌아요. 부호를 붙여 더해 보세요."><b>질문 2. 왼쪽(시계)과 오른쪽(반시계) 소용돌이를 한 고리로 함께 감싸면 순환은?</b><div class="opts"><button class="opt" data-ok="0">5.654</button><button class="opt" data-ok="1">0</button><button class="opt" data-ok="0">2.827</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 걷는 방향을 바꾸면 F · dr의 부호가 모두 바뀝니다. 오른손 규칙으로 엄지(n)가 뒤집히는 것과 같습니다." data-wrong="같은 물살이라도 거꾸로 걸으면 &#x27;맞바람&#x27;이 됩니다."><b>질문 3. 오른쪽 소용돌이를 감싼 고리를 반대 방향(시계)으로 돌면?</b><div class="opts"><button class="opt" data-ok="1">−2.827</button><button class="opt" data-ok="0">2.827</button><button class="opt" data-ok="0">0</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch08.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="64" height="64"><div class="b"><span class="who">박사</span>둘레 한 바퀴로 안쪽 전체를 아는 것, 이것이 스토크스 정리입니다. 이제 연습장에서 배운 것을 써 보세요.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch07.html"><small>← 앞 장</small>7장 빛 번짐</a><a class="next" href="practice/"><small>마지막 장 →</small>실전 연습장</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>순환(circulation)</dt><dd>닫힌 길을 한 바퀴 돌며 걸음 방향의 물살을 모두 더한 값 Γ</dd><dt>회전도(curl)</dt><dd>그 자리에 놓은 작은 바람개비가 도는 세기 ∇ × F</dd><dt>스토크스 정리</dt><dd>둘레의 순환 = 안쪽 회전도를 면 전체에서 더한 값</dd><dt>소용돌이 고리</dt><dd>해파리가 오므릴 때 갓 가장자리에서 말려 나오는 도넛 모양 소용돌이</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch08.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>
