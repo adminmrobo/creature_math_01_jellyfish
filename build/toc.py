@@ -5,6 +5,7 @@ import html, math, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chapters import CAST, CHAPTERS
+from refs import REFS, SHELF
 E = html.escape
 BG, CY, AM, CO, LI, WH, GR = "#0b1d2b", "#7fd3ff", "#f2b155", "#ff7a9c", "#c7a6ff", "#ffffff", "#7be0a8"
 
@@ -106,6 +107,12 @@ def extra(href, img_list, title, sub, thumb=None):
     th = f'<img class="thumb" src="{thumb}" alt="" loading="lazy">' if thumb else ""
     return f'<a class="toc-extra" href="{href}">{th}<div><h3>{E(title)}</h3><p>{E(sub)}</p><div class="faces">{faces}</div></div></a>'
 
+def study():
+    rows = "".join(f'<tr><td><a href="{c["slug"]}.html">{c["num"]}장 {E(c["short"])}</a></td><td>' + "<br>".join(f'<a href="{u}">{E(t)}</a> <span class="sub">· <a href="{SHELF[sh]}">ahnboat.xyz</a></span>' for t, u, why, sh in REFS[c["num"]]) + '</td></tr>' for c in CHAPTERS if c["num"] in REFS)
+    return f'''  <h3 class="study-h" id="study">참고 학습 — 같이 읽으면 좋은 연구실 해설</h3>
+  <p class="toc-lead">장마다 더 깊이 볼 수 있는 adminmrobo.github.io의 다른 해설과, 그 해설이 꽂힌 ahnboat.xyz 연구실 서가입니다.</p>
+  <table class="study">{rows}</table>'''
+
 def toc():
     cards = "\n".join(card(c) for c in CHAPTERS)
     ex = extra("practice/", ["doctor", "bot", "fly"], "마지막 장 · 실전 연습장", "수족관 연출실 · 케이블 공장 · 관람창 설계실, 미션 9개", "img/cover_jellyfish.webp") \
@@ -118,6 +125,7 @@ def toc():
 {cards}
   </div>
   <div class="toc-extras">{ex}</div>
+{study()}
   <p class="toc-ws"><b>수업 자료</b> 인쇄용 활동지 {ws} · <a href="https://github.com/adminmrobo/creature_math_01_jellyfish/tree/main/python/notebooks">Colab 노트북</a> · <a href="python/check_ai.py">AI 코드 검사기</a></p>
 <!--/TOC-->'''
 
@@ -145,6 +153,7 @@ CSS = '''<!--TOCCSS--><style>
   .toc-extra h3 { font-size:15px; margin:0 0 2px; } .toc-extra p { font-size:12.5px; color:var(--sub); margin:0 0 6px; }
   .toc-extra .faces { display:flex; gap:4px; }
   .toc-ws { font-size:13px; color:var(--sub); margin-top:12px; }
+  .study-h { font-size:16px; margin:26px 0 6px; } table.study td { font-size:13.5px; vertical-align:top; } table.study td:first-child { white-space:nowrap; width:1%; padding-right:14px; } table.study .sub { color:var(--sub); font-size:12px; }
 </style><!--/TOCCSS-->'''
 
 if __name__ == "__main__":

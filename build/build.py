@@ -6,6 +6,7 @@ import html, json, os, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chapters import CAST, CHAPTERS, MORE_QUIZ
+from refs import REFS, SHELF
 
 SITE = "https://adminmrobo.github.io/creature_math_01_jellyfish/"
 AUTHOR = "안상선"
@@ -24,6 +25,10 @@ def say(lines):
         name, img, cls = CAST[k]
         out.append(f'<div class="say {cls}"><img src="{img}" alt="{name}" width="64" height="64"><div class="b"><span class="who">{name}</span>{E(t)}</div></div>')
     return '<div class="talk">' + "".join(out) + "</div>"
+
+def refs_html(c):
+    items = "".join(f'<li><a href="{u}">{E(t)}</a> — {E(why)} <span class="kicker">(<a href="{SHELF[sh]}">ahnboat.xyz 서가</a>)</span></li>' for t, u, why, sh in REFS.get(c["num"], []))
+    return f'''<section class="step" id="more"><h2>더 깊이 — 같이 읽으면 좋은 연구실 해설</h2><ul>{items}</ul><p class="kicker">adminmrobo.github.io의 다른 해설과, 같은 해설이 꽂힌 ahnboat.xyz 연구실 서가입니다.</p></section>'''
 
 def nav(cur):
     items = ['<a href="index.html">처음</a>'] + [f'<a href="{c["slug"]}.html"{" class=on" if c["num"] == cur else ""}>{c["num"]} {c["short"]}</a>' for c in CHAPTERS] + ['<a href="practice/">마지막 장 연습장</a>', '<a href="playground.html">놀이터</a>']
@@ -162,6 +167,8 @@ def page(c):
   <p><a class="playlink" href="worksheet/{c['slug']}.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
   {say([('doctor', c['close'])])}
 </section>
+
+{refs_html(c)}
 
 {pager}
 
