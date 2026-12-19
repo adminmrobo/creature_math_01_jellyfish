@@ -48,7 +48,7 @@ python3 -m http.server 8000
 3. ✅ 마지막 장 실전 연습장 (`practice/`) — 수족관 연출실·케이블 공장·관람창 설계실, 미션 9개
 4. ✅ 영상
    - `video/jelly_build.mp4` — 40초 세로, 코드 한 줄마다 완성되는 해파리 (`video/render.html`)
-   - `video/shorts/short_ch1~7.mp4` — 장별 15초 쇼츠 (`video/short.html?ch=N`)
+   - `video/shorts/short_ch1~8.mp4` — 장별 15초 쇼츠 (`video/short.html?ch=N`)
    - `video/ng_fruitfly.mp4` — 초파리의 NG 모음 30초 (`video/short.html?ng=1`)
    - `video/cinematic_16x9.mp4` — 가로 30초 시네마틱 (`video/cinematic.html`)
    - `video/en/` — 위 영상 10편의 영어판 (영상 페이지 주소에 `&lang=en` / `?lang=en`)

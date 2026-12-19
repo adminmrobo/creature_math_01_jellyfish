@@ -100,6 +100,10 @@ const EN = {
   '퍼지는 넓이 σ (시그마)': 'Spread σ (sigma)', '번짐 세기': 'Glow strength', '나눠 주는 몫의 합을 1로 맞추기': 'Make the shares add up to 1', '밝은 것만 골라서 흐리기': 'Blur only the bright dots',
   '밝은 점만 골라 흐린 뒤 원래 그림에 더함': 'bright dots only, blurred, then added back', '모든 점을 흐려서 더함 → 배경까지 뿌옇게': 'everything blurred and added → the background goes hazy',
   '← 화면을 옆으로 밀면 나머지가 보입니다 →': '← swipe to see the rest →',
+  '고리 가운데 (가로)': 'Loop center (x)', '고리 가운데 (세로)': 'Loop center (y)', '고리 반지름': 'Loop radius', '소용돌이 세기 ω (오므림이 셀수록 큼)': 'Whirl strength ω (stronger squeeze)',
+  '반대 방향(시계)으로 걷기': 'Walk the other way (clockwise)', '안쪽을 작은 칸으로 쪼개 보기': 'Split the inside into tiny cells',
+  '해파리 갓 (단면)': 'jellyfish bell (cross-section)', '시계 (−)': 'clockwise (−)', '반시계 (+)': 'counterclockwise (+)', '두 방법으로 잰 순환': 'Circulation, two ways',
+  '둘레 걷기': 'walk around', '안쪽 칸 합': 'cells inside', '걷는 중': 'walking now',
 };
 const RULES = [
   [/^점 (\d+) × (\d+) = ([\d,]+)개$/, 'dots $1 × $2 = $3'],
