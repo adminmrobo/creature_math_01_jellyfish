@@ -48,6 +48,31 @@
   .people figcaption { font-size:13px; color:var(--sub); line-height:1.5; }
   .people figcaption b { display:block; color:var(--ink); font-size:15px; margin-bottom:2px; }
 </style>
+<!--TOCCSS--><style>
+  .toc-lead { font-size:14px; color:var(--sub); margin:-4px 0 12px; }
+  .toc-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  @media (max-width:640px){ .toc-grid { grid-template-columns:1fr; } }
+  .toc-card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:14px; overflow:hidden; color:inherit; text-decoration:none; background:#fff; transition:transform .15s, box-shadow .15s; }
+  .toc-card:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(27,36,48,.08); }
+  .toc-card .art { background:#0b1d2b; height:128px; }
+  .toc-card .art svg { display:block; width:100%; height:100%; }
+  .toc-card .txt { padding:12px 14px 14px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .toc-card .no { font-size:12px; color:var(--accent); font-weight:700; }
+  .toc-card .bonus { background:#fdeedb; color:#b8741b; border-radius:6px; padding:1px 6px; margin-left:4px; }
+  .toc-card h3 { font-size:16px; margin:0; line-height:1.4; }
+  .toc-card .chip { align-self:flex-start; font-size:12px; background:#eef5fb; color:#2f6f9f; border-radius:999px; padding:2px 10px; }
+  .toc-card p { font-size:13px; color:var(--sub); margin:0; line-height:1.55; }
+  .toc-card .ask { display:flex; gap:8px; align-items:flex-start; margin-top:auto; padding-top:6px; font-size:12.5px; line-height:1.5; color:var(--ink); }
+  .toc-card .ask img, .toc-extra .faces img { width:36px; height:36px; border-radius:50%; border:2px solid var(--line); object-fit:cover; flex:none; background:#fff; }
+  .toc-card .ask span { background:#fffaf2; border:1px solid #f1e0c4; border-radius:4px 12px 12px 12px; padding:5px 9px; }
+  .toc-extras { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+  @media (max-width:640px){ .toc-extras { grid-template-columns:1fr; } }
+  .toc-extra { display:flex; gap:12px; align-items:center; border:1px solid var(--line); border-radius:14px; padding:10px; color:inherit; text-decoration:none; background:#f6f8fb; }
+  .toc-extra .thumb { width:96px; height:72px; object-fit:cover; border-radius:10px; flex:none; }
+  .toc-extra h3 { font-size:15px; margin:0 0 2px; } .toc-extra p { font-size:12.5px; color:var(--sub); margin:0 0 6px; }
+  .toc-extra .faces { display:flex; gap:4px; }
+  .toc-ws { font-size:13px; color:var(--sub); margin-top:12px; }
+</style><!--/TOCCSS-->
 </head>
 <body>
 <main>
@@ -75,13 +100,94 @@
     <p style="font-size:13px;color:var(--sub);margin:8px 0 0">코드와 수식을 몰라도 됩니다. 장마다 그림 → 움직이는 실험 → 숫자 한 번 → 파이썬 코드(접기) → 그 코드를 만드는 프롬프트 순서로 갑니다.</p>
   </div>
 
-  <h2 id="toc">목차 — 해파리 속 수학 일곱 가지</h2>
-  <table>
-    <tr><th>장</th><th>제목</th><th>핵심 개념</th></tr><tr><td>1</td><td><a href="ch01.html">점을 어디에 찍을까 — 구면좌표</a></td><td>구면좌표</td></tr><tr><td>2</td><td><a href="ch02.html">가장자리는 왜 더 빛날까 — 내적과 거듭제곱</a></td><td>내적</td></tr><tr><td>3</td><td><a href="ch03.html">1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠</a></td><td>나머지 연산</td></tr><tr><td>4</td><td><a href="ch04.html">오므리면 왜 위로 갈까 — 감쇠 운동</a></td><td>감쇠 운동</td></tr><tr><td>5</td><td><a href="ch05.html">촉수는 어떻게 흐느적거릴까 — 베를레 적분과 거리 고정</a></td><td>베를레 적분</td></tr><tr><td>6</td><td><a href="ch06.html">멀리 있는 해파리는 왜 작아 보일까 — 원근 투영</a></td><td>원근 투영</td></tr><tr><td>7</td><td><a href="ch07.html">은은한 빛 번짐 — 가우시안 흐림</a></td><td>가우시안 흐림</td></tr><tr><td>8 (보너스)</td><td><a href="ch08.html">해파리가 남기는 소용돌이 고리 — 스토크스 정리</a></td><td>순환과 회전도</td></tr>
-    <tr><td>수업 자료</td><td>장별 인쇄용 활동지 <a href="worksheet/ch01.html">1장</a> · <a href="worksheet/ch02.html">2장</a> · <a href="worksheet/ch03.html">3장</a> · <a href="worksheet/ch04.html">4장</a> · <a href="worksheet/ch05.html">5장</a> · <a href="worksheet/ch06.html">6장</a> · <a href="worksheet/ch07.html">7장</a> · <a href="worksheet/ch08.html">8장</a> / <a href="https://github.com/adminmrobo/creature_math_01_jellyfish/tree/main/python/notebooks">Colab 노트북</a> / <a href="python/check_ai.py">AI 코드 검사기</a></td><td>강의·과제</td></tr>
-    <tr><td>마지막 장</td><td><a href="practice/">실전 연습장 — 수족관 연출실 · 케이블 공장 · 관람창 설계실</a></td><td>종합 미션</td></tr>
-    <tr><td>놀이터</td><td><a href="playground.html">3D 놀이터 — 일곱 가지를 한꺼번에 바꿔 보기</a></td><td>종합</td></tr>
-  </table>
+<!--TOC-->
+  <h2 id="toc">목차 — 해파리 속 수학 일곱 가지 + 보너스</h2>
+  <p class="toc-lead">카드를 누르면 그 장으로 갑니다. 그림은 그 장의 실험을 줄인 모습이고, 아래 얼굴은 그 장에서 대신 질문하는 연구실 식구입니다.</p>
+  <div class="toc-grid">
+<a class="toc-card" href="ch01.html">
+  <div class="art"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid meet" role="img" aria-label="점을 어디에 찍을까 — 구면좌표 미리보기 그림"><rect width="160" height="110" rx="10" fill="#0b1d2b"/><circle cx="96.4" cy="30.0" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="95.2" cy="31.4" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="91.6" cy="32.6" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="86.3" cy="33.4" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="80.0" cy="33.6" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="73.7" cy="33.4" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="68.4" cy="32.6" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="64.8" cy="31.4" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="63.6" cy="30.0" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="64.8" cy="28.7" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="68.4" cy="27.5" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="73.7" cy="26.7" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="80.0" cy="26.4" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="86.3" cy="26.7" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="91.6" cy="27.5" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="95.2" cy="28.7" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="111.5" cy="36.0" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="109.1" cy="38.6" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="102.2" cy="40.9" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="92.0" cy="42.4" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="80.0" cy="42.9" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="68.0" cy="42.4" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="57.8" cy="40.9" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="50.9" cy="38.6" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="48.5" cy="36.0" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="50.9" cy="33.3" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="57.8" cy="31.1" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="68.0" cy="29.6" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="80.0" cy="29.1" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="92.0" cy="29.6" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="102.2" cy="31.1" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="109.1" cy="33.3" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="124.0" cy="45.4" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="120.6" cy="49.1" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="111.1" cy="52.2" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="96.8" cy="54.3" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="80.0" cy="55.0" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="63.2" cy="54.3" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="48.9" cy="52.2" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="39.4" cy="49.1" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="36.0" cy="45.4" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="39.4" cy="41.7" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="48.9" cy="38.5" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="63.2" cy="36.4" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="80.0" cy="35.7" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="96.8" cy="36.4" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="111.1" cy="38.5" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="120.6" cy="41.7" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="132.9" cy="57.4" r="1.6" fill="#f2b155" opacity="0.55"/><circle cx="128.8" cy="61.9" r="1.6" fill="#f2b155" opacity="1.00"/><circle cx="117.4" cy="65.6" r="1.6" fill="#f2b155" opacity="1.00"/><circle cx="100.2" cy="68.2" r="1.6" fill="#f2b155" opacity="1.00"/><circle cx="80.0" cy="69.1" r="1.6" fill="#f2b155" opacity="1.00"/><circle cx="59.8" cy="68.2" r="1.6" fill="#f2b155" opacity="1.00"/><circle cx="42.6" cy="65.6" r="1.6" fill="#f2b155" opacity="1.00"/><circle cx="31.2" cy="61.9" r="1.6" fill="#f2b155" opacity="1.00"/><circle cx="27.1" cy="57.4" r="1.6" fill="#f2b155" opacity="1.00"/><circle cx="31.2" cy="53.0" r="1.6" fill="#f2b155" opacity="0.55"/><circle cx="42.6" cy="49.2" r="1.6" fill="#f2b155" opacity="0.55"/><circle cx="59.8" cy="46.7" r="1.6" fill="#f2b155" opacity="0.55"/><circle cx="80.0" cy="45.8" r="1.6" fill="#f2b155" opacity="0.55"/><circle cx="100.2" cy="46.7" r="1.6" fill="#f2b155" opacity="0.55"/><circle cx="117.4" cy="49.2" r="1.6" fill="#f2b155" opacity="0.55"/><circle cx="128.8" cy="53.0" r="1.6" fill="#f2b155" opacity="0.55"/><circle cx="137.5" cy="71.1" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="133.1" cy="76.0" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="120.6" cy="80.1" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="102.0" cy="82.8" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="80.0" cy="83.8" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="58.0" cy="82.8" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="39.4" cy="80.1" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="26.9" cy="76.0" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="22.5" cy="71.1" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="26.9" cy="66.3" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="39.4" cy="62.2" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="58.0" cy="59.5" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="80.0" cy="58.5" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="102.0" cy="59.5" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="120.6" cy="62.2" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="133.1" cy="66.3" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="137.4" cy="85.4" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="133.0" cy="90.3" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="120.6" cy="94.4" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="101.9" cy="97.1" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="80.0" cy="98.1" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="58.1" cy="97.1" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="39.4" cy="94.4" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="27.0" cy="90.3" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="22.6" cy="85.4" r="1.6" fill="#7fd3ff" opacity="1.00"/><circle cx="27.0" cy="80.6" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="39.4" cy="76.5" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="58.1" cy="73.8" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="80.0" cy="72.8" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="101.9" cy="73.8" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="120.6" cy="76.5" r="1.6" fill="#7fd3ff" opacity="0.55"/><circle cx="133.0" cy="80.6" r="1.6" fill="#7fd3ff" opacity="0.55"/><line x1="80" y1="28" x2="80" y2="80" stroke="#ffffff33" stroke-dasharray="3 3"/><path d="M80 44 A16 16 0 0 1 93 50" fill="none" stroke="#f2b155" stroke-width="1.6"/><text x="96" y="46" font-size="11" fill="#f2b155">θ</text></svg></div>
+  <div class="txt">
+    <div class="no">1장 · 구면좌표</div>
+    <h3>점을 어디에 찍을까</h3>
+    <div class="chip">구면좌표 · 삼각함수</div>
+    <p>해파리 몸통 위 4,608개 점의 자리를 정합니다.</p>
+    <div class="ask"><img src="img/cast/sia.webp" alt="시아" width="36" height="36" loading="lazy"><span><b>시아</b> θ, φ는 처음 보는 글자예요. 뭐라고 읽고, 무슨 뜻이에요?</span></div>
+  </div>
+</a>
+<a class="toc-card" href="ch02.html">
+  <div class="art"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid meet" role="img" aria-label="가장자리는 왜 더 빛날까 — 내적과 거듭제곱 미리보기 그림"><rect width="160" height="110" rx="10" fill="#0b1d2b"/><defs><radialGradient id="rim" cx="50%" cy="80%" r="60%"><stop offset="0" stop-color="#7fd3ff" stop-opacity=".08"/><stop offset=".75" stop-color="#7fd3ff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity=".95"/></radialGradient></defs><path d="M24 82 Q80 -6 136 82 Z" fill="url(#rim)"/><path d="M24 82 Q80 -6 136 82" fill="none" stroke="#fff" stroke-width="2.5"/><text x="80" y="100" font-size="10" fill="#8ea6b8" text-anchor="middle">정면 0.12 · 테두리 1.04</text></svg></div>
+  <div class="txt">
+    <div class="no">2장 · 가장자리 빛</div>
+    <h3>가장자리는 왜 더 빛날까</h3>
+    <div class="chip">내적 · 거듭제곱</div>
+    <p>해파리 몸통 점 가운데 테두리 쪽을 더 밝게 만듭니다.</p>
+    <div class="ask"><img src="img/cast/haru.webp" alt="하루" width="36" height="36" loading="lazy"><span><b>하루</b> 내적이요? 화살표 두 개를 곱한다는 게 무슨 뜻이에요?</span></div>
+  </div>
+</a>
+<a class="toc-card" href="ch03.html">
+  <div class="art"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid meet" role="img" aria-label="1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠 미리보기 그림"><rect width="160" height="110" rx="10" fill="#0b1d2b"/><polyline points="12.0,84.0 13.0,68.5 14.0,54.2 15.0,42.2 16.0,33.5 17.0,28.8 18.0,29.3 19.0,32.6 20.0,35.6 21.0,38.5 22.0,41.2 23.0,43.8 24.0,46.3 25.0,48.6 26.0,50.8 27.0,52.9 28.0,54.9 29.0,56.8 30.0,58.6 31.0,60.3 32.0,61.9 33.0,63.4 34.0,64.8 35.0,66.2 36.0,67.5 37.0,68.7 38.0,69.9 39.0,71.0 40.0,72.0 41.0,73.0 42.0,73.9 43.0,74.8 44.0,75.7 45.0,76.5 46.0,77.2 47.0,77.9 48.0,78.6 49.0,79.3 50.0,79.9 51.0,80.5 52.0,81.0 53.0,81.5 54.0,82.0 55.0,82.5 56.0,82.9 57.0,83.3 58.0,83.7 59.0,78.8 60.0,63.5 61.0,49.9 62.0,38.9 63.0,31.5 64.0,28.2 65.0,30.4 66.0,33.6 67.0,36.6 68.0,39.4 69.0,42.1 70.0,44.7 71.0,47.1 72.0,49.4 73.0,51.5 74.0,53.6 75.0,55.5 76.0,57.4 77.0,59.1 78.0,60.8 79.0,62.4 80.0,63.9 81.0,65.3 82.0,66.6 83.0,67.9 84.0,69.1 85.0,70.2 86.0,71.3 87.0,72.3 88.0,73.3 89.0,74.2 90.0,75.1 91.0,75.9 92.0,76.7 93.0,77.5 94.0,78.2 95.0,78.8 96.0,79.5 97.0,80.1 98.0,80.6 99.0,81.2 100.0,81.7 101.0,82.2 102.0,82.6 103.0,83.1 104.0,83.5 105.0,83.9 106.0,73.6 107.0,58.8 108.0,45.9 109.0,36.0 110.0,29.9 111.0,28.2 112.0,31.5 113.0,34.6 114.0,37.5 115.0,40.3 116.0,43.0 117.0,45.5 118.0,47.8 119.0,50.1 120.0,52.2 121.0,54.3 122.0,56.2 123.0,58.0 124.0,59.7 125.0,61.3 126.0,62.9 127.0,64.3 128.0,65.7 129.0,67.1 130.0,68.3 131.0,69.5 132.0,70.6 133.0,71.7 134.0,72.7 135.0,73.6 136.0,74.5 137.0,75.4 138.0,76.2 139.0,77.0 140.0,77.7 141.0,78.4 142.0,79.1 143.0,79.7 144.0,80.3 145.0,80.8 146.0,81.4 147.0,81.9 148.0,82.3 149.0,82.8 150.0,83.2 151.0,83.6 152.0,84.0" fill="none" stroke="#f2b155" stroke-width="2.4"/><line x1="58.7" y1="20" x2="58.7" y2="90" stroke="#ffffff22"/><line x1="105.3" y1="20" x2="105.3" y2="90" stroke="#ffffff22"/><text x="80" y="102" font-size="10" fill="#8ea6b8" text-anchor="middle">1.5초마다 다시</text></svg></div>
+  <div class="txt">
+    <div class="no">3장 · 박동</div>
+    <h3>1.5초마다 다시 뛰는 심장</h3>
+    <div class="chip">나머지 연산 · 지수 감쇠</div>
+    <p>해파리가 1.5초마다 몸통을 오므렸다 펴는 움직임을 만듭니다.</p>
+    <div class="ask"><img src="img/cast/haru.webp" alt="하루" width="36" height="36" loading="lazy"><span><b>하루</b> mod, exp가 나왔어요. 이 둘이 뭐예요?</span></div>
+  </div>
+</a>
+<a class="toc-card" href="ch04.html">
+  <div class="art"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid meet" role="img" aria-label="오므리면 왜 위로 갈까 — 감쇠 운동 미리보기 그림"><rect width="160" height="110" rx="10" fill="#0b1d2b"/><polyline points="14.0,89.9 14.8,89.8 15.5,89.5 16.2,89.2 17.0,88.8 17.8,88.3 18.5,87.9 19.2,87.4 20.0,87.0 20.8,86.6 21.5,86.2 22.2,85.8 23.0,85.4 23.8,85.1 24.5,84.7 25.2,84.3 26.0,84.0 26.8,83.7 27.5,83.4 28.2,83.0 29.0,82.7 29.8,82.4 30.5,82.2 31.2,81.9 32.0,81.6 32.8,81.4 33.5,81.1 34.2,80.9 35.0,80.7 35.8,80.4 36.5,80.2 37.2,80.0 38.0,79.8 38.8,79.6 39.5,79.4 40.2,79.3 41.0,79.1 41.8,78.9 42.5,78.8 43.2,78.6 44.0,78.5 44.8,78.3 45.5,78.2 46.2,78.1 47.0,77.9 47.8,77.7 48.5,77.5 49.2,77.1 50.0,76.7 50.8,76.2 51.5,75.6 52.2,75.1 53.0,74.5 53.8,74.0 54.5,73.5 55.2,73.0 56.0,72.5 56.8,72.0 57.5,71.5 58.2,71.1 59.0,70.7 59.8,70.2 60.5,69.8 61.2,69.4 62.0,69.0 62.8,68.6 63.5,68.3 64.2,67.9 65.0,67.6 65.8,67.2 66.5,66.9 67.2,66.6 68.0,66.3 68.8,66.0 69.5,65.7 70.2,65.4 71.0,65.1 71.8,64.9 72.5,64.6 73.2,64.4 74.0,64.1 74.8,63.9 75.5,63.7 76.2,63.5 77.0,63.3 77.8,63.1 78.5,62.9 79.2,62.7 80.0,62.5 80.8,62.4 81.5,62.1 82.2,61.8 83.0,61.4 83.8,60.9 84.5,60.4 85.2,59.7 86.0,59.1 86.8,58.6 87.5,58.0 88.2,57.4 89.0,56.9 89.8,56.4 90.5,55.9 91.2,55.4 92.0,54.9 92.8,54.4 93.5,53.9 94.2,53.5 95.0,53.1 95.8,52.6 96.5,52.2 97.2,51.8 98.0,51.4 98.8,51.1 99.5,50.7 100.2,50.3 101.0,50.0 101.8,49.7 102.5,49.3 103.2,49.0 104.0,48.7 104.8,48.4 105.5,48.1 106.2,47.8 107.0,47.6 107.8,47.3 108.5,47.1 109.2,46.8 110.0,46.6 110.8,46.4 111.5,46.1 112.2,45.9 113.0,45.7 113.8,45.5 114.5,45.3 115.2,45.1 116.0,44.7 116.8,44.3 117.5,43.8 118.2,43.3 119.0,42.6 119.8,42.0 120.5,41.4 121.2,40.8 122.0,40.2 122.8,39.7 123.5,39.1 124.2,38.6 125.0,38.1 125.8,37.6 126.5,37.1 127.2,36.6 128.0,36.2 128.8,35.7 129.5,35.3 130.2,34.9 131.0,34.5 131.8,34.1 132.5,33.7 133.2,33.3 134.0,32.9 134.8,32.6 135.5,32.2 136.2,31.9 137.0,31.6 137.8,31.2 138.5,30.9 139.2,30.6 140.0,30.3 140.8,30.1 141.5,29.8 142.2,29.5 143.0,29.3 143.8,29.0 144.5,28.8 145.2,28.6 146.0,28.4 146.8,28.1 147.5,27.9 148.2,27.7" fill="none" stroke="#7fd3ff" stroke-width="2.4"/><path d="M140 30 l-7 10 h14z" fill="#7be0a8"/><line x1="140" y1="40" x2="140" y2="62" stroke="#7be0a8" stroke-width="2"/><text x="60" y="24" font-size="10" fill="#8ea6b8">밀고 · 깎이고</text></svg></div>
+  <div class="txt">
+    <div class="no">4장 · 헤엄</div>
+    <h3>오므리면 왜 위로 갈까</h3>
+    <div class="chip">감쇠 운동</div>
+    <p>몸통을 오므리는 순간 위로 밀고, 물이 그 속도를 조금씩 깎는 움직임을 만듭니다.</p>
+    <div class="ask"><img src="img/cast/haru.webp" alt="하루" width="36" height="36" loading="lazy"><span><b>하루</b> 0.98을 곱하는 게 왜 &#x27;물이 막는 것&#x27;이에요?</span></div>
+  </div>
+</a>
+<a class="toc-card" href="ch05.html">
+  <div class="art"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid meet" role="img" aria-label="촉수는 어떻게 흐느적거릴까 — 베를레 적분과 거리 고정 미리보기 그림"><rect width="160" height="110" rx="10" fill="#0b1d2b"/><path d="M30 20 Q80 4 130 20" fill="none" stroke="#7fd3ff" stroke-width="3"/><circle cx="48.0" cy="24.0" r="2.4" fill="#c7a6ff"/><circle cx="49.5" cy="30.4" r="2.4" fill="#c7a6ff"/><circle cx="51.4" cy="36.8" r="2.4" fill="#c7a6ff"/><circle cx="52.7" cy="43.2" r="2.4" fill="#c7a6ff"/><circle cx="52.5" cy="49.6" r="2.4" fill="#c7a6ff"/><circle cx="50.5" cy="56.0" r="2.4" fill="#c7a6ff"/><circle cx="46.8" cy="62.4" r="2.4" fill="#c7a6ff"/><circle cx="42.6" cy="68.8" r="2.4" fill="#c7a6ff"/><circle cx="39.2" cy="75.2" r="2.4" fill="#c7a6ff"/><circle cx="38.2" cy="81.6" r="2.4" fill="#c7a6ff"/><circle cx="40.2" cy="88.0" r="2.4" fill="#c7a6ff"/><circle cx="45.3" cy="94.4" r="3.2" fill="#ff7a9c"/><circle cx="81.7" cy="24.0" r="2.4" fill="#c7a6ff"/><circle cx="82.9" cy="30.4" r="2.4" fill="#c7a6ff"/><circle cx="83.3" cy="36.8" r="2.4" fill="#c7a6ff"/><circle cx="82.2" cy="43.2" r="2.4" fill="#c7a6ff"/><circle cx="79.7" cy="49.6" r="2.4" fill="#c7a6ff"/><circle cx="76.3" cy="56.0" r="2.4" fill="#c7a6ff"/><circle cx="73.2" cy="62.4" r="2.4" fill="#c7a6ff"/><circle cx="71.8" cy="68.8" r="2.4" fill="#c7a6ff"/><circle cx="72.9" cy="75.2" r="2.4" fill="#c7a6ff"/><circle cx="76.7" cy="81.6" r="2.4" fill="#c7a6ff"/><circle cx="82.4" cy="88.0" r="2.4" fill="#c7a6ff"/><circle cx="88.3" cy="94.4" r="3.2" fill="#ff7a9c"/><circle cx="113.8" cy="24.0" r="2.4" fill="#c7a6ff"/><circle cx="113.6" cy="30.4" r="2.4" fill="#c7a6ff"/><circle cx="112.2" cy="36.8" r="2.4" fill="#c7a6ff"/><circle cx="109.7" cy="43.2" r="2.4" fill="#c7a6ff"/><circle cx="107.1" cy="49.6" r="2.4" fill="#c7a6ff"/><circle cx="105.5" cy="56.0" r="2.4" fill="#c7a6ff"/><circle cx="105.8" cy="62.4" r="2.4" fill="#c7a6ff"/><circle cx="108.5" cy="68.8" r="2.4" fill="#c7a6ff"/><circle cx="113.1" cy="75.2" r="2.4" fill="#c7a6ff"/><circle cx="118.2" cy="81.6" r="2.4" fill="#c7a6ff"/><circle cx="122.3" cy="88.0" r="2.4" fill="#c7a6ff"/><circle cx="123.7" cy="94.4" r="3.2" fill="#ff7a9c"/></svg></div>
+  <div class="txt">
+    <div class="no">5장 · 촉수</div>
+    <h3>촉수는 어떻게 흐느적거릴까</h3>
+    <div class="chip">베를레 적분 · 거리 고정</div>
+    <p>점 72개가 줄줄이 이어진 촉수가 몸통을 따라 흐느적거리게 만듭니다.</p>
+    <div class="ask"><img src="img/cast/moa.webp" alt="모아" width="36" height="36" loading="lazy"><span><b>모아</b> &#x27;베를레&#x27;는 사람 이름이에요? 식이 어떻게 생겼어요?</span></div>
+  </div>
+</a>
+<a class="toc-card" href="ch06.html">
+  <div class="art"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid meet" role="img" aria-label="멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 미리보기 그림"><rect width="160" height="110" rx="10" fill="#0b1d2b"/><line x1="10" y1="92" x2="150" y2="40" stroke="#ffffff22"/><line x1="10" y1="60" x2="150" y2="40" stroke="#ffffff22"/><path d="M14 62.0 Q34 28.0 54 62.0 Z" fill="#7fd3ff" opacity="1"/><line x1="22.0" y1="62.0" x2="22.0" y2="84.0" stroke="#c7a6ff" opacity="1"/><line x1="30.0" y1="62.0" x2="30.0" y2="84.0" stroke="#c7a6ff" opacity="1"/><line x1="38.0" y1="62.0" x2="38.0" y2="84.0" stroke="#c7a6ff" opacity="1"/><line x1="46.0" y1="62.0" x2="46.0" y2="84.0" stroke="#c7a6ff" opacity="1"/><path d="M71 63.8 Q82 45.1 93 63.8 Z" fill="#7fd3ff" opacity="0.7"/><line x1="75.4" y1="63.8" x2="75.4" y2="75.9" stroke="#c7a6ff" opacity="0.7"/><line x1="79.8" y1="63.8" x2="79.8" y2="75.9" stroke="#c7a6ff" opacity="0.7"/><line x1="84.2" y1="63.8" x2="84.2" y2="75.9" stroke="#c7a6ff" opacity="0.7"/><line x1="88.6" y1="63.8" x2="88.6" y2="75.9" stroke="#c7a6ff" opacity="0.7"/><path d="M112 64.8 Q118 54.6 124 64.8 Z" fill="#7fd3ff" opacity="0.45"/><line x1="114.4" y1="64.8" x2="114.4" y2="71.4" stroke="#c7a6ff" opacity="0.45"/><line x1="116.8" y1="64.8" x2="116.8" y2="71.4" stroke="#c7a6ff" opacity="0.45"/><line x1="119.2" y1="64.8" x2="119.2" y2="71.4" stroke="#c7a6ff" opacity="0.45"/><line x1="121.6" y1="64.8" x2="121.6" y2="71.4" stroke="#c7a6ff" opacity="0.45"/><text x="80" y="102" font-size="10" fill="#8ea6b8" text-anchor="middle">거리 2배 → 크기 절반</text></svg></div>
+  <div class="txt">
+    <div class="no">6장 · 원근</div>
+    <h3>멀리 있는 해파리는 왜 작아 보일까</h3>
+    <div class="chip">원근 투영</div>
+    <p>해파리 40마리를 깊이에 따라 놓고, 멀수록 작게 보이게 합니다.</p>
+    <div class="ask"><img src="img/cast/moa.webp" alt="모아" width="36" height="36" loading="lazy"><span><b>모아</b> x ÷ z 하나로 정말 원근이 다 돼요?</span></div>
+  </div>
+</a>
+<a class="toc-card" href="ch07.html">
+  <div class="art"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid meet" role="img" aria-label="은은한 빛 번짐 — 가우시안 흐림 미리보기 그림"><rect width="160" height="110" rx="10" fill="#0b1d2b"/><defs><radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#7fd3ff" stop-opacity=".7"/><stop offset="1" stop-color="#7fd3ff" stop-opacity="0"/></radialGradient></defs><circle cx="42" cy="50" r="30" fill="url(#glow)"/><circle cx="42" cy="50" r="4" fill="#fff"/><rect x="88" y="72.4" width="9" height="7.6" fill="#f2b155"/><rect x="100" y="45.8" width="9" height="34.2" fill="#f2b155"/><rect x="112" y="23.6" width="9" height="56.4" fill="#f2b155"/><rect x="124" y="45.8" width="9" height="34.2" fill="#f2b155"/><rect x="136" y="72.4" width="9" height="7.6" fill="#f2b155"/><text x="113" y="96" font-size="10" fill="#8ea6b8" text-anchor="middle">합 = 1</text></svg></div>
+  <div class="txt">
+    <div class="no">7장 · 빛 번짐</div>
+    <h3>은은한 빛 번짐</h3>
+    <div class="chip">가우시안 흐림 · 정규화</div>
+    <p>밝은 점 주변에 빛이 은은하게 번지는 효과를 만듭니다.</p>
+    <div class="ask"><img src="img/cast/sia.webp" alt="시아" width="36" height="36" loading="lazy"><span><b>시아</b> σ(시그마)는 뭐고, 왜 &#x27;나눠 주는 몫&#x27;의 합을 1로 맞춰요?</span></div>
+  </div>
+</a>
+<a class="toc-card" href="ch08.html">
+  <div class="art"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid meet" role="img" aria-label="해파리가 남기는 소용돌이 고리 — 스토크스 정리 미리보기 그림"><rect width="160" height="110" rx="10" fill="#0b1d2b"/><path d="M30 40 Q80 -4 130 40" fill="none" stroke="#7fd3ff" stroke-width="3" opacity=".6"/><circle cx="40" cy="62" r="9" fill="#ff7a9c" opacity=".3"/><path d="M26 62 A14 14 0 1 0 40 76" fill="none" stroke="#ff7a9c" stroke-width="2"/><circle cx="120" cy="62" r="9" fill="#f2b155" opacity=".3"/><path d="M106 62 A14 14 0 1 1 120 76" fill="none" stroke="#f2b155" stroke-width="2"/><circle cx="120" cy="62" r="22" fill="none" stroke="#fff" stroke-width="2"/><circle cx="142" cy="62" r="3.5" fill="#7be0a8"/><text x="120" y="100" font-size="10" fill="#f2b155" text-anchor="middle">+2.827</text><text x="40" y="100" font-size="10" fill="#ff7a9c" text-anchor="middle">−2.827</text></svg></div>
+  <div class="txt">
+    <div class="no">8장 · 소용돌이 <span class="bonus">보너스</span></div>
+    <h3>해파리가 남기는 소용돌이 고리</h3>
+    <div class="chip">순환 · 회전도 · 스토크스 정리</div>
+    <p>해파리가 오므릴 때 갓 가장자리에 생기는 소용돌이의 세기(순환)를 숫자 하나로 잽니다.</p>
+    <div class="ask"><img src="img/cast/haru.webp" alt="하루" width="36" height="36" loading="lazy"><span><b>하루</b> ∮랑 ∇×는 처음 봐요. 동그라미 붙은 적분은 뭐고, 세모에 곱하기는 뭐예요?</span></div>
+  </div>
+</a>
+  </div>
+  <div class="toc-extras"><a class="toc-extra" href="practice/"><img class="thumb" src="img/cover_jellyfish.webp" alt="" loading="lazy"><div><h3>마지막 장 · 실전 연습장</h3><p>수족관 연출실 · 케이블 공장 · 관람창 설계실, 미션 9개</p><div class="faces"><img src="img/cast/doctor.webp" alt="박사" width="36" height="36" loading="lazy"><img src="img/cast/jupanbot.webp" alt="주판봇" width="36" height="36" loading="lazy"><img src="img/cast/fruitfly.webp" alt="초파리" width="36" height="36" loading="lazy"></div></div></a><a class="toc-extra" href="playground.html"><img class="thumb" src="img/preview_swarm.webp" alt="" loading="lazy"><div><h3>3D 놀이터</h3><p>여덟 가지 값을 한꺼번에 바꿔 보기 · 1·10·40마리</p><div class="faces"><img src="img/cast/haru.webp" alt="하루" width="36" height="36" loading="lazy"><img src="img/cast/sia.webp" alt="시아" width="36" height="36" loading="lazy"><img src="img/cast/moa.webp" alt="모아" width="36" height="36" loading="lazy"></div></div></a></div>
+  <p class="toc-ws"><b>수업 자료</b> 인쇄용 활동지 <a href="worksheet/ch01.html">1장</a> · <a href="worksheet/ch02.html">2장</a> · <a href="worksheet/ch03.html">3장</a> · <a href="worksheet/ch04.html">4장</a> · <a href="worksheet/ch05.html">5장</a> · <a href="worksheet/ch06.html">6장</a> · <a href="worksheet/ch07.html">7장</a> · <a href="worksheet/ch08.html">8장</a> · <a href="https://github.com/adminmrobo/creature_math_01_jellyfish/tree/main/python/notebooks">Colab 노트북</a> · <a href="python/check_ai.py">AI 코드 검사기</a></p>
+<!--/TOC-->
   <h2>영상 — 코드 한 줄마다 완성되는 해파리 (40초)</h2>
   <video src="video/jelly_build.mp4" poster="video/poster.webp" controls playsinline preload="none" style="width:100%;max-width:400px;display:block;margin:0 auto;border-radius:14px;border:1px solid var(--line)" aria-label="코드가 한 줄씩 늘어날 때마다 해파리가 점, 가장자리 빛, 색, 촉수, 박동, 헤엄, 빛 번짐, 40마리 순서로 완성되는 40초 영상"></video>
   <p style="font-size:13px;color:var(--sub);text-align:center">화면 아래 코드는 장별 요약 코드입니다. 실제 계산은 <a href="js/jelly-core.js">jelly-core.js</a>와 장마다 실린 파이썬 코드에 있습니다. 영상은 <a href="video/render.html">video/render.html</a>로 한 장면씩 그렸습니다.</p>
@@ -95,7 +201,7 @@
   <p style="font-size:14px;margin-top:6px"><b>English videos</b>: <a href="video/en/jelly_build_en.mp4">40-second build</a> · <a href="video/en/ng_fruitfly_en.mp4">Fruit Fly's Blooper Reel</a> · <a href="video/en/cinematic_16x9_en.mp4">16:9 cinematic</a> · shorts <a href="video/en/shorts/short_ch1_en.mp4">ch.1</a> · <a href="video/en/shorts/short_ch2_en.mp4">ch.2</a> · <a href="video/en/shorts/short_ch3_en.mp4">ch.3</a> · <a href="video/en/shorts/short_ch4_en.mp4">ch.4</a> · <a href="video/en/shorts/short_ch5_en.mp4">ch.5</a> · <a href="video/en/shorts/short_ch6_en.mp4">ch.6</a> · <a href="video/en/shorts/short_ch7_en.mp4">ch.7</a> · <a href="video/en/shorts/short_ch8_en.mp4">ch.8</a></p>
 
 
-  <h2>해파리 봇과 노는 연구실 식구</h2>
+  <h2>해파리 봇 개발 및 테스트 과정</h2>
   <div class="cast">
     <figure><img src="img/scene_01_haru_pulse.webp" alt="하루가 큰 다이얼을 돌리자 해파리 봇이 위로 뛰어오르고 아래에 움직임 곡선이 남는 장면" loading="lazy">
       <figcaption><b>3·4장 박동과 헤엄</b> — 하루가 다이얼을 돌리자 해파리 봇이 위로 튀어 오릅니다. 오므리는 짧은 순간에 미는 힘이 생깁니다.</figcaption></figure>
