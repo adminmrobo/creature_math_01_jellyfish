@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-# 참고 학습: 장마다 같이 읽으면 좋은 연구실 해설 (adminmrobo.github.io 본문 + ahnboat.xyz 연구실 서가)
+# 참고 학습: 장마다 함께 읽으면 좋은 글 (adminmrobo.github.io 연구실 해설)
+# ahnboat.xyz 블로그 글 32편은 여행·핀테크 글이라 이어지는 글이 없어 넣지 않는다(2026-12-20 사용자 결정). SHELF는 참고용으로만 남김.
 # 서가 주소는 ahnboat_lab_cover_status의 data/catalog.json(랙 번호)과 data/routes.json(영어 이름표)으로 만든 것. 기준 2026-12-19.
 G = "https://adminmrobo.github.io/"
 SHELF = {

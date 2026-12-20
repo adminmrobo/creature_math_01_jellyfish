@@ -108,9 +108,9 @@ def extra(href, img_list, title, sub, thumb=None):
     return f'<a class="toc-extra" href="{href}">{th}<div><h3>{E(title)}</h3><p>{E(sub)}</p><div class="faces">{faces}</div></div></a>'
 
 def study():
-    rows = "".join(f'<tr><td><a href="{c["slug"]}.html">{c["num"]}장 {E(c["short"])}</a></td><td>' + "<br>".join(f'<a href="{u}">{E(t)}</a> <span class="sub">· <a href="{SHELF[sh]}">ahnboat.xyz</a></span>' for t, u, why, sh in REFS[c["num"]]) + '</td></tr>' for c in CHAPTERS if c["num"] in REFS)
-    return f'''  <h3 class="study-h" id="study">참고 학습 — 같이 읽으면 좋은 연구실 해설</h3>
-  <p class="toc-lead">장마다 더 깊이 볼 수 있는 adminmrobo.github.io의 다른 해설과, 그 해설이 꽂힌 ahnboat.xyz 연구실 서가입니다.</p>
+    rows = "".join(f'<tr><td><a href="{c["slug"]}.html">{c["num"]}장 {E(c["short"])}</a></td><td>' + "<br>".join(f'<a href="{u}">{E(t)}</a>' for t, u, why, sh in REFS[c["num"]]) + '</td></tr>' for c in CHAPTERS if c["num"] in REFS)
+    return f'''  <h3 class="study-h" id="study">참고 학습 — 함께 읽으면 좋은 글</h3>
+  <p class="toc-lead">장마다 더 깊이 볼 수 있는 adminmrobo.github.io의 다른 연구실 해설입니다.</p>
   <table class="study">{rows}</table>'''
 
 def toc():
