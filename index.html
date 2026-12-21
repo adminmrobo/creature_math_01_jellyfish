@@ -78,7 +78,7 @@
   .bp-sign { display:flex; gap:10px; align-items:center; margin:-2px 0 10px; } .bp-sign img { width:40px; height:40px; border-radius:50%; border:2px solid var(--line); object-fit:cover; }
   .bp-sign p { margin:0; font-size:13.5px; color:var(--sub); line-height:1.5; }
   .bp-wrap { overflow-x:auto; border-radius:14px; border:1px solid #0d3b66; background:#0d3b66; }
-  .bp-draw { display:block; width:100%; min-width:680px; height:auto; font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  .bp-draw { display:block; width:100%; min-width:900px; height:auto; font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
   .bp-draw a:hover circle { fill:#f2b155; }
   .bp-swipe { display:none; font-size:12px; color:var(--sub); text-align:center; margin:6px 0 0; }
   @media (max-width:700px){ .bp-swipe { display:block; } }
@@ -315,6 +315,7 @@
     creature_math_01_jellyfish · 엔진 <a href="js/jelly-core.js">jelly-core.js</a> · 그리기 Three.js (MIT) · 영감: volkhv glyphs 크리에이티브 코딩 영상(원리만 참고, 코드·디자인은 새로 작성)
   </footer>
 </main>
-<!--BPJS--><script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.bp-draw, .bp-card svg').forEach(s => s.pauseAnimations && s.pauseAnimations());</script><!--/BPJS-->
+<!--BPJS--><script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.bp-draw, .bp-card svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
+document.querySelectorAll('.bp-wrap').forEach(w => { w.scrollLeft = (w.scrollWidth - w.clientWidth) / 2; });  // 폰: 도면 가운데(생물 그림)부터 보이게</script><!--/BPJS-->
 </body>
 </html>

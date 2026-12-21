@@ -173,7 +173,7 @@ CSS = '''<!--BPCSS--><style>
   .bp-sign { display:flex; gap:10px; align-items:center; margin:-2px 0 10px; } .bp-sign img { width:40px; height:40px; border-radius:50%; border:2px solid var(--line); object-fit:cover; }
   .bp-sign p { margin:0; font-size:13.5px; color:var(--sub); line-height:1.5; }
   .bp-wrap { overflow-x:auto; border-radius:14px; border:1px solid #0d3b66; background:#0d3b66; }
-  .bp-draw { display:block; width:100%; min-width:680px; height:auto; font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  .bp-draw { display:block; width:100%; min-width:900px; height:auto; font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
   .bp-draw a:hover circle { fill:#f2b155; }
   .bp-swipe { display:none; font-size:12px; color:var(--sub); text-align:center; margin:6px 0 0; }
   @media (max-width:700px){ .bp-swipe { display:block; } }
@@ -189,7 +189,8 @@ CSS = '''<!--BPCSS--><style>
   .bp-card small { font-size:12px; color:var(--sub); line-height:1.45; }
 </style><!--/BPCSS-->'''
 
-JS = '''<!--BPJS--><script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.bp-draw, .bp-card svg').forEach(s => s.pauseAnimations && s.pauseAnimations());</script><!--/BPJS-->'''
+JS = '''<!--BPJS--><script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.bp-draw, .bp-card svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
+document.querySelectorAll('.bp-wrap').forEach(w => { w.scrollLeft = (w.scrollWidth - w.clientWidth) / 2; });  // 폰: 도면 가운데(생물 그림)부터 보이게</script><!--/BPJS-->'''
 
 if __name__ == "__main__":
     p = os.path.join(ROOT, "index.html"); s = open(p, encoding="utf-8").read()
