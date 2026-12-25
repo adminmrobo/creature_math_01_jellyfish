@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch03.html", "en": "ch03.en.html", "zh": "ch03.zh.html", "ja": "ch03.ja.html", "uz": "ch03.uz.html", "ru": "ch03.ru.html", "vi": "ch03.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_01_jellyfish_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第3章 1.5秒ごとに再び脈打つ心臓 — 剰余演算と指数減衰 · クラゲ数学研究室</title>
+<meta name="author" content="アン・サンソン（(株)M-Robo 代表）">
+<meta name="description" content="クラゲが1.5秒ごとに胴体を縮めては広げる動きを作ります。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3章 1.5秒ごとにまた打つ心臓 — 剰余演算と指数減衰">
+<meta property="og:description" content="クラゲが1.5秒ごとに胴体を縮めては広げる動きを作ります。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["나머지 연산", "주기 함수", "지수 감쇠"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch03.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第3章 1.5秒ごとに再び脈打つ心臓 — 剰余演算と指数減衰 · クラゲ数学研究室">
+<meta name="dc.title" content="第3章 1.5秒ごとに再び脈打つ心臓 — 剰余演算と指数減衰 · クラゲ数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="クラゲ数学研究室 · creature_math_01_jellyfish">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch03.html"><link rel="alternate" hreflang="en" href="ch03.en.html"><link rel="alternate" hreflang="zh-CN" href="ch03.zh.html"><link rel="alternate" hreflang="ja" href="ch03.ja.html"><link rel="alternate" hreflang="uz" href="ch03.uz.html"><link rel="alternate" hreflang="ru" href="ch03.ru.html"><link rel="alternate" hreflang="vi" href="ch03.vi.html"><link rel="alternate" hreflang="x-default" href="ch03.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の一覧"><a href="index.html">はじめに</a><a href="ch01.html">1 球面座標</a><a href="ch02.html">2 縁の光</a><a href="ch03.html" class=on>3 脈動</a><a href="ch04.html">4 泳ぎ</a><a href="ch05.html">5 触手</a><a href="ch06.html">6 遠近</a><a href="ch07.html">7 光のにじみ</a><a href="ch08.html">8 渦</a><a href="practice/">最終章の練習場</a><a href="playground.html">遊び場</a></nav>
+<div class="kicker">クラゲ数学研究室 · 第3章</div>
+<h1>1.5秒ごとに再び脈打つ心臓 — 剰余演算と指数減衰</h1>
+<figure class="hero"><img src="img/scene_01_haru_pulse.webp" alt="ハルが大きなダイヤルを回すと、クラゲボットが胴体を縮めながら上へ跳び上がる。" width="1200" height="675"><figcaption>ハルが大きなダイヤルを回すと、クラゲボットが胴体を縮めながら上へ跳び上がる。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ ── この章を3行で</h3>
+  <ol><li><b>何を:</b> クラゲが1.5秒ごとに胴体を縮めたり広げたりする動きを作ります。</li><li><b>なぜ大切か:</b> 時間はずっと流れていくのに脈は繰り返される必要があるため、時間を「一周期の中の何秒か」に変える方法が要ります。</li><li><b>現場では:</b> 信号機の周期、工場の設備の反復作業、心拍を測るアプリも同じ考え方を使っています。</li></ol>
+  <p class="note">コードや数式を知らなくてかまいません。Pythonのコードは一番下の折りたたみにあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="">1 球面座標</span><i>→</i><span class="">2 縁の光</span><i>→</i><span class="on">3 脈動</span><i>→</i><span class="">4 泳ぎ</span><i>→</i><span class="">5 触手</span><i>→</i><span class="">6 遠近</span><i>→</i><span class="">7 光のにじみ</span><i>→</i><span class="">8 渦</span></div>
+</div>
+<nav class="jump" aria-label="この章の中で直接移動"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 問題</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 ── 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>ハルさん、今が4.7秒だとすると、クラゲは脈一回のどのあたりにいるでしょうか？</div></div><div class="say "><img src="img/cast/haru.webp" alt="ハル" width="64" height="64"><div class="b"><span class="who">ハル</span>えっと…1.5秒が3回過ぎて、あと0.2秒残っているので、新しい脈が始まったばかりです！</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>今の計算に名前をつけておきましょう。剰余演算です。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うか</h3>
+      <p><b>問題の状況</b> — 時間は0, 1, 2, … 100秒と果てしなく増えます。脈は1.5秒ごとに同じ形を繰り返す必要があります。</p>
+      <p><b>前の方法の限界</b> — 脈の形を1秒のもの、2秒のもの…と時間ごとに別々に書いておくことはできません。</p>
+      <p><b>解法</b> — 時間を1.5で割った余り u（0〜1.5）だけを見ます。そして u が 0.18 より小さければ素早く縮め、そのあとはゆっくり広げます。</p>
+      <div class="easy"><b>簡単に言えば</b> 時計の針は何時間たっても、数字が12個並んだ文字盤の中だけを回ります。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="ハル"><div><b>ハル</b> mod、exp が出てきました。これは何ですか？</div></div>
+      <p class="school">学校の数学で見ると: わり算の余り、指数関数 e^x</p>
+      <div class="formula">① 何秒目か: u = t mod 1.5<br>② 縮めている途中（u &lt; 0.18）: 脈 = sin(90° × u ÷ 0.18)<br>③ 広げている途中: 脈 = (e^(−(u−0.18)/0.6) − 終わりの値) ÷ (1 − 終わりの値)、終わりの値 = e^(−1.32/0.6) = 0.111</div>
+      <table class="parts"><tr><th>部品</th><th>読み方と意味</th></tr><tr><td><b>t mod 1.5</b></td><td>t を 1.5 で割った余り（「モッド」と読む）</td></tr><tr><td><b>e^(−x)</b></td><td>指数減衰。x が大きくなるほど 0 に近づく。残りの量が一定の割合ずつ減っていく形</td></tr><tr><td><b>0.6</b></td><td>広がるのがゆっくり。大きいほどゆっくり広がる</td></tr><tr><td><b>− e^(−1.32/0.6)</b></td><td>終わり合わせ。周期の終わりでちょうど 0 になるように引く値</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>t = 2.0秒 → 2.0 ÷ 1.5 = 1 余り <b>0.5</b></li><li>0.5 ≥ 0.18 なので広げている途中: e^(−0.32/0.6) = e^(−0.533) = 0.587</li><li>終わり合わせの値 e^(−2.2) = 0.111 → (0.587 − 0.111) ÷ (1 − 0.111) = <b>0.535</b></li><li>t = 0.1秒 → 0.1 < 0.18이므로 sin(90° × 0.1 ÷ 0.18) = sin 50° = <b>0.766</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="ハル"><div><b>ハル</b> 時間がどれだけ大きくなっても、余りはいつも 0〜1.5 の中に収まるので、同じ形が繰り返されるんですね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まってもかまいません。上の計算は下の実験パネルとPythonコードで同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 260" role="img" aria-label="左は1.5秒の文字盤に4.7秒を置くと0.2秒の位置に針が来る図、右は素早く上がってゆっくり下がる脈の曲線">
+<rect width="860" height="260" fill="#fff"/>
+<circle cx="150" cy="125" r="85" fill="none" stroke="#c9d3dd" stroke-width="2"/>
+<path d="M150 40 A85 85 0 0 1 206 61" fill="none" stroke="#e0952f" stroke-width="10"/>
+<line x1="150" y1="125" x2="200" y2="57" stroke="#e2577f" stroke-width="3"/>
+<text x="140" y="30" font-size="13" fill="#5b6878">0</text>
+<text x="215" y="58" font-size="13" fill="#e0952f">0.18</text>
+<text x="70" y="240" font-size="13" fill="#5b6878">4.7秒 → 三周回って 0.2秒の位置</text>
+<line x1="330" y1="200" x2="830" y2="200" stroke="#c9d3dd"/>
+<rect x="340" y="50" width="30" height="150" fill="#e0952f" opacity=".18"/>
+<rect x="590" y="50" width="30" height="150" fill="#e0952f" opacity=".18"/>
+<path d="M340 200 Q352 60 370 55 C420 120 500 190 590 200 Q602 60 620 55 C670 120 750 190 830 200" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<text x="345" y="44" font-size="12" fill="#e0952f">0.18秒で縮める</text>
+<text x="430" y="105" font-size="12" fill="#5b6878">1.32秒かけてゆっくり広げる</text>
+<text x="340" y="225" font-size="12" fill="#5b6878">0</text><text x="580" y="225" font-size="12" fill="#5b6878">1.5秒</text><text x="815" y="225" font-size="12" fill="#5b6878">3秒</text>
+</svg><figcaption>時間を1.5秒の文字盤に置けば、いつでも「一回の脈の中の何秒か」が分かります。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>AI にこのコードを書かせると「終わり合わせ」をよく忘れます。引かないと何が変わるでしょうか？</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="アバボット" width="64" height="64"><div class="b"><span class="who">アバボット</span>0.111 くらいの小さい数字なら、差なんてないですよ！</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="ショウジョウバエ" width="64" height="64"><div class="b"><span class="who">研究員</span>小さい数字が1.5秒ごとにぷつっと切れたら？ 下の「終わり合わせを引く」をオンにしてみて。</div></div><div class="say "><img src="img/cast/haru.webp" alt="ハル" width="64" height="64"><div class="b"><span class="who">ハル</span>周期の終わりで 0.11 から 0 にストンと落ちますね。クラゲがしゃっくりしているみたいに見えます。</div></div></div>
+  <div id="anim" data-hint="세 슬라이더로 주기를 바꾸면 그래프와 종 단면이 같이 바뀝니다." data-alt="1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?period=1.5">3D の遊び場でこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒のショートで見直す <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第3章 15秒ショート: 質問、実験の画面、数字の字幕の3つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>バスの運行間隔が15分なら、「今が何時でも」15で割った余りで次のバスまでの時間が分かります。</p></div><div><h3>現場では</h3><p>工場の設備は同じ動作を決まった周期で繰り返します。生産管理の画面は「今の周期の何秒目か」を余りで計算して表示しています。</p></div></div>
+  <div class="limit"><h3>この方法の限界 ── ここでは単純に見ています</h3><p>実際のクラゲの脈は毎回少しずつ違い、餌や水温によって速くなったり遅くなったりします。ここでは同じ脈が繰り返されると単純化して見ています。</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードはこの章の計算をそのまま写したものです。実際に実行した出力と図をあわせて載せています。</p>
+  <details class="fold"><summary>教材の Python コードで見ると（分からなくても大丈夫です） <span class="sub">python/ch03_pulse.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コードの一行</th><th>意味</th></tr><tr><td><code>t % PERIOD</code></td><td>Python で余りを求める記号 %</td></tr><tr><td><code>np.exp(-x)</code></td><td>指数減衰 e^(−x)</td></tr><tr><td><code>- end) / (1 - end)</code></td><td>終わり合わせ: 周期の終わりでちょうど 0 になるように</td></tr></table>
+    <pre class="code"><code># 第3章 脈動 — 剰余演算で作る1.5秒周期の関数
+# 実行: python ch03_pulse.py  →  ch03_pulse.png
+import numpy as np
+import matplotlib.pyplot as plt
+# グラフの文字は英語にします（Colab など韓国語フォントがない環境でも文字化けしないように）
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+PERIOD, FAST, SLOW = 1.5, 0.18, 0.6
+
+def pulse(t):
+    u = t % PERIOD                                     # いつも 0 〜 1.5 の間に戻ってくる
+    if u &lt; FAST:                                       # 0.18秒かけて 0 → 1 へ素早く縮める
+        return np.sin(0.5 * np.pi * u / FAST)
+    end = np.exp(-(PERIOD - FAST) / SLOW)             # 周期の終わりの値（これを引くと終わりでちょうど 0）
+    return (np.exp(-(u - FAST) / SLOW) - end) / (1 - end)
+
+for t in (0.1, 0.18, 2.0, 4.7, 1.49):
+    print(f&quot;t={t:4.2f}秒 → 余り u={t % PERIOD:.2f} → 脈 {pulse(t):.3f}&quot;)
+
+ts = np.linspace(0, 4.5, 900)
+fig, ax = plt.subplots(figsize=(9, 3.8), dpi=110)
+for k in range(3):
+    ax.axvspan(k * PERIOD, k * PERIOD + FAST, color=&quot;#e0952f&quot;, alpha=.18)
+ax.plot(ts, [pulse(t) for t in ts], color=&quot;#2f7fb8&quot;, lw=2.2)
+ax.scatter([2.0], [pulse(2.0)], color=&quot;#e2577f&quot;, zorder=3); ax.annotate(&quot;t = 2.0 s → remainder 0.5 → 0.535&quot;, (2.0, pulse(2.0)), (2.3, .8), arrowprops=dict(arrowstyle=&quot;-&gt;&quot;))
+ax.set_xlabel(&quot;Time (s)&quot;); ax.set_ylabel(&quot;Contraction (0 = open, 1 = fully squeezed)&quot;); ax.grid(alpha=.3)
+ax.set_title(&quot;Orange = fast squeeze (0.18 s), then slow relaxation (1.32 s)&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch03_pulse.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">t=0.10秒 → 余り u=0.10 → 脈 0.766
+t=0.18秒 → 余り u=0.18 → 脈 1.000
+t=2.00秒 → 余り u=0.50 → 脈 0.535
+t=4.70秒 → 余り u=0.20 → 脈 0.963
+t=1.49秒 → 余り u=1.49 → 脈 0.002</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch03_pulse.ipynb">Colab ですぐ実行（インストール不要） →</a></p>
+  <figure class="result"><img src="img/py/ch03_pulse.webp" alt="1.5秒ごとに再び脈打つ心臓 — 剰余演算と指数減衰　Python 実行結果のグラフ" loading="lazy"><figcaption class="kicker">python/ch03_pulse.py 実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy、matplotlib）でクラゲの脈の関数 pulse(t) を作り、グラフで描いてください。
+- 周期 1.5 秒、縮める時間 0.18 秒、広がりの遅さ 0.6。
+- u = t を 1.5 で割った余り。
+- u &lt; 0.18 なら sin(π/2 × u/0.18) で 0 から 1 へ素早く上げる。
+- それ以外は e^(−(u−0.18)/0.6) でゆっくり下げるが、周期の終わり（u=1.5）でちょうど 0 になるように終わりの値 e^(−1.32/0.6) を引き、(1 − 終わりの値) で割る。
+- 0〜4.5秒のグラフを描き、縮めている区間を薄いオレンジで塗る。
+- t = 0.1、0.18、2.0、4.7、1.49 のときの余りと脈の値を小数第3位まで出力する。</pre></div>
+  <div class="aicheck"><h3>AI判定コーナー ── AIが出したコードでまずこれを確認してください</h3><ol><li>終わり合わせを引かないと、1.49秒の値が 0.002 ではなく 0.11 付近になるか確認してください。そうなると周期ごとにぷつっと切れます。</li><li>sin の中で度（°）とラジアンを混ぜていないか — Python の sin はラジアンを受け取ります。0.1秒の値が 0.766 になるか見てください。</li><li>負の時間で余りが負になる言語（JavaScript など）に移すとき、その処理をしているか確認してください。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上のリストは、この種のコードを作るときによくある間違いの類型です。実際に確認するには、AI が作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照合してください: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認問題</h2>
+  <div class="quiz" data-right="맞아요. 1.5 × 3 = 4.5이고 남은 것이 0.2초입니다. 0.18보다 크니 막 펴지기 시작한 때예요." data-wrong="1.5를 몇 번 뺄 수 있는지 세어 보세요. 4.7 − 4.5 = ?"><b>質問 1. t = 4.7秒のとき、1.5秒周期の余り u は？</b><div class="opts"><button class="opt" data-ok="1">0.2秒</button><button class="opt" data-ok="0">1.7秒</button><button class="opt" data-ok="0">3.13</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.1 &lt; 0.18이라 오므리는 중이고, sin(90° × 0.1 ÷ 0.18) = sin 50° = 0.766입니다." data-wrong="0.1초는 0.18초보다 작으니 오므리는 식(sin)을 써야 해요."><b>質問 2. t = 0.1秒のときの脈の値は？（sin 50° = 0.766）</b><div class="opts"><button class="opt" data-ok="0">0.1</button><button class="opt" data-ok="0">0.535</button><button class="opt" data-ok="1">0.766</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 주기 끝 값이 0이 아니라 0.111로 남아, 다음 주기 시작(0)과 이어지지 않습니다." data-wrong="주기 끝(u = 1.5)에서 e^(−2.2)가 0인지 생각해 보세요."><b>質問 3. 終わり合わせ（終わりの値を引くこと）を忘れるとどうなるでしょうか？</b><div class="opts"><button class="opt" data-ok="1">周期の終わりで 0.11 から 0 にストンと切れる</button><button class="opt" data-ok="0">脈が止まってしまう</button><button class="opt" data-ok="0">周期が2倍に長くなる</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">印刷用の活動シート（質問 3 問・実験記録表・AI 結果確認表・教師用の答え） →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>脈は「何秒目か」を余りで求めるところから始まります。次の章では、この脈がクラゲを上へ押し上げる力になります。</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>さらに深く ── 一緒に読むとよい記事</h2><ul><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/01_math_basics.html">数理図鑑 第1章 数学の基礎 — 変数・式・関数</a> — 繰り返す関数と指数関数の形</li><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/11_calculus.html">数理図鑑 第11章 微積分の基礎 — 極限・微分・積分</a> — 指数減衰がどれだけ速く減るか（変化率）</li></ul><p class="kicker">adminmrobo.github.io の他の研究室の解説です。</p></section>
+
+<div class="pager"><a href="ch02.html"><small>← 前の章</small>2章 縁の光</a><a class="next" href="ch04.html"><small>次の章 →</small>4章 泳ぎ</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>余りの演算</dt><dd>割り切れずに残った数。繰り返す動きを作るときに使う</dd><dt>周期関数</dt><dd>一定の時間ごとに同じ値が繰り返される関数</dd><dt>指数減衰</dt><dd>残りの量が一定の割合ずつ減っていく変化</dd></dl>
+  <p class="kicker">すべての章の概念と関係は <a href="index.html#export">はじめのページのパック</a> から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch03", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "ch03", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:concept/spherical", "type": "Concept", "label": {"ko": "구면좌표(지구본 자)", "en": "Spherical coordinates"}, "page": "ch03", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "(r, θ, φ). 위도·경도의 뿌리."}}, {"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:concept/m11-integral", "type": "Concept", "label": {"ko": "적분", "en": "Integrals"}, "page": "ch03", "anchor": "#more", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "미분의 반대 과정. 곡선 아래 넓이를 구한다. ∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ −1)."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/riemann-integral", "type": "Topic", "label": {"ko": "적분", "en": "Integration"}, "page": "ch03", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/spherical", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/m11-integral", "p": "lab:broader", "o": "lab:topic/riemann-integral", "anchor": "#more", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3장 1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠 · 해파리 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"해파리 수학 연구실 · creature_math_01_jellyfish","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"},{"@id":"lab:term/google-colab"},{"@id":"lab:concept/spherical"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:concept/spherical","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"구면좌표(지구본 자)","@language":"ko"},{"@value":"Spherical coordinates","@language":"en"}],"skos:definition":[{"@value":"(r, θ, φ). 위도·경도의 뿌리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:concept/m11-integral","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"적분","@language":"ko"},{"@value":"Integrals","@language":"en"}],"skos:definition":[{"@value":"미분의 반대 과정. 곡선 아래 넓이를 구한다. ∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ −1).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#more","lab:broader":[{"@id":"lab:topic/riemann-integral"}],"skos:broader":[{"@id":"lab:topic/riemann-integral"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/riemann-integral","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"적분","@language":"ko"},{"@value":"Integration","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第3章 1.5秒ごとに再び脈打つ心臓 — 剰余演算と指数減衰 · クラゲ数学研究室", "number": "03", "series": "クラゲ数学研究室 · creature_math_01_jellyfish", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:term/judgment", "lab:concept/token", "lab:term/google-colab", "lab:concept/spherical"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch03.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3장 1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "title_ko": "3장 1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠 · 해파리 수학 연구실", "series_ko": "해파리 수학 연구실 · creature_math_01_jellyfish", "suggestedCitation_ko": "안상선 (2026). 3장 1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "language": ["ja"], "translationOf": "ch03.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>） · (株)M-Robo 代表 · 絵: GPT画像 · エンジン <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

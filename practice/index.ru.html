@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_01_jellyfish_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Последняя глава · Практический полигон · Лаборатория медуз</title>
+<meta name="author" content="Ан Сансун (генеральный директор M-Robo)">
+<meta name="description" content="Монтажная аквариума, фабрика кабелей, проектная мастерская смотровой — полигон, где вы сами управляете математикой медуз на виртуальных производствах">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Практический полигон · Лаборатория медуз">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Список глав">
+  <a href="../index.html">Начало</a><a href="../ch01.html">1 Сферические координаты</a><a href="../ch02.html">2 Краевой свет</a><a href="../ch03.html">3 Пульсация</a><a href="../ch04.html">4 Плавание</a><a href="../ch05.html">5 Щупальца</a><a href="../ch06.html">6 Перспектива</a><a href="../ch07.html">7 Размытие света</a><a href="../ch08.html">8 Вихрь</a><a class="on" href="./">Полигон последней главы</a><a href="../playground.html">Площадка</a>
+</nav>
+<div class="kicker">Лаборатория медуз · последняя глава</div>
+<h1>Практический полигон — ведите производство на математике медуз</h1>
+<p class="lead">В трёх виртуальных производствах вы сами применяете вычисления, которые изучили. Зелёные блоки — <b>условия среды</b>, которые нельзя изменить; синие — <b>решения</b>, которые выбираете вы. Миссии засчитываются только после того, как вы сами поменяете значения.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#aquarium" data-tab="aquarium">① Монтажная аквариума</a>
+  <a href="#cable" data-tab="cable">② Фабрика кабелей</a>
+  <a href="#window" data-tab="window">③ Проектная мастерская смотровой</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>Что вместе спрашивают три сцены</h2>
+  <p>Во всех трёх местах нужно было найти равновесие между «силой, которая толкает в одну сторону, и силой, которая тормозит или ограничивает с другой». В аквариуме спорили толчок и сила погружения, на фабрике кабелей — движение и поправка, в смотровой — глубина и два ограничения (размер и размытие). Привычка проверять, сохраняется ли вывод при смене значений, пригодится и тогда, когда вы оцениваете числа, выданные ИИ.</p>
+  <p class="relax">Числа в этом полигоне — учебные примеры. Это не рекомендации по проектированию аквариумов, фабрик или выставок и не советы по управлению бизнесом или инвестициям. Модели упрощены так, как указано в каждой главе (толчок только при сжатии, поправка в щупальцах, отдельное правило размытия). Настоящие медузы почти целиком состоят из воды, поэтому их плотность и выталкивающая сила почти одинаковы: остановив плавание, они очень медленно опускаются. Расчёт равновесия в этой сцене — игровая модель для роботов-медуз.</p>
+</div>
+
+<footer class="foot">Текст · Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о себе</a>) · генеральный директор M-Robo · записи сохраняются только на этой вкладке и не сохраняются на сервере.</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['Доктор', '../img/cast/doctor.webp', 'doctor'], bot: ['АбаБот', '../img/cast/jupanbot.webp', 'bot'], fly: ['Дрозофила', '../img/cast/fruitfly.webp', 'fly'],
+  haru: ['Харu', '../img/cast/haru.webp', ''], sia: ['Сия', '../img/cast/sia.webp', ''], moa: ['Моа', '../img/cast/moa.webp', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} 그래프"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 수족관 연출실 (3·4장) ──────────────────────────
+function simSwim(period, thrust, sink, water, secs = 60) {
+  const dt = 1 / 30, F = 0.18; let v = 0, y = 0; const ys = [], vs = [];
+  for (let i = 0; i < secs * 30; i++) { const t = (i + 1) * dt; if (t % period < F) v += thrust * dt; v *= water; v -= sink * dt; y += v * dt; ys.push(y); vs.push(v); }
+  const n = ys.length, h = n >> 1; let mv = 0; for (let i = h; i < n; i++) mv += vs[i]; mv /= n - h;
+  const lp = Math.round(period * 60); let mn = 1e9, mx = -1e9; for (let i = n - lp; i < n; i++) { const d = ys[i] - mv * i * dt; mn = Math.min(mn, d); mx = Math.max(mx, d); }
+  return { mv, amp: mx - mn, ys };
+}
+function balanceThrust(period, sink, water) { let lo = 0, hi = 40; for (let k = 0; k < 36; k++) { const m = (lo + hi) / 2; simSwim(period, m, sink, water).mv > 0 ? hi = m : lo = m; } return (lo + hi) / 2; }
+
+const AQUARIUM = {
+  id: 'aquarium', title: '① Монтажная аквариума', learn: [['../ch03.html', '3-я глава: Пульсация'], ['../ch04.html', '4-я глава: Плавание']],
+  situation: 'Аквариум хочет выставить робота-медузу, подвешенного в середине большого цилиндрического бассейна. Если взять значения площадки (сила толчка 2.6), медуза всё время поднимается и бьётся о поверхность. Сделайте так, чтобы она спокойно висела на месте и медленно пульсировала, удобно для посетителей.',
+  env: [{ k: 'sink', label: 'Сила погружения (вес робота)', min: 0.05, max: 0.3, step: 0.01, v: 0.1 },
+        { k: 'water', label: 'Скорость, остающаяся за 1/30 с (сопротивление воды)', min: 0.95, max: 0.995, step: 0.001, v: 0.98, d: 3 }],
+  dec: [{ k: 'period', label: 'Период пульсации (с)', min: 0.8, max: 3, step: 0.05, v: 1.5 },
+        { k: 'thrust', label: 'Сила толчка', min: 0, max: 6, step: 0.01, v: 2.6 }],
+  compute(v) {
+    const r = simSwim(v.period, v.thrust, v.sink, v.water), bal = balanceThrust(v.period, v.sink, v.water), bpm = 60 / v.period;
+    const state = r.mv > 0.01 ? 'up' : r.mv < -0.01 ? 'down' : 'hover';
+    const xs = [], ys1 = []; for (let i = 0; i < 900; i += 6) { xs.push(i / 30); ys1.push(r.ys[i]); }
+    const tx = [], tv = []; for (let i = 0; i <= 24; i++) { const th = 6 * i / 24; tx.push(th); tv.push(simSwim(v.period, th, v.sink, v.water).mv); }
+    const yr = Math.max(0.3, ...ys1.map(Math.abs));
+    return {
+      res: { mv: r.mv, amp: r.amp, bal, bpm, state },
+      cards: [
+        { l: 'Средняя скорость (чем ближе к 0, тем лучше висит на месте)', v: (r.mv > 0 ? '+' : '') + f(r.mv, 3), good: Math.abs(r.mv) < 0.01 },
+        { l: 'Амплитуда колебаний вверх-вниз', v: f(r.amp, 3), good: r.amp <= 0.03 },
+        { l: 'Число пульсаций в минуту (удобный диапазон 40–60)', v: f(bpm, 0) + 'раз', good: bpm >= 40 && bpm <= 60 },
+        { l: 'Разница до силы толчка, при которой висит', v: (v.thrust - bal > 0 ? '+' : '') + f(v.thrust - bal, 2), good: Math.abs(v.thrust - bal) / bal < 0.05 },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys1 }], xmin: 0, xmax: 30, ymin: -yr, ymax: yr, zero: true, xlabel: 'Время (с)', ylabel: 'Высота (исходное положение = 0)' }),
+      g1c: 'Схема: высота за 30 с. Если ровная, значит медуза висит на месте.',
+      g2: chart({ xs: tx, series: [{ c: '#e0952f', y: tv }], xmin: 0, xmax: 6, ymin: Math.min(-0.2, ...tv), ymax: Math.max(0.2, ...tv), zero: true,
+        marks: [{ x: v.thrust, y: r.mv, c: '#e2577f', t: 'Ваш выбор' }, { x: bal, y: 0, c: '#2e9d6a', r: 5, t: 'Точка равновесия ' + f(bal, 2) }], xlabel: 'Сила толчка', ylabel: 'Средняя скорость' }),
+      g2c: `Результат: средняя скорость при данной силе толчка. Точка, где она проходит через 0, — равновесие (приближение: сила погружения × период ÷ 0.18 = ${f(v.sink * v.period / 0.18, 2)}).`,
+      talk: [
+        ['doctor', state === 'hover' ? `Робот висит на месте. Средняя сила толчка ${f(v.thrust * 0.18 / v.period, 3)} почти сравнялась с силой погружения ${f(v.sink, 2)}.` : `Средняя скорость ${f(r.mv, 3)}. Сравните, сколько толкает за цикл (сила толчка × 0.18 с) и сколько опускает (сила погружения × период).`],
+        ['haru', `Докладываю: сила толчка ${f(v.thrust, 2)}, точка равновесия ${f(bal, 2)}, амплитуда колебаний ${f(r.amp, 3)}, пульсаций в минуту ${f(bpm, 0)}.`],
+        ['fly', state === 'hover' ? 'Вы точно уверены, что он висит? Мне кажется, если сделать воду чище (поднять долю сохранения), он снова всплывёт. Попробуйте.' : 'Разве не решается всё изменением сопротивления воды? Передвиньте зелёный блок.'],
+        ['bot', state === 'up' ? 'Чем сильнее толчок, тем эффектнее показ! 2.6 — лучший вариант!' : state === 'down' ? 'И погружение — часть шоу! Оставим как есть!' : 'Раз равновесие найдено, период можно менять как угодно!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Заставить медузу висеть на месте', s: 'Средняя скорость в пределах −0.01 … +0.01', check: (v, r, st) => { const ok = Math.abs(r.mv) < 0.01; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: 'Наблюдение-ловушка: сопротивление воды не меняет равновесие', s: 'После подъёма оставьте силу толчка прежней и поменяйте сопротивление воды (остающуюся скорость) больше чем на 0.01 — проверьте, висит ли медуза по-прежнему',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.water - st.m1.water) >= 0.0099 && Math.abs(v.thrust - st.m1.thrust) < 0.05 && Math.abs(r.mv) < 0.015 },
+    { t: 'Если условия меняются: поднимите даже тяжёлого робота', s: 'Увеличьте силу погружения не меньше чем в 1.5 раза от исходной и снова поднимите робота при амплитуде колебаний не больше 0.05',
+      check: (v, r, st) => !!st.m1 && v.sink >= st.m1.sink * 1.5 - 1e-9 && Math.abs(r.mv) < 0.01 && r.amp <= 0.05 },
+  ],
+};
+
+// ── 장면 ② 케이블 공장 (5장) ──────────────────────────────
+function simCable(P, G, drag, c, secs = 10, keep = false) {
+  const N = 30, L = 3, SEG = L / N, dt = 1 / 30; const Pt = [], Q = []; for (let i = 0; i < N; i++) { Pt.push([0, -i * SEG]); Q.push([0, -i * SEG]); }
+  let flips = 0, up = false, mot = 0, cnt = 0, drop = 0, prev = null, top = -9; const trace = [];
+  for (let fr = 0; fr < secs * 30; fr++) {
+    const t = fr * dt; Pt[0] = [0.9 * Math.sin(2 * Math.PI * t / P), 0];
+    for (let i = 1; i < N; i++) { const now = Pt[i].slice(); Pt[i] = [now[0] + (now[0] - Q[i][0]) * drag, now[1] + (now[1] - Q[i][1]) * drag - G * dt * dt]; Q[i] = now; }
+    for (let i = 1; i < N; i++) { const dx = Pt[i][0] - Pt[i - 1][0], dy = Pt[i][1] - Pt[i - 1][1], l = Math.hypot(dx, dy) || 1e-9, nx = Pt[i - 1][0] + dx * SEG / l, ny = Pt[i - 1][1] + dy * SEG / l; Q[i][0] += (nx - Pt[i][0]) * c; Q[i][1] += (ny - Pt[i][1]) * c; Pt[i] = [nx, ny]; }
+    if (fr >= 60) { const tip = Pt[N - 1], u = tip[1] > Pt[0][1]; if (u && !up) flips++; up = u; const rel = tip[0] - Pt[0][0]; if (prev !== null) { mot += Math.abs(rel - prev); cnt++; } prev = rel; drop += Pt[0][1] - tip[1]; top = Math.max(top, tip[1] - Pt[0][1]); if (keep && fr % 3 === 0) trace.push(tip.slice()); }
+  }
+  return { flips, lively: mot / cnt * 30, drop: drop / (secs * 30 - 60) / L, top, shape: Pt.map(p => p.slice()), trace };
+}
+const cableOK = r => r.flips === 0 && r.drop >= 0.5 && r.lively >= 2;
+const CABLE = {
+  id: 'cable', title: '② Фабрика кабелей', learn: [['../ch05.html', '5-я глава: Щупальца']],
+  situation: 'Создайте симулятор, который заранее показывает на экране процесс: кабель длиной 3 м подвешен к концу руки робота. При текущих настройках (поправка 0) кабель на экране подскакивает над рукой, и рабочие говорят: «Это не настоящее». Настройте так, чтобы он не подпрыгивал, но и не застывал, а естественно колыхался.',
+  env: [{ k: 'P', label: 'Время одного хода руки туда-обратно (с)', min: 1, max: 4, step: 0.1, v: 3, d: 1 },
+        { k: 'G', label: 'Вес кабеля (сила, тянущая вниз)', min: 2, max: 10, step: 0.5, v: 5, d: 1 }],
+  dec: [{ k: 'drag', label: 'Доля движения, которая сохраняется', min: 0.9, max: 0.999, step: 0.001, v: 0.985, d: 3 },
+        { k: 'c', label: 'Доля поправки (какая часть пройденного расстояния учитывается в прошлом положении)', min: 0, max: 1, step: 0.01, v: 0 }],
+  compute(v) {
+    const r = simCable(v.P, v.G, v.drag, v.c, 10, true), ok = cableOK(r);
+    const cs = [], fl = [], dr = [], lv = [], band = [];
+    for (let i = 0; i <= 20; i++) { const c = i / 20, q = simCable(v.P, v.G, v.drag, c); cs.push(c); fl.push(Math.min(q.flips, 20) / 20); dr.push(q.drop); lv.push(Math.min(q.lively, 10) / 10); if (cableOK(q)) band.push(c); }
+    const bands = band.length ? [[band[0] - 0.025, band[band.length - 1] + 0.025]] : [];
+    let shape = `<svg viewBox="0 0 420 240" role="img" aria-label="10초 뒤 케이블 모양과 끝점이 지나간 자취"><rect width="420" height="240" fill="#fff"/>`;
+    const X = x => 210 + x * 55, Y = y => 30 - y * 55;
+    shape += `<line x1="0" y1="${Y(0)}" x2="420" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/><text x="6" y="${Y(0) - 6}" font-size="11" fill="#5b6878">Высота руки (выше неё — подскок)</text>`;
+    shape += `<polyline fill="none" stroke="#e2577f" stroke-opacity=".35" points="${r.trace.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')}"/>`;
+    shape += `<polyline fill="none" stroke="#8a6fd1" stroke-width="3" points="${r.shape.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')}"/>`;
+    shape += `<circle cx="${X(r.shape[0][0])}" cy="${Y(r.shape[0][1])}" r="6" fill="#1b2430"/><circle cx="${X(r.shape[29][0])}" cy="${Y(r.shape[29][1])}" r="5" fill="#e2577f"/></svg>`;
+    return {
+      res: r,
+      cards: [
+        { l: 'Сколько раз конец подскочил над рукой (8 с)', v: r.flips + 'раз', good: r.flips === 0 },
+        { l: 'Растяжение (1 = натянут прямо, нужно 0.5 и выше)', v: f(r.drop, 2), good: r.drop >= 0.5 },
+        { l: 'Колыхание (2 и выше — живое)', v: f(r.lively, 2), good: r.lively >= 2 },
+        { l: 'Максимальная высота конца (относительно руки, лучше ниже 0)', v: f(r.top, 2), good: r.top < 0 },
+      ],
+      g1: shape, g1c: 'Схема: через 10 с кабель (фиолетовый) и след конца (розовый).',
+      g2: chart({ xs: cs, series: [{ c: '#e2577f', y: fl }, { c: '#2f7fb8', y: dr }, { c: '#e0952f', y: lv }], xmin: 0, xmax: 1, ymin: 0, ymax: 1, bands,
+        marks: [{ x: v.c, y: r.drop, c: '#1b2430', t: 'Ваш выбор' }], xlabel: 'Доля поправки', ylabel: 'розовый подскок (÷20) · синее растяжение · оранжевое колыхание (÷10)' }),
+      g2c: band.length ? `Результат: по долям поправки. Зелёный участок (${f(band[0], 2)} … ${f(band[band.length - 1], 2)}) — где выполняются все три условия.` : 'Результат: по долям поправки. В текущих условиях нет участка, где выполняются все три условия. Попробуйте изменить долю сохранения движения.',
+      talk: [
+        ['doctor', ok ? `Не подпрыгивает (0 раз), растягивается (${f(r.drop, 2)}), колышется (${f(r.lively, 2)}). Похоже на фабрику.` : r.flips > 0 ? `Конец подпрыгнул ${r.flips} раз. Накапливается ложная скорость от подгонки расстояний.` : r.lively < 2 ? `Не подпрыгивает, но колыхание ${f(r.lively, 2)} слишком мало. Кабель выглядит застывшим.` : `Растяжение ${f(r.drop, 2)} недостаточно. Кабель лежит набок.`],
+        ['moa', `Докладываю: поправка ${f(v.c, 2)}, доля сохранения ${f(v.drag, 3)}: подскоков ${r.flips}, растяжение ${f(r.drop, 2)}, колыхание ${f(r.lively, 2)}.`],
+        ['fly', v.c >= 0.98 ? 'При поправке 100% он же не подпрыгнет. Но это кабель или палка?' : 'Чем больше поправка, тем лучше, разве нет? Поднимите до предела.'],
+        ['bot', r.flips > 0 ? 'Подпрыгивание — тоже динамичный эффект! Всё в порядке!' : 'Не подпрыгивает — значит, идеально! Больше ничего не нужно!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Сделать кабель, похожий на фабричный', s: '0 подскоков, растяжение не меньше 0.5, колыхание не меньше 2 одновременно', check: (v, r) => cableOK(r) },
+    { t: 'Наблюдение-ловушка: поправка 100% застывает кабель', s: 'При времени хода руки 2.5 с и выше поднимите долю поправки до 0.98 и выше: проверьте, что подскоков нет, но колыхание падает ниже 2',
+      check: (v, r) => v.P >= 2.5 && v.c >= 0.98 && r.flips === 0 && r.lively < 2 },
+    { t: 'Если условия меняются: держимся и на быстрой руке', s: 'Уменьшите время хода руки до 1.5 с и ниже и всё равно выполните три условия первой миссии', check: (v, r) => v.P <= 1.5 && cableOK(r) },
+  ],
+};
+
+// ── 장면 ③ 관람창 설계실 (6장) ────────────────────────────
+const haze = (d, T) => Math.min(1, Math.max(0.18, 1.15 - d / T));
+const WINDOW = {
+  id: 'window', title: '③ Проектная мастерская смотровой', learn: [['../ch06.html', '6-я глава: Перспектива'], ['../ch01.html', '1-я глава: Сферические координаты']],
+  situation: 'За большим окном смотровой выстройте роботов-медуз цепочкой от переднего плана к заднему. Чем глубже поставите, тем просторнее кажется, но если слишком далеко: ① на экране размер станет меньше 0.1 и медуза будет не видна, ② коэффициент размытия упадёт ниже 0.5 и всё станет мутным. Найдите самую глубокую позицию, которая соблюдает оба условия.',
+  env: [{ k: 'size', label: 'Размер медузы', min: 0.6, max: 2.5, step: 0.05, v: 1.2 },
+        { k: 'T', label: 'Прозрачность воды (делитель правила размытия)', min: 12, max: 40, step: 0.5, v: 26, d: 1 }],
+  dec: [{ k: 'd', label: 'Глубина, на которую ставим самую дальнюю медузу', min: 2, max: 30, step: 0.1, v: 20, d: 1 }],
+  compute(v) {
+    const ap = v.size / v.d, hz = haze(v.d, v.T), see = ap >= 0.1 - 1e-9 && hz >= 0.5 - 1e-9;
+    const dSize = 10 * v.size, dFog = 0.65 * v.T, dStar = Math.max(2, Math.min(30, dSize, dFog));
+    const score = d => (v.size / d >= 0.1 - 1e-9 && haze(d, v.T) >= 0.5 - 1e-9 ? d : d * 0.3);
+    const xs = [], ys = []; for (let d = 2; d <= 30.001; d += 0.25) { xs.push(d); ys.push(score(d)); }
+    let top = `<svg viewBox="0 0 420 240" role="img" aria-label="위에서 본 관람창과 깊이별 해파리 배치"><rect width="420" height="240" fill="#fff"/>`;
+    const X = d => 40 + d * 12.5; top += `<circle cx="20" cy="120" r="6" fill="#1b2430"/><text x="8" y="146" font-size="11" fill="#5b6878">Зритель</text><line x1="${X(1)}" y1="20" x2="${X(1)}" y2="220" stroke="#2e9d6a" stroke-width="3"/><text x="${X(1) - 14}" y="16" font-size="11" fill="#2e9d6a">Смотровое окно</text>`;
+    for (let k = 0; k < 6; k++) { const d = 2 + (v.d - 2) * k / 5, r = 14 * v.size, a = haze(d, v.T), ok = v.size / d >= 0.1 - 1e-9 && a >= 0.5 - 1e-9;
+      top += `<circle cx="${X(d)}" cy="${120 + (k % 2 ? -36 : 36)}" r="${r.toFixed(1)}" fill="${ok ? '#7fb6dd' : '#e2577f'}" fill-opacity="${(0.15 + 0.85 * a).toFixed(2)}"/>`; }
+    top += `<line x1="${X(dSize)}" y1="30" x2="${X(dSize)}" y2="210" stroke="#e0952f" stroke-dasharray="4 4"/><line x1="${X(dFog)}" y1="30" x2="${X(dFog)}" y2="210" stroke="#8a6fd1" stroke-dasharray="4 4"/>`;
+    top += `<text x="10" y="232" font-size="11" fill="#5b6878">Оранжевая линия = предел размера ${f(dSize, 1)},  фиолетовая линия = предел размытия ${f(dFog, 1)},  розовый = медуза, нарушающая условие</text></svg>`;
+    return {
+      res: { ap, hz, see, dStar, dSize, dFog },
+      cards: [
+        { l: 'Размер самой дальней медузы на экране (не меньше 0,1)', v: f(ap, 3), good: ap >= 0.1 - 1e-9 },
+        { l: 'Коэффициент размытия самой дальней медузы (не меньше 0,5)', v: f(hz, 2), good: hz >= 0.5 - 1e-9 },
+        { l: 'Ощущение глубины (разница с оптимальной глубиной)', v: (v.d - dStar > 0 ? '+' : '') + f(v.d - dStar, 1), good: Math.abs(v.d - dStar) <= 0.5 },
+        { l: 'Оценка осмотра (при нарушении условий умножается на 0,3)', v: f(score(v.d), 1), good: see && Math.abs(v.d - dStar) <= 0.5 },
+      ],
+      g1: top, g1c: 'Устройство: вид сверху. Чем дальше, тем сильнее размыто.',
+      g2: chart({ xs, series: [{ c: '#2f7fb8', y: ys }], xmin: 2, xmax: 30, ymin: 0, ymax: 30, vlines: [{ x: Math.min(30, dSize), c: '#e0952f', t: 'Предел размера' }, { x: Math.min(30, dFog), c: '#8a6fd1', t: 'Предел размытия' }],
+        marks: [{ x: v.d, y: score(v.d), c: '#e2577f', t: 'Ваш выбор' }, { x: dStar, y: score(dStar), c: '#2e9d6a', r: 5, t: 'Оптимум ' + f(dStar, 1) }], xlabel: 'Самая дальняя глубина', ylabel: 'Оценка осмотра' }),
+      g2c: `Результат: оценка осмотра по глубине. Оптимальная глубина = меньшее из 10 × размер и 0,65 × чистота воды = ${f(dStar, 1)}.`,
+      talk: [
+        ['doctor', see ? (Math.abs(v.d - dStar) <= 0.5 ? `Оптимум! Сейчас сработал предел: ${dSize < dFog ? '크기' : '흐림'}.` : `Условия соблюдены, но можно поставить ещё глубже на ${f(dStar - v.d, 1)}.`) : `Условия нарушены. ${ap < 0.1 ? '크기 ÷ 깊이가 0.1보다 작습니다.' : '흐림 계수가 0.5보다 작습니다.'}`],
+        ['sia', `Докладываю. Размер экрана ${f(v.size, 2)} ÷ ${f(v.d, 1)} = ${f(ap, 3)}, размытие 1,15 − ${f(v.d, 1)} ÷ ${f(v.T, 1)} = ${f(hz, 2)}.`],
+        ['fly', v.T >= 35 ? 'Вода такая чистая, а оптимальная глубина не растёт? Посмотри оранжевую линию, почему.' : 'Если просто очистить воду, можно ставить медуз сколько угодно далеко? Подними чистоту воды до предела.'],
+        ['bot', v.d >= 25 ? 'Чем глубже, тем величественнее! Дойдём до 30!' : 'Поставим поближе, и провалов не будет!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Поиск оптимальной глубины', s: 'Соблюдая оба условия, в пределах 0,5 от оптимальной глубины', check: (v, r, st) => { const ok = r.see && Math.abs(v.d - r.dStar) <= 0.5; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: 'Наблюдение-ловушка: иногда очистка воды не помогает', s: 'Подняв чистоту воды до 35 и выше (сначала срабатывает предел размера), заново найдите оптимальную глубину',
+      check: (v, r) => v.T >= 35 && r.dSize < r.dFog && r.see && Math.abs(v.d - r.dStar) <= 0.5 },
+    { t: 'Если условия изменились: поменяйте размер медузы и найдите оптимум заново', s: 'Изменив размер медузы не меньше чем в 1,5 раза (или не больше 1/1,5) относительно первого оптимума, найдите оптимум заново',
+      check: (v, r, st) => !!st.m1 && (v.size >= st.m1.size * 1.5 - 1e-9 || v.size <= st.m1.size / 1.5 + 1e-9) && r.see && Math.abs(v.d - r.dStar) <= 0.5 },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { aquarium: AQUARIUM, cable: CABLE, window: WINDOW };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || AQUARIUM;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>Условия среды (зелёный)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>Мой выбор (синий)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">Задания</h2><ul class="missions" id="ms"></ul>
+  <p class="back">Вернуться к разделу: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="64" height="64"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>Проверка начнётся, когда вы сами сдвинете значения.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'aquarium'); const S = SCENES[id] || AQUARIUM, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

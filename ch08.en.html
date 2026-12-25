@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch08.html", "en": "ch08.en.html", "zh": "ch08.zh.html", "ja": "ch08.ja.html", "uz": "ch08.uz.html", "ru": "ch08.ru.html", "vi": "ch08.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_01_jellyfish_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8 The vortex ring a jellyfish leaves behind — Stokes' theorem · Jellyfish math lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="Measures with a single number the strength (circulation) of the whirl that forms around the bell's edge when the jellyfish contracts.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Ch.8 The vortex ring a jellyfish leaves behind — Stokes' theorem">
+<meta property="og:description" content="Measures with a single number the strength (circulation) of the whirl that forms around the bell's edge when the jellyfish contracts.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "해파리가 남기는 소용돌이 고리 — 스토크스 정리", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["순환(circulation)", "회전도(curl)", "스토크스 정리", "소용돌이 고리"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch08.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chapter 8 The vortex ring a jellyfish leaves behind — Stokes' theorem · Jellyfish math lab">
+<meta name="dc.title" content="Chapter 8 The vortex ring a jellyfish leaves behind — Stokes' theorem · Jellyfish math lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Jellyfish Math Lab · creature_math_01_jellyfish">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch08.html"><link rel="alternate" hreflang="en" href="ch08.en.html"><link rel="alternate" hreflang="zh-CN" href="ch08.zh.html"><link rel="alternate" hreflang="ja" href="ch08.ja.html"><link rel="alternate" hreflang="uz" href="ch08.uz.html"><link rel="alternate" hreflang="ru" href="ch08.ru.html"><link rel="alternate" hreflang="vi" href="ch08.vi.html"><link rel="alternate" hreflang="x-default" href="ch08.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html">1 Spherical coords</a><a href="ch02.html">2 Edge light</a><a href="ch03.html">3 Pulse</a><a href="ch04.html">4 Swim</a><a href="ch05.html">5 Tentacles</a><a href="ch06.html">6 Perspective</a><a href="ch07.html">7 Glow</a><a href="ch08.html" class=on>8 Vortex</a><a href="practice/">Final practice room</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Jellyfish Math Lab · Ch. 8</div>
+<h1>The vortex ring a jellyfish leaves behind — Stokes' theorem</h1>
+<figure class="hero"><img src="img/scene_05_vortex_ring.webp" alt="Below a jellyfish robot in the tank, a donut-shaped vortex ring of water is left behind. Haru touches a round ring on the end of a rod to one side of the ring, and Sia points with a pen at the vortex. Water flows downward through the middle of the ring." width="1200" height="675"><figcaption>Below a jellyfish robot in the tank, a donut-shaped vortex ring of water is left behind. Haru touches a round ring on the end of a rod to one side of the ring, and Sia points with a pen at the vortex. Water flows downward through the middle of the ring.</figcaption></figure>
+
+<div class="three">
+  <h3>If this is your first time — this chapter in three lines</h3>
+  <ol><li><b>What:</b> We measure, with a single number, the strength of the vortex (circulation) that forms at the bell's edge as the jellyfish contracts.</li><li><b>Why it matters:</b> You don't have to measure the flow at every point. Walking once around the outer loop gives you the total of the vortex inside.</li><li><b>On the shop floor:</b> The same idea is used for the lift of airplane wings, the strength of typhoons, and analyzing the flow behind wind turbines.</li></ol>
+  <p class="note">You don't need code or formulas. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Full map"><span class="">1 Spherical coords</span><i>→</i><span class="">2 Edge light</span><i>→</i><span class="">3 Pulse</span><i>→</i><span class="">4 Swim</span><i>→</i><span class="">5 Tentacles</span><i>→</i><span class="">6 Perspective</span><i>→</i><span class="">7 Glow</span><i>→</i><span class="on">8 Vortex</span></div>
+</div>
+<nav class="jump" aria-label="Jump within this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Quiz</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="The Doctor" width="64" height="64"><div class="b"><span class="who">Doctor</span>Haru, when a jellyfish contracts once, what is left in the water below the bell?</div></div><div class="say "><img src="img/cast/haru.webp" alt="Haru" width="64" height="64"><div class="b"><span class="who">Haru</span>The water gets pushed downward. But in the video, the water curls at the edges like a donut.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="The Doctor" width="64" height="64"><div class="b"><span class="who">Doctor</span>That donut is the vortex ring. Today we'll measure with a single number how strongly it spins.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why this method</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>Problem</b> — To know how strong a vortex is, it seems we'd have to measure the flow at every point in the water and add up how much it spins. With tens of thousands of points, that never ends.</p>
+      <p><b>Limit of the previous approach</b> — Averaging only the speed of the flow won't work. Water flowing straight in one direction is fast, and water spinning in place is fast too. Speed alone can't tell apart 'spinning'.</p>
+      <p><b>Solution</b> — Pick one loop, walk once around its edge, and collect only the flow that pushes in the same direction as your steps (circulation). Stokes' theorem says this value equals the total of all the small vortices inside the loop.</p>
+      <div class="easy"><b>Put simply</b> Even if people in a playground spin around in all directions, neighbors that touch cancel each other out, since they move in opposite directions. So if you walk along the playground fence and feel only the flow, you have effectively counted everything inside.</div>
+    </div>
+    <div class="box math">
+      <h3>The assistant who struggles with formulas asks on your behalf</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="Haru"><div><b>Haru</b> I've never seen ∮ or ∇× before. What's the integral sign with a circle, and what's the triangle times sign?</div></div>
+      <p class="school">In school math terms: the circumference 2πR and area πR², and 'cutting into small pieces and adding up' (integration)</p>
+      <div class="formula">∮ F · dr  =  ∬ (∇ × F) · n dS<br>(in a plane) total flow collected walking around the boundary  =  Σ (curl at each square × area of each square)</div>
+      <table class="parts"><tr><th>Piece</th><th>How to read it and its meaning</th></tr><tr><td><b>F</b></td><td>Flow. Arrows at each point with 'how fast and in which direction'</td></tr><tr><td><b>∮ … dr</b></td><td>Add one step (dr) at a time as you go once around the closed path. Only the component along the direction of travel counts → circulation Γ</td></tr><tr><td><b>∇ × F (curl)</b></td><td>The strength of spinning if you put a tiny paddle wheel at that spot. If the water spins as a whole, it's 2ω</td></tr><tr><td><b>n dS</b></td><td>One small patch of the surface you divide into pieces, and the direction it faces (normal). In a plane, it's the direction out of the screen</td></tr><tr><td><b>Right-hand rule</b></td><td>Curl your four fingers in the direction you walk, and your thumb points to n. Walking the other way flips the sign</td></tr></table>
+      <h3 style="margin-top:12px">Try it with numbers</h3>
+      <ul class="calc"><li>Water spinning as a rigid body (ω = 1), radius 1 circle: edge speed ωR = 1, circumference 2π → total around the edge = <b>6.283</b></li><li>Computing inside: curl 2ω = 2 × area π = <b>6.283</b> — the two values match</li><li>Core of the jellyfish vortex (radius a = 0.3, ω = 5): Γ = 2π × 5 × 0.3² = <b>2.827</b></li><li>A loop smaller than the core (R = 0.2): count only the inside curl → 2 × 5 × π × 0.2² = <b>1.257</b></li><li>Enclosing the whole core gives 2.827 whether R = 0.5 or 1.0. The water outside the core also circulates, but its curl is 0</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="Haru"><div><b>Haru</b> Oh, even if I draw the loop bigger, the value stays the same as long as the same vortex is inside. Walking only the edge counts everything inside.</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. The calculations above come out to the same values in the experiment panel below and in the Python code.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ See it in a diagram</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 330" role="img" aria-label="Left: each 3×3 small square has a small counterclockwise vortex; at the touching edges between neighboring squares, the two arrows point opposite ways and cancel out, leaving only the orange arrows that go around the outer edge. Right: below the cross-section of the jellyfish bell, two vortices spin in opposite directions at both edges. A loop enclosing only the right one gives +2.827, a loop enclosing only the left one gives −2.827, and a loop enclosing both gives 0">
+<rect width="860" height="330" fill="#fff"/>
+<rect x="40" y="60" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M87 88 A13 13 0 1 0 88 102" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M88 102 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="40" y="130" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M87 158 A13 13 0 1 0 88 172" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M88 172 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="40" y="200" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M87 228 A13 13 0 1 0 88 242" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M88 242 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="110" y="60" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M157 88 A13 13 0 1 0 158 102" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M158 102 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="110" y="130" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M157 158 A13 13 0 1 0 158 172" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M158 172 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="110" y="200" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M157 228 A13 13 0 1 0 158 242" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M158 242 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="180" y="60" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M227 88 A13 13 0 1 0 228 102" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M228 102 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="180" y="130" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M227 158 A13 13 0 1 0 228 172" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M228 172 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="180" y="200" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M227 228 A13 13 0 1 0 228 242" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M228 242 l-1 -8 l7 3z" fill="#2f7fb8"/>
+<rect x="40" y="60" width="210" height="210" fill="none" stroke="#e0952f" stroke-width="4"/>
+<path d="M250 175 v-20" stroke="#e0952f" stroke-width="4"/><path d="M250 140 l-8 14 h16z" fill="#e0952f"/>
+<path d="M120 275 h20" stroke="#e0952f" stroke-width="4"/><path d="M155 275 l-14 -8 v16z" fill="#e0952f"/>
+<line x1="110" y1="85" x2="110" y2="115" stroke="#e2577f" stroke-width="2"/><path d="M104 88 l6 -10 l6 10z" fill="#e2577f"/>
+<text x="270" y="96" font-size="14" fill="#e2577f">Touching edge: one cell goes up,</text>
+<text x="270" y="116" font-size="14" fill="#e2577f">the neighbor goes down → they cancel</text>
+<text x="270" y="170" font-size="14" fill="#e0952f">Only the outer edge remains</text>
+<text x="40" y="40" font-size="14" fill="#1b2430">Adding up all the small vortices inside</text>
+<text x="40" y="310" font-size="13" fill="#5b6878">= the flow collected by walking once around the outer edge</text>
+<path d="M500 140 Q640 10 780 140" fill="none" stroke="#7fb9e0" stroke-width="5"/>
+<text x="610" y="70" font-size="13" fill="#5b6878">Jellyfish bell (cross-section)</text>
+<path d="M640 150 v70" stroke="#9aa8b6" stroke-width="2" stroke-dasharray="5 5"/><path d="M640 232 l-7 -12 h14z" fill="#9aa8b6"/>
+<text x="650" y="200" font-size="12" fill="#5b6878">Water goes down</text>
+<circle cx="500" cy="185" r="12" fill="#fde3ea"/><path d="M488 185 A12 12 0 1 1 500 197" fill="none" stroke="#e2577f" stroke-width="2"/>
+<circle cx="780" cy="185" r="12" fill="#fdeedb"/><path d="M792 185 A12 12 0 1 0 780 197" fill="none" stroke="#e0952f" stroke-width="2"/>
+<circle cx="500" cy="185" r="38" fill="none" stroke="#e2577f" stroke-width="2.5"/>
+<circle cx="780" cy="185" r="38" fill="none" stroke="#e0952f" stroke-width="2.5"/>
+<ellipse cx="640" cy="185" rx="200" ry="62" fill="none" stroke="#2f7fb8" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="440" y="282" font-size="15" fill="#e2577f">Left only −2.827</text>
+<text x="722" y="282" font-size="15" fill="#e0952f">Right only +2.827</text>
+<text x="590" y="315" font-size="15" fill="#2f7fb8">Enclosing both gives 0</text>
+</svg><figcaption>Left: the inner edges cancel between neighbors, leaving only the outer edge. Right: the two vortices in the jellyfish cross-section spin in opposite directions, so enclosing both gives 0.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Move it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="The Doctor" width="64" height="64"><div class="b"><span class="who">Doctor</span>If I draw the loop bigger, will the circulation get bigger too?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="AbaBot" width="64" height="64"><div class="b"><span class="who">AbaBot</span>The loop gets longer, so of course it gets bigger! Twice the radius means twice the value!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="Fruit Fly" width="64" height="64"><div class="b"><span class="who">Fruit Fly</span>Really? Keep the right-hand vortex enclosed and push the loop radius slider all the way up.</div></div><div class="say "><img src="img/cast/haru.webp" alt="Haru" width="64" height="64"><div class="b"><span class="who">Haru</span>It grows quickly up to 0.3, and after that it stays at 2.827. That's because there's no new vortex to add outside the core.</div></div></div>
+  <div id="anim" data-hint="고리 가운데를 왼쪽·가운데·오른쪽으로 옮기고, 반지름도 바꿔 보세요." data-alt="해파리가 남기는 소용돌이 고리 — 스토크스 정리 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?thrust=4">Change this value in the 3D playground →</a>
+  <details class="fold"><summary>Watch again as a 15-second Short <span class="sub">video/shorts/short_ch8.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch8.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Chapter 8 15-second Short: three shots — the question, the experiment screen, and the number captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What these numbers mean</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>If you walk once around the outer fence of a merry-go-round, the total spin is determined by the flow you feel at the fence alone, no matter how many horses are spinning inside.</p></div><div><h3>On the shop floor</h3><p>The bigger the circulation around an airplane wing, the stronger the lift (Kutta–Joukowski theorem). Marine biologists use lasers to photograph the flow behind jellyfish (PIV), measure the circulation of the vortex ring, and compare swimming efficiency with it.</p></div></div>
+  <div class="limit"><h3>Limits of this method — we kept it simple here</h3><p>A real vortex ring is a 3D donut, and it weakens over time because of water's viscosity. Here we looked only at a 2D cross-section (a plane) of the donut, and simplified it as a 'Rankine vortex' that spins as a solid body inside the core and has speed falling off in inverse proportion to distance outside. The numbers (a = 0.3, ω = 5) are playful values.</p><p class="kicker" style="margin:6px 0 0">Source: <a href="https://doi.org/10.1242/jeb.01519">Dabiri et al. (2005) Flow patterns generated by oblate medusan jellyfish: field measurements and laboratory analyses, Journal of Experimental Biology 208, 1257–1265</a> — measured that Aurelia/medusan jellyfish leave vortex rings both when contracting and when expanding</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Check the same values in Python</h2>
+  <p>The code below is this chapter's calculation as-is. The actual printed output and picture are included.</p>
+  <details class="fold"><summary>Looking at the Python code in the lesson (you don't need to understand it) <span class="sub">python/ch08_vortex.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Code line</th><th>Meaning</th></tr><tr><td><code>np.sum(u * np.diff(x) + v * np.diff(y))</code></td><td>Walk around the loop adding F · dr (only the component along the direction of travel)</td></tr><tr><td><code>dvdx - dudy</code></td><td>Curl (planar) = change of vertical flow as you move sideways − change of horizontal flow as you move up</td></tr><tr><td><code>np.where(r2 &lt; a * a, w, w * a * a / r2)</code></td><td>Rankine vortex: spins as a solid body inside the core, and falls off in inverse proportion to distance outside</td></tr></table>
+    <pre class="code"><code># Chapter 8 (bonus): Vortex ring — Stokes' theorem: the flow summed around the loop = the sum of the small whirls inside
+# Run: python ch08_vortex.py  →  ch08_vortex.png
+import numpy as np
+import matplotlib.pyplot as plt
+# Graph text is kept in English (so it renders without a Korean font, e.g. on Colab)
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+CORE, SPIN = 0.3, 5.0          # core radius a of the vortex, spin rate ω inside the core
+VORTS = [(-0.8, 0.0, -1), (0.8, 0.0, +1)]   # jellyfish cross-section: left clockwise (−), right counterclockwise (+)
+
+def rigid(x, y, w=1.0):
+    &quot;&&quot;&quot;Solid-body rotation: F = (−ωy, ωx)&quot;&quot;&quot;
+    return -w * y, w * x
+
+def rankine(x, y, cx, cy, s, a=CORE, w=SPIN):
+    &quot;&quot;&quot;Rankine vortex: inside the core it rotates as a solid body (speed ωr); outside, speed shrinks as ωa²/r.&quot;&quot;&quot;
+    dx, dy = x - cx, y - cy
+    r2 = dx * dx + dy * dy
+    k = np.where(r2 &lt; a * a, w, w * a * a / np.maximum(r2, 1e-12))   # avoid dividing by zero at the center
+    return -s * k * dy, s * k * dx
+
+def jelly(x, y):
+    u = v = 0.0
+    for cx, cy, s in VORTS:
+        du, dv = rankine(x, y, cx, cy, s); u = u + du; v = v + dv
+    return u, v
+
+def walk(field, cx, cy, R, n=4000, reverse=False):
+    &quot;&quot;&quot;Walk once around the loop in n steps, adding up F·dr (flow × one step).&quot;&quot;&quot;
+    t = np.linspace(0, 2 * np.pi, n + 1)
+    if reverse: t = t[::-1]
+    x, y = cx + R * np.cos(t), cy + R * np.sin(t)
+    xm, ym = (x[1:] + x[:-1]) / 2, (y[1:] + y[:-1]) / 2
+    u, v = field(xm, ym)
+    return float(np.sum(u * np.diff(x) + v * np.diff(y)))
+
+def curl_sum(field, cx, cy, R, h=0.004):
+    &quot;&quot;&quot;Split the inside into h×h cells and add up curl (∂v/∂x − ∂u/∂y) × cell area for each cell.&quot;&quot;&quot;
+    g = np.arange(-R + h / 2, R, h)
+    X, Y = np.meshgrid(cx + g, cy + g)
+    inside = (X - cx) ** 2 + (Y - cy) ** 2 &lt; R * R
+    e = 1e-5
+    dvdx = (field(X + e, Y)[1] - field(X - e, Y)[1]) / (2 * e)
+    dudy = (field(X, Y + e)[0] - field(X, Y - e)[0]) / (2 * e)
+    return float(np.sum((dvdx - dudy)[inside]) * h * h)
+
+r3 = lambda z: f&quot;{round(z, 3) + 0.0:.3f}&quot;
+print(&quot;① Solid-body rotation (ω = 1, circle of radius 1)&quot;)
+print(&quot;   Sum walking around the circle:&quot;, r3(walk(rigid, 0, 0, 1)), &quot;  inside curl 2 × area π:&quot;, r3(2 * np.pi), &quot;  summed over cells (approx.):&quot;, r3(curl_sum(rigid, 0, 0, 1)))
+
+G = 2 * np.pi * SPIN * CORE ** 2
+print(f&quot;② Strength of one jellyfish vortex Γ = 2π × {SPIN} × {CORE}² =&quot;, r3(G))
+for R in (0.2, 0.5, 1.0):
+    print(f&quot;   Wrapping the right vortex with a loop of radius {R}:&quot;, r3(walk(jelly, 0.8, 0, R)))
+print(&quot;   Wrapping the left vortex:&quot;, r3(walk(jelly, -0.8, 0, 0.5)))
+print(&quot;   Wrapping both vortices together:&quot;, r3(walk(jelly, 0, 0, 1.5)))
+print(&quot;   Wrapping an empty spot with no vortex (above):&quot;, r3(walk(jelly, 0, 1.0, 0.4)))
+print(&quot;   Going around the right vortex in the opposite direction (clockwise):&quot;, r3(walk(jelly, 0.8, 0, 0.5, reverse=True)))
+
+# ③ Even when split into small cells, the inner edges cancel out: a square of side 2 split into 20×20 cells
+n, L = 20, 2.0
+h = L / n
+def edge(x0, y0, x1, y1, m=50):
+    t = np.linspace(0, 1, m + 1); x = x0 + (x1 - x0) * t; y = y0 + (y1 - y0) * t
+    u, v = rigid((x[1:] + x[:-1]) / 2, (y[1:] + y[:-1]) / 2)
+    return float(np.sum(u * np.diff(x) + v * np.diff(y)))
+def square(x0, y0, s):
+    return edge(x0, y0, x0 + s, y0) + edge(x0 + s, y0, x0 + s, y0 + s) + edge(x0 + s, y0 + s, x0, y0 + s) + edge(x0, y0 + s, x0, y0)
+cells = sum(square(-1 + i * h, -1 + j * h, h) for i in range(n) for j in range(n))
+print(&quot;③ Square (side 2) split into 20×20 = 400 cells&quot;)
+print(&quot;   Loop sum for one cell:&quot;, r3(square(-1, -1, h)), &quot;  summing all 400 cells:&quot;, r3(cells), &quot;  walking only the outer loop:&quot;, r3(square(-1, -1, L)))
+
+# Plots
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4), dpi=110)
+xs, ys = np.meshgrid(np.linspace(-2, 2, 36), np.linspace(-1.3, 1.3, 24))
+U, V = jelly(xs, ys)
+a1.streamplot(xs, ys, U, V, color=np.hypot(U, V), cmap=&quot;Blues&quot;, density=1.3, linewidth=.8)
+for (cx, cy, R, c, lab) in ((0.8, 0, 0.5, &quot;#e0952f&quot;, &quot;+2.827&quot;), (-0.8, 0, 0.5, &quot;#e2577f&quot;, &quot;-2.827&quot;), (0, 0, 1.5, &quot;#2f7fb8&quot;, &quot;0.000&quot;)):
+    a1.add_patch(plt.Circle((cx, cy), R, fill=False, ec=c, lw=2)); a1.text(cx, cy + R + 0.06, lab, color=c, ha=&quot;center&quot;, fontsize=9)
+a1.set_aspect(&quot;equal&quot;); a1.set_xlim(-2, 2); a1.set_ylim(-1.7, 1.7)
+a1.set_title(&quot;Jellyfish wake (cross-section of a vortex ring)&quot;)
+Rs = np.linspace(0.02, 1.2, 60)
+a2.plot(Rs, [walk(jelly, 0.8, 0, R, n=800) for R in Rs], color=&quot;#e0952f&quot;, label=&quot;walk around the loop&quot;)
+a2.plot(Rs, [curl_sum(jelly, 0.8, 0, R, h=0.01) for R in Rs], &quot;--&quot;, color=&quot;#2f7fb8&quot;, label=&quot;add up tiny whirls inside&quot;)
+a2.axvline(CORE, color=&quot;#999&quot;, lw=.8); a2.text(CORE + 0.02, 0.3, &quot;core edge a = 0.3&quot;, fontsize=8, color=&quot;#666&quot;)
+a2.set_xlabel(&quot;Loop radius R&quot;); a2.set_title(&quot;Circulation: grows as R², then stays at 2.827&quot;); a2.legend(); a2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch08_vortex.png&quot;)
+</code></pre>
+    <h3>Output printed when you run it</h3>
+    <div class="out">① Water rotating as one block (ω = 1, circle of radius 1)
+   Sum walking around the loop: 6.283   inner curl 2 × area π: 6.283   sum over cells (approx.): 6.284
+② Strength of one jellyfish vortex Γ = 2π × 5.0 × 0.3² = 2.827
+   Wrap the right vortex with a loop of radius 0.2: 1.257
+   Wrap the right vortex with a loop of radius 0.5: 2.827
+   Wrap the right vortex with a loop of radius 1.0: 2.827
+   Wrap the left vortex: -2.827
+   Wrap both vortices together: 0.000
+   Wrap an area with no vortex (above): 0.000
+   Go around the right vortex in the opposite direction (clockwise): -2.827
+③ Square (side 2) split into 20×20 = 400 cells
+   Loop sum for one cell: 0.020   summing all 400 cells: 8.000   walking only the outer boundary: 8.000</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch08_vortex.ipynb">Run it right away in Colab (no install needed) →</a></p>
+  <figure class="result"><img src="img/py/ch08_vortex.webp" alt="Jellyfish vortex ring — Stokes' theorem, plot from the Python run" loading="lazy"><figcaption class="kicker">Output of python/ch08_vortex.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ If you want AI to write this code</h2>
+  <div class="prompt"><h3>Prompt for writing the code</h3><button class="btn copy">Copy prompt</button><pre>Write Python code (numpy, matplotlib) that checks numerically that 'the sum around a loop = the sum of the inner curl' (Stokes' theorem in the plane).
+- Rigid rotation F = (−ωy, ωx), ω = 1. Walk around the circle of radius 1 in 4000 steps, add up F·dr, and print it next to the comparison value 2ω × area π, to three decimal places.
+- Rankine vortex: core radius a = 0.3, ω = 5. Inside the core speed ωr; outside the core speed ωa²/r, flowing around the center. Avoid dividing by zero at the center.
+- As in the jellyfish cross-section, place one clockwise vortex at (−0.8, 0) and one counterclockwise vortex at (0.8, 0).
+- Print the circulation when the right vortex is wrapped by loops of radius 0.2, 0.5, 1.0; when the left vortex is wrapped; when both are wrapped (center (0,0), radius 1.5); when an area with no vortex (upper area, center (0,1), radius 0.4) is wrapped; and when walking in the opposite direction.
+- Split a square of side 2 into 20×20 cells, compute the loop sum for each cell, and print the sum of all 400 cells and the sum around the outer boundary.
+- On the left draw the streamline plot with the three loops; on the right draw a graph of circulation versus loop radius.</pre></div>
+  <div class="aicheck"><h3>AI check corner — check this first in AI-generated code</h3><ol><li>If you add only the magnitudes of the flow (speed), you get a nonzero value even when wrapping an area with no vortex. Check that you summed only the component along the walking direction (F · dr) — the circulation around the empty area above should be 0.000.</li><li>If you use the formula Γ/(2πr) as is inside the core, you divide by zero at the center. Check that the R = 0.2 loop gives 1.257.</li><li>If you plug the loop radius R in place of the core radius a and compute Γ = 2πωR², you get 7.854 for R = 0.5. The reference value is 2.827.</li><li>If you don't fix the walking direction, the signs get mixed up. Check that going in reverse gives −2.827 and wrapping both vortices together gives 0.000.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows the kinds of mistakes often made when writing this kind of code. To check it for real, save the AI-written code as <code>ai.py</code> and compare it against the reference values with <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch08 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check questions</h2>
+  <div class="quiz" data-right="맞아요. 2π × 5 × 0.09 = 2.827입니다. 고리가 심보다 크면 고리 크기와 상관없이 같습니다." data-wrong="a에는 고리 반지름 0.5가 아니라 심 반지름 0.3을 넣어야 해요. 심 밖은 회전도가 0이라 더해질 것이 없습니다."><b>Question 1. If a vortex with core radius 0.3 and ω = 5 is wrapped by a loop of radius 0.5, what is the circulation? (Γ = 2π × ω × a²)</b><div class="opts"><button class="opt" data-ok="0">1.257</button><button class="opt" data-ok="1">2.827</button><button class="opt" data-ok="0">7.854</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. −2.827 + 2.827 = 0입니다. 해파리 뒤 물살이 아래로 세차게 흘러도, 고리 전체로는 0이 됩니다." data-wrong="두 소용돌이는 서로 반대로 돌아요. 부호를 붙여 더해 보세요."><b>Question 2. If the left (clockwise) and right (counterclockwise) vortices are wrapped together by a single loop, what is the circulation?</b><div class="opts"><button class="opt" data-ok="0">5.654</button><button class="opt" data-ok="1">0</button><button class="opt" data-ok="0">2.827</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 걷는 방향을 바꾸면 F · dr의 부호가 모두 바뀝니다. 오른손 규칙으로 엄지(n)가 뒤집히는 것과 같습니다." data-wrong="같은 물살이라도 거꾸로 걸으면 &#x27;맞바람&#x27;이 됩니다."><b>Question 3. If you go around the loop wrapping the right vortex in the opposite direction (clockwise), what do you get?</b><div class="opts"><button class="opt" data-ok="1">−2.827</button><button class="opt" data-ok="0">2.827</button><button class="opt" data-ok="0">0</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch08.html">Printable worksheet (3 questions · experiment record sheet · AI result check sheet · teacher answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="The Doctor" width="64" height="64"><div class="b"><span class="who">Doctor</span>Knowing the whole interior from one walk around its boundary — that is Stokes' theorem. Now try using what you learned in the practice room.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>Going deeper — articles worth reading together</h2><ul><li><a href="https://adminmrobo.github.io/stokes_theorem_lab/">Hyperparameter safety check — you can see inside just by going around the edge</a> — Stokes' theorem with 13 rides and 3D practice</li><li><a href="https://adminmrobo.github.io/vector_calculus_lab/02_integral.html">∇ Special · Three theorems — summing a point's derivative over a wide region</a> — linking Green's, Stokes', and divergence theorems in one line</li><li><a href="https://adminmrobo.github.io/vector_calculus_lab/01_differential.html">∇ Special · Four siblings of ∇ — hill, source, whirl</a> — seeing curl first as a 'whirl'</li></ul><p class="kicker">Other lab articles on adminmrobo.github.io.</p></section>
+
+<div class="pager"><a href="ch07.html"><small>← Previous</small>Ch. 7 Light glow</a><a class="next" href="practice/"><small>Final chapter →</small>Practice room</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>Circulation</dt><dd>Γ — the total flow summed while walking once around a closed path, in the direction of the walk</dd><dt>Curl</dt><dd>∇ × F — how strongly a tiny paddlewheel placed at that spot spins</dd><dt>Stokes' theorem</dt><dd>Circulation around the boundary = the curl over the whole area enclosed, added up</dd><dt>Vortex ring</dt><dd>The doughnut-shaped whirl that curls out of the bell's edge as the jellyfish contracts</dd></dl>
+  <p class="kicker">The concepts and links from every chapter can be downloaded from the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch08", "nodes": [{"id": "lab:concept/curl", "type": "Concept", "label": {"ko": "회전", "en": "Curl"}, "page": "ch08", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배)."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch08", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/stokes-theorem", "type": "Concept", "label": {"ko": "스토크스 정리", "en": "Stokes' theorem"}, "page": "ch08", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "곡면 위 회전의 합 = 테두리 순환량."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch08", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch08", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch08", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "ch08", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:metric/r2", "type": "Metric", "label": {"ko": "R² (결정계수)", "en": "Coefficient of determination"}, "page": "ch08", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설명된 변동의 비율."}}, {"id": "lab:concept/spherical", "type": "Concept", "label": {"ko": "구면좌표(지구본 자)", "en": "Spherical coordinates"}, "page": "ch08", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "(r, θ, φ). 위도·경도의 뿌리."}}, {"id": "lab:concept/base-value", "type": "Concept", "label": {"ko": "기준값", "en": "base value (expected prediction)"}, "page": "ch08", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "crime"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "아무 정보가 없을 때의 예측 = 배경 배치의 평균 예측."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch08", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch08", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/differential-forms", "type": "Topic", "label": {"ko": "미분형식", "en": "Differential forms"}, "page": "ch08", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch08", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch08", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch08", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "ch08", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "ch08", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems"}, "page": "ch08", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/curl", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#why", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/stokes-theorem", "p": "lab:broader", "o": "lab:topic/differential-forms", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#python", "confidence": "medium"}, {"s": "lab:metric/r2", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/spherical", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/base-value", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/curl", "p": "lab:prerequisiteOf", "o": "lab:concept/stokes-theorem", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/08","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"8장 해파리가 남기는 소용돌이 고리 — 스토크스 정리 · 해파리 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"해파리 수학 연구실 · creature_math_01_jellyfish","schema:about":[{"@id":"lab:concept/curl"},{"@id":"lab:method/s09-01"},{"@id":"lab:concept/stokes-theorem"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/curl","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"회전","@language":"ko"},{"@value":"Curl","@language":"en"}],"skos:definition":[{"@value":"∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"lab:prerequisiteOf":[{"@id":"lab:concept/stokes-theorem"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/stokes-theorem","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"스토크스 정리","@language":"ko"},{"@value":"Stokes' theorem","@language":"en"}],"skos:definition":[{"@value":"곡면 위 회전의 합 = 테두리 순환량.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/differential-forms"}],"skos:broader":[{"@id":"lab:topic/differential-forms"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:metric/r2","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"R² (결정계수)","@language":"ko"},{"@value":"Coefficient of determination","@language":"en"}],"skos:definition":[{"@value":"설명된 변동의 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/spherical","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"구면좌표(지구본 자)","@language":"ko"},{"@value":"Spherical coordinates","@language":"en"}],"skos:definition":[{"@value":"(r, θ, φ). 위도·경도의 뿌리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:concept/base-value","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준값","@language":"ko"},{"@value":"base value (expected prediction)","@language":"en"}],"skos:definition":[{"@value":"아무 정보가 없을 때의 예측 = 배경 배치의 평균 예측.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/differential-forms","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미분형식","@language":"ko"},{"@value":"Differential forms","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chapter 8 The vortex ring a jellyfish leaves behind — Stokes' theorem · Jellyfish math lab", "number": "08", "series": "Jellyfish Math Lab · creature_math_01_jellyfish", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/curl", "lab:method/s09-01", "lab:concept/stokes-theorem", "lab:concept/prompt", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch08.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 8장 해파리가 남기는 소용돌이 고리 — 스토크스 정리 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "title_ko": "8장 해파리가 남기는 소용돌이 고리 — 스토크스 정리 · 해파리 수학 연구실", "series_ko": "해파리 수학 연구실 · creature_math_01_jellyfish", "suggestedCitation_ko": "안상선 (2026). 8장 해파리가 남기는 소용돌이 고리 — 스토크스 정리 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "language": ["en"], "translationOf": "ch08.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Text · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About</a>) · CEO, M-Robo Inc. · Illustrations: GPT Image · Engine <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch08.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_01_jellyfish_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương cuối · Sổ tay thực hành · Phòng thí nghiệm toán sứa</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc M-Robo)">
+<meta name="description" content="Phòng dàn dựng bể cá, nhà máy cáp, phòng thiết kế cửa sổ quan sát — sổ tay thực hành để tự vận hành doanh nghiệp ảo bằng toán sứa">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Sổ tay thực hành · Phòng thí nghiệm toán sứa">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương">
+  <a href="../index.html">Trang chủ</a><a href="../ch01.html">1 Tọa độ cầu</a><a href="../ch02.html">2 Viền sáng</a><a href="../ch03.html">3 Nhịp đập</a><a href="../ch04.html">4 Bơi</a><a href="../ch05.html">5 Xúc tu</a><a href="../ch06.html">6 Phối cảnh</a><a href="../ch07.html">7 Quầng sáng</a><a href="../ch08.html">8 Xoáy nước</a><a class="on" href="./">Sổ tay chương cuối</a><a href="../playground.html">Sân chơi</a>
+</nav>
+<div class="kicker">Phòng thí nghiệm toán sứa · Chương cuối</div>
+<h1>Vận hành doanh nghiệp ảo bằng toán sứa</h1>
+<p class="lead">Bạn trực tiếp dùng phép tính đã học ở ba doanh nghiệp ảo. Hộp xanh lá là <b>điều kiện môi trường</b> không thay đổi được, hộp xanh dương là <b>quyết định</b> bạn chọn. Nhiệm vụ chỉ được chấm sau khi bạn trực tiếp di chuyển giá trị.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#aquarium" data-tab="aquarium">① Phòng dàn dựng bể cá</a>
+  <a href="#cable" data-tab="cable">② Nhà máy cáp</a>
+  <a href="#window" data-tab="window">③ Phòng thiết kế cửa sổ</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>Ba cảnh cùng hỏi một điều</h2>
+  <p>Cả ba nơi đều là việc tìm sự cân bằng giữa “lực đẩy một bên và lực cản hoặc chặn ở bên kia”. Ở bể cá là lực đẩy và lực chìm, ở nhà máy cáp là chuyển động và hiệu chỉnh, ở cửa sổ quan sát là cảm giác chiều sâu và hai giới hạn (kích thước, độ mờ) đối đầu. Thói quen kiểm tra xem kết luận còn đúng khi đổi giá trị chính là thói quen dùng khi phán đoán những con số do AI đưa ra.</p>
+  <p class="relax">Các con số trong sổ tay này chỉ là ví dụ dùng cho giáo dục. Không phải lời khuyên thiết kế bể cá, nhà máy, triển lãm thực tế hay quyết định đầu tư, kinh doanh. Mô hình được làm đơn giản như đã nói ở từng chương (bơi chỉ đẩy khi co lại, xúc tu có hiệu chỉnh, quy tắc làm mờ riêng). Sứa thật phần lớn là nước nên khối lượng và lực nổi gần bằng nhau, nếu ngừng bơi chúng chỉ chìm rất chậm. Phép cân bằng trong cảnh này là mô hình chơi dành cho robot sứa.</p>
+</div>
+
+<footer class="foot">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc điều hành M-Robo · Kết quả chỉ được lưu trên tab này, không lưu lại.</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['Tiến sĩ', '../img/cast/doctor.webp', 'doctor'], bot: ['AbaBot', '../img/cast/jupanbot.webp', 'bot'], fly: ['Ruồi giấm', '../img/cast/fruitfly.webp', 'fly'],
+  haru: ['Haru', '../img/cast/haru.webp', ''], sia: ['Sia', '../img/cast/sia.webp', ''], moa: ['Moa', '../img/cast/moa.webp', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Đồ thị ${ylabel}"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 수족관 연출실 (3·4장) ──────────────────────────
+function simSwim(period, thrust, sink, water, secs = 60) {
+  const dt = 1 / 30, F = 0.18; let v = 0, y = 0; const ys = [], vs = [];
+  for (let i = 0; i < secs * 30; i++) { const t = (i + 1) * dt; if (t % period < F) v += thrust * dt; v *= water; v -= sink * dt; y += v * dt; ys.push(y); vs.push(v); }
+  const n = ys.length, h = n >> 1; let mv = 0; for (let i = h; i < n; i++) mv += vs[i]; mv /= n - h;
+  const lp = Math.round(period * 60); let mn = 1e9, mx = -1e9; for (let i = n - lp; i < n; i++) { const d = ys[i] - mv * i * dt; mn = Math.min(mn, d); mx = Math.max(mx, d); }
+  return { mv, amp: mx - mn, ys };
+}
+function balanceThrust(period, sink, water) { let lo = 0, hi = 40; for (let k = 0; k < 36; k++) { const m = (lo + hi) / 2; simSwim(period, m, sink, water).mv > 0 ? hi = m : lo = m; } return (lo + hi) / 2; }
+
+const AQUARIUM = {
+  id: 'aquarium', title: '① Phòng dàn dựng bể cá', learn: [['../ch03.html', 'Chương 3 Nhịp đập'], ['../ch04.html', 'Chương 4 Bơi']],
+  situation: 'Bể cá muốn trưng bày robot sứa lơ lửng giữa một bể hình trụ lớn. Khi dùng giá trị của sân chơi (lực đẩy 2,6) thì sứa cứ trồi lên mãi và đập vào mặt nước. Hãy để sứa lơ lửng đứng yên và đập nhịp nhàng để khách tham quan dễ xem.',
+  env: [{ k: 'sink', label: 'Lực chìm (trọng lượng robot)', min: 0.05, max: 0.3, step: 0.01, v: 0.1 },
+        { k: 'water', label: 'Vận tốc còn lại mỗi 1/30 giây (lực cản của nước)', min: 0.95, max: 0.995, step: 0.001, v: 0.98, d: 3 }],
+  dec: [{ k: 'period', label: 'Chu kỳ nhịp (giây)', min: 0.8, max: 3, step: 0.05, v: 1.5 },
+        { k: 'thrust', label: 'Lực đẩy', min: 0, max: 6, step: 0.01, v: 2.6 }],
+  compute(v) {
+    const r = simSwim(v.period, v.thrust, v.sink, v.water), bal = balanceThrust(v.period, v.sink, v.water), bpm = 60 / v.period;
+    const state = r.mv > 0.01 ? 'up' : r.mv < -0.01 ? 'down' : 'hover';
+    const xs = [], ys1 = []; for (let i = 0; i < 900; i += 6) { xs.push(i / 30); ys1.push(r.ys[i]); }
+    const tx = [], tv = []; for (let i = 0; i <= 24; i++) { const th = 6 * i / 24; tx.push(th); tv.push(simSwim(v.period, th, v.sink, v.water).mv); }
+    const yr = Math.max(0.3, ...ys1.map(Math.abs));
+    return {
+      res: { mv: r.mv, amp: r.amp, bal, bpm, state },
+      cards: [
+        { l: 'Vận tốc trung bình (càng gần 0 càng đứng yên)', v: (r.mv > 0 ? '+' : '') + f(r.mv, 3), good: Math.abs(r.mv) < 0.01 },
+        { l: 'Biên độ lên xuống', v: f(r.amp, 3), good: r.amp <= 0.03 },
+        { l: 'Số nhịp mỗi phút (khoảng đẹp 40~60)', v: f(bpm, 0) + 'lần', good: bpm >= 40 && bpm <= 60 },
+        { l: 'Chênh lệch lực đẩy so với cân bằng', v: (v.thrust - bal > 0 ? '+' : '') + f(v.thrust - bal, 2), good: Math.abs(v.thrust - bal) / bal < 0.05 },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys1 }], xmin: 0, xmax: 30, ymin: -yr, ymax: yr, zero: true, xlabel: 'Thời gian (giây)', ylabel: 'Độ cao (vị trí ban đầu = 0)' }),
+      g1c: 'Cấu trúc: độ cao trong 30 giây. Phẳng nghĩa là lơ lửng đứng yên.',
+      g2: chart({ xs: tx, series: [{ c: '#e0952f', y: tv }], xmin: 0, xmax: 6, ymin: Math.min(-0.2, ...tv), ymax: Math.max(0.2, ...tv), zero: true,
+        marks: [{ x: v.thrust, y: r.mv, c: '#e2577f', t: 'Lựa chọn của bạn' }, { x: bal, y: 0, c: '#2e9d6a', r: 5, t: 'Điểm cân bằng ' + f(bal, 2) }], xlabel: 'Lực đẩy', ylabel: 'Vận tốc trung bình' }),
+      g2c: `Kết quả: vận tốc trung bình theo lực đẩy. Điểm đi qua 0 là điểm cân bằng (xấp xỉ công thức: lực chìm × chu kỳ ÷ 0,18 = ${f(v.sink * v.period / 0.18, 2)}).`,
+      talk: [
+        ['doctor', state === 'hover' ? `Sứa đã lơ lửng đứng yên. Lực đẩy trung bình ${f(v.thrust * 0.18 / v.period, 3)} và lực chìm ${f(v.sink, 2)} gần như bằng nhau.` : `Vận tốc trung bình là ${f(r.mv, 3)}. Hãy so sánh lượng đẩy trong một chu kỳ (lực đẩy × 0,18 giây) và lượng chìm (lực chìm × chu kỳ).`],
+        ['haru', `Xin báo cáo. Lực đẩy ${f(v.thrust, 2)}, điểm cân bằng ${f(bal, 2)}, biên độ dao động ${f(r.amp, 3)}, đập ${f(bpm, 0)} lần mỗi phút.`],
+        ['fly', state === 'hover' ? 'Thật sự là đứng yên à? Làm nước trong hơn (tăng tỉ lệ giữ lại) chắc sẽ lại nổi lên đấy. Thử xem.' : 'Đổi lực cản của nước là giải quyết được đúng không? Di chuyển hộp xanh lá thử xem.'],
+        ['bot', state === 'up' ? 'Lực đẩy càng mạnh càng hoành tráng! 2,6 là tốt nhất!' : state === 'down' ? 'Chìm xuống cũng là một phần biểu diễn! Cứ để vậy đi!' : 'Đã tìm được cân bằng thì chu kỳ đổi tuỳ ý cũng được!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Cho sứa lơ lửng đứng yên', s: 'Đưa vận tốc trung bình vào khoảng −0,01 ~ +0,01', check: (v, r, st) => { const ok = Math.abs(r.mv) < 0.01; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: 'Quan sát bẫy: lực cản của nước không đổi được điểm cân bằng', s: 'Sau khi đã lơ lửng, giữ nguyên lực đẩy, thay đổi lực cản của nước (vận tốc còn lại) từ 0,01 trở lên, xem có còn lơ lửng không',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.water - st.m1.water) >= 0.0099 && Math.abs(v.thrust - st.m1.thrust) < 0.05 && Math.abs(r.mv) < 0.015 },
+    { t: 'Khi điều kiện thay đổi: cho cả robot nặng cũng lơ lửng', s: 'Đổi lực chìm thành từ 1,5 lần trở lên so với lúc ban đầu, và lơ lửng lại với biên độ dao động 0,05 trở xuống',
+      check: (v, r, st) => !!st.m1 && v.sink >= st.m1.sink * 1.5 - 1e-9 && Math.abs(r.mv) < 0.01 && r.amp <= 0.05 },
+  ],
+};
+
+// ── 장면 ② 케이블 공장 (5장) ──────────────────────────────
+function simCable(P, G, drag, c, secs = 10, keep = false) {
+  const N = 30, L = 3, SEG = L / N, dt = 1 / 30; const Pt = [], Q = []; for (let i = 0; i < N; i++) { Pt.push([0, -i * SEG]); Q.push([0, -i * SEG]); }
+  let flips = 0, up = false, mot = 0, cnt = 0, drop = 0, prev = null, top = -9; const trace = [];
+  for (let fr = 0; fr < secs * 30; fr++) {
+    const t = fr * dt; Pt[0] = [0.9 * Math.sin(2 * Math.PI * t / P), 0];
+    for (let i = 1; i < N; i++) { const now = Pt[i].slice(); Pt[i] = [now[0] + (now[0] - Q[i][0]) * drag, now[1] + (now[1] - Q[i][1]) * drag - G * dt * dt]; Q[i] = now; }
+    for (let i = 1; i < N; i++) { const dx = Pt[i][0] - Pt[i - 1][0], dy = Pt[i][1] - Pt[i - 1][1], l = Math.hypot(dx, dy) || 1e-9, nx = Pt[i - 1][0] + dx * SEG / l, ny = Pt[i - 1][1] + dy * SEG / l; Q[i][0] += (nx - Pt[i][0]) * c; Q[i][1] += (ny - Pt[i][1]) * c; Pt[i] = [nx, ny]; }
+    if (fr >= 60) { const tip = Pt[N - 1], u = tip[1] > Pt[0][1]; if (u && !up) flips++; up = u; const rel = tip[0] - Pt[0][0]; if (prev !== null) { mot += Math.abs(rel - prev); cnt++; } prev = rel; drop += Pt[0][1] - tip[1]; top = Math.max(top, tip[1] - Pt[0][1]); if (keep && fr % 3 === 0) trace.push(tip.slice()); }
+  }
+  return { flips, lively: mot / cnt * 30, drop: drop / (secs * 30 - 60) / L, top, shape: Pt.map(p => p.slice()), trace };
+}
+const cableOK = r => r.flips === 0 && r.drop >= 0.5 && r.lively >= 2;
+const CABLE = {
+  id: 'cable', title: '② Nhà máy cáp', learn: [['../ch05.html', 'Chương 5 Xúc tu']],
+  situation: 'Dựng một mô phỏng cho công đoạn treo cáp 3 m ở đầu tay robot. Với cài đặt hiện tại (hiệu chỉnh 0), cáp trên màn hình bật lên khỏi tay, công nhân nói “cái đó không phải thật”. Hãy chỉnh để cáp không bật lên, đồng thời rung một cách tự nhiên, không cứng đờ.',
+  env: [{ k: 'P', label: 'Thời gian tay đi một vòng qua lại (giây)', min: 1, max: 4, step: 0.1, v: 3, d: 1 },
+        { k: 'G', label: 'Trọng lượng cáp (lực kéo xuống)', min: 2, max: 10, step: 0.5, v: 5, d: 1 }],
+  dec: [{ k: 'drag', label: 'Tỉ lệ chuyển động còn lại', min: 0.9, max: 0.999, step: 0.001, v: 0.985, d: 3 },
+        { k: 'c', label: 'Tỉ lệ hiệu chỉnh (phần khoảng bị kéo được phản ánh vào vị trí cũ)', min: 0, max: 1, step: 0.01, v: 0 }],
+  compute(v) {
+    const r = simCable(v.P, v.G, v.drag, v.c, 10, true), ok = cableOK(r);
+    const cs = [], fl = [], dr = [], lv = [], band = [];
+    for (let i = 0; i <= 20; i++) { const c = i / 20, q = simCable(v.P, v.G, v.drag, c); cs.push(c); fl.push(Math.min(q.flips, 20) / 20); dr.push(q.drop); lv.push(Math.min(q.lively, 10) / 10); if (cableOK(q)) band.push(c); }
+    const bands = band.length ? [[band[0] - 0.025, band[band.length - 1] + 0.025]] : [];
+    let shape = `<svg viewBox="0 0 420 240" role="img" aria-label="Hình cáp sau 10 giây và vết đi qua của điểm cuối"><rect width="420" height="240" fill="#fff"/>`;
+    const X = x => 210 + x * 55, Y = y => 30 - y * 55;
+    shape += `<line x1="0" y1="${Y(0)}" x2="420" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/><text x="6" y="${Y(0) - 6}" font-size="11" fill="#5b6878">Độ cao tay (vượt lên đây là bật)</text>`;
+    shape += `<polyline fill="none" stroke="#e2577f" stroke-opacity=".35" points="${r.trace.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')}"/>`;
+    shape += `<polyline fill="none" stroke="#8a6fd1" stroke-width="3" points="${r.shape.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')}"/>`;
+    shape += `<circle cx="${X(r.shape[0][0])}" cy="${Y(r.shape[0][1])}" r="6" fill="#1b2430"/><circle cx="${X(r.shape[29][0])}" cy="${Y(r.shape[29][1])}" r="5" fill="#e2577f"/></svg>`;
+    return {
+      res: r,
+      cards: [
+        { l: 'Số lần điểm cuối bật lên trên tay (8 giây)', v: r.flips + 'lần', good: r.flips === 0 },
+        { l: 'Độ giãn (1 = căng thẳng, từ 0,5 trở lên)', v: f(r.drop, 2), good: r.drop >= 0.5 },
+        { l: 'Độ rung (từ 2 trở lên là còn sống)', v: f(r.lively, 2), good: r.lively >= 2 },
+        { l: 'Độ cao đỉnh điểm cuối (tính theo tay, càng dưới 0 càng tốt)', v: f(r.top, 2), good: r.top < 0 },
+      ],
+      g1: shape, g1c: 'Cấu trúc: cáp (tím) sau 10 giây và vết đi qua của điểm cuối (hồng).',
+      g2: chart({ xs: cs, series: [{ c: '#e2577f', y: fl }, { c: '#2f7fb8', y: dr }, { c: '#e0952f', y: lv }], xmin: 0, xmax: 1, ymin: 0, ymax: 1, bands,
+        marks: [{ x: v.c, y: r.drop, c: '#1b2430', t: 'Lựa chọn của bạn' }], xlabel: 'Tỉ lệ hiệu chỉnh', ylabel: 'Hồng bật (÷20) · xanh giãn · cam rung (÷10)' }),
+      g2c: band.length ? `Kết quả: theo tỉ lệ hiệu chỉnh. Vùng xanh lá (${f(band[0], 2)} ~ ${f(band[band.length - 1], 2)}) thoả mãn cả ba điều kiện.` : 'Kết quả: theo tỉ lệ hiệu chỉnh. Với môi trường hiện tại không có vùng nào thoả mãn cả ba điều kiện. Thử đổi cả tỉ lệ chuyển động còn lại.',
+      talk: [
+        ['doctor', ok ? `Không bật (0 lần), giãn (${f(r.drop, 2)}), rung (${f(r.lively, 2)}). Hình ảnh gần giống với hiện trường.` : r.flips > 0 ? `Điểm cuối đã bật ${r.flips} lần. Vận tốc giả do điều chỉnh khoảng cách đang tích tụ.` : r.lively < 2 ? `Không bật nhưng độ rung chỉ ${f(r.lively, 2)}, quá nhỏ. Trông như cáp bị cứng.` : `Độ giãn ${f(r.drop, 2)} còn thiếu. Cáp đang nằm nghiêng sang một bên.`],
+        ['moa', `Xin báo cáo. Hiệu chỉnh ${f(v.c, 2)}, tỉ lệ giữ lại ${f(v.drag, 3)} thì bật ${r.flips} lần, giãn ${f(r.drop, 2)}, rung ${f(r.lively, 2)}.`],
+        ['fly', v.c >= 0.98 ? 'Hiệu chỉnh 100% thì không bật. Nhưng vậy đó là cáp hay là cây gậy?' : 'Hiệu chỉnh càng nhiều càng tốt chứ? Cứ kéo lên hết cỡ đi.'],
+        ['bot', r.flips > 0 ? 'Bật lên cũng là hiệu ứng sống động! Không vấn đề gì!' : 'Không bật là hoàn hảo! Không cần xem gì thêm!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Làm cáp giống hiện trường', s: 'Bật 0 lần, giãn từ 0,5 trở lên, rung từ 2 trở lên — đồng thời', check: (v, r) => cableOK(r) },
+    { t: 'Quan sát bẫy: hiệu chỉnh 100% làm cáp cứng lại', s: 'Với tay đi qua lại từ 2,5 giây trở lên, nâng hiệu chỉnh lên 0,98 trở lên, quan sát thấy không bật nhưng độ rung xuống dưới 2',
+      check: (v, r) => v.P >= 2.5 && v.c >= 0.98 && r.flips === 0 && r.lively < 2 },
+    { t: 'Khi điều kiện thay đổi: duy trì cả khi tay nhanh', s: 'Giảm thời gian tay đi qua lại xuống 1,5 giây trở xuống mà vẫn giữ được ba điều kiện của nhiệm vụ đầu tiên', check: (v, r) => v.P <= 1.5 && cableOK(r) },
+  ],
+};
+
+// ── 장면 ③ 관람창 설계실 (6장) ────────────────────────────
+const haze = (d, T) => Math.min(1, Math.max(0.18, 1.15 - d / T));
+const WINDOW = {
+  id: 'window', title: '③ Phòng thiết kế cửa sổ', learn: [['../ch06.html', 'Chương 6 Phối cảnh'], ['../ch01.html', 'Chương 1 Tọa độ cầu']],
+  situation: 'Sau một cửa sổ quan sát lớn, đặt robot sứa thành hàng từ trước ra sau. Đặt càng sâu thì không gian trông càng rộng, nhưng nếu quá xa thì ① kích thước trên màn hình nhỏ hơn 0,1 và không thấy được, ② hệ số làm mờ xuống dưới 0,5 nên trở nên mờ đục. Hãy tìm vị trí đặt sâu nhất mà vẫn giữ được hai điều kiện đó.',
+  env: [{ k: 'size', label: 'Kích thước sứa', min: 0.6, max: 2.5, step: 0.05, v: 1.2 },
+        { k: 'T', label: 'Độ trong của nước (số chia trong quy tắc làm mờ)', min: 12, max: 40, step: 0.5, v: 26, d: 1 }],
+  dec: [{ k: 'd', label: 'Độ sâu đặt con sứa xa nhất', min: 2, max: 30, step: 0.1, v: 20, d: 1 }],
+  compute(v) {
+    const ap = v.size / v.d, hz = haze(v.d, v.T), see = ap >= 0.1 - 1e-9 && hz >= 0.5 - 1e-9;
+    const dSize = 10 * v.size, dFog = 0.65 * v.T, dStar = Math.max(2, Math.min(30, dSize, dFog));
+    const score = d => (v.size / d >= 0.1 - 1e-9 && haze(d, v.T) >= 0.5 - 1e-9 ? d : d * 0.3);
+    const xs = [], ys = []; for (let d = 2; d <= 30.001; d += 0.25) { xs.push(d); ys.push(score(d)); }
+    let top = `<svg viewBox="0 0 420 240" role="img" aria-label="Cửa sổ quan sát nhìn từ trên và bố trí sứa theo độ sâu"><rect width="420" height="240" fill="#fff"/>`;
+    const X = d => 40 + d * 12.5; top += `<circle cx="20" cy="120" r="6" fill="#1b2430"/><text x="8" y="146" font-size="11" fill="#5b6878">Khách xem</text><line x1="${X(1)}" y1="20" x2="${X(1)}" y2="220" stroke="#2e9d6a" stroke-width="3"/><text x="${X(1) - 14}" y="16" font-size="11" fill="#2e9d6a">Cửa kính</text>`;
+    for (let k = 0; k < 6; k++) { const d = 2 + (v.d - 2) * k / 5, r = 14 * v.size, a = haze(d, v.T), ok = v.size / d >= 0.1 - 1e-9 && a >= 0.5 - 1e-9;
+      top += `<circle cx="${X(d)}" cy="${120 + (k % 2 ? -36 : 36)}" r="${r.toFixed(1)}" fill="${ok ? '#7fb6dd' : '#e2577f'}" fill-opacity="${(0.15 + 0.85 * a).toFixed(2)}"/>`; }
+    top += `<line x1="${X(dSize)}" y1="30" x2="${X(dSize)}" y2="210" stroke="#e0952f" stroke-dasharray="4 4"/><line x1="${X(dFog)}" y1="30" x2="${X(dFog)}" y2="210" stroke="#8a6fd1" stroke-dasharray="4 4"/>`;
+    top += `<text x="10" y="232" font-size="11" fill="#5b6878">Đường cam = giới hạn kích thước ${f(dSize, 1)},  đường tím = giới hạn độ mờ ${f(dFog, 1)},  hồng = con sứa vi phạm điều kiện</text></svg>`;
+    return {
+      res: { ap, hz, see, dStar, dSize, dFog },
+      cards: [
+        { l: 'Kích thước hiển thị của con sứa xa nhất (từ 0,1 trở lên)', v: f(ap, 3), good: ap >= 0.1 - 1e-9 },
+        { l: 'Hệ số mờ của con sứa xa nhất (từ 0,5 trở lên)', v: f(hz, 2), good: hz >= 0.5 - 1e-9 },
+        { l: 'Cảm giác chiều sâu (chênh lệch so với độ sâu tối ưu)', v: (v.d - dStar > 0 ? '+' : '') + f(v.d - dStar, 1), good: Math.abs(v.d - dStar) <= 0.5 },
+        { l: 'Điểm xem (nếu vi phạm điều kiện thì nhân 0,3)', v: f(score(v.d), 1), good: see && Math.abs(v.d - dStar) <= 0.5 },
+      ],
+      g1: top, g1c: 'Cấu trúc: bố trí nhìn từ trên xuống. Càng xa càng tô mờ.',
+      g2: chart({ xs, series: [{ c: '#2f7fb8', y: ys }], xmin: 2, xmax: 30, ymin: 0, ymax: 30, vlines: [{ x: Math.min(30, dSize), c: '#e0952f', t: 'Giới hạn kích thước' }, { x: Math.min(30, dFog), c: '#8a6fd1', t: 'Giới hạn độ mờ' }],
+        marks: [{ x: v.d, y: score(v.d), c: '#e2577f', t: 'Lựa chọn của bạn' }, { x: dStar, y: score(dStar), c: '#2e9d6a', r: 5, t: 'Tối ưu ' + f(dStar, 1) }], xlabel: 'Độ sâu xa nhất', ylabel: 'Điểm xem' }),
+      g2c: `Kết quả: điểm xem theo độ sâu. Độ sâu tối ưu = min(10 × kích thước, 0,65 × độ trong của nước) = ${f(dStar, 1)}.`,
+      talk: [
+        ['doctor', see ? (Math.abs(v.d - dStar) <= 0.5 ? `Tối ưu rồi. Giới hạn đang chặn là phía ${dSize < dFog ? '크기' : '흐림'}.` : `Đạt điều kiện nhưng vẫn có thể đặt sâu hơn ${f(dStar - v.d, 1)}.`) : `Đã vi phạm điều kiện. ${ap < 0.1 ? '크기 ÷ 깊이가 0.1보다 작습니다.' : '흐림 계수가 0.5보다 작습니다.'}`],
+        ['sia', `Báo cáo: kích thước hiển thị ${f(v.size, 2)} ÷ ${f(v.d, 1)} = ${f(ap, 3)}, hệ số mờ 1,15 − ${f(v.d, 1)} ÷ ${f(v.T, 1)} = ${f(hz, 2)}.`],
+        ['fly', v.T >= 35 ? 'Nước trong thế này mà độ sâu tối ưu không tăng à? Xem đường cam xem vì sao.' : 'Chỉ cần làm nước trong hơn là đặt được xa hơn chứ? Thử kéo độ trong lên hết cỡ xem.'],
+        ['bot', v.d >= 25 ? 'Càng sâu càng hoành tráng! Lên tới 30 luôn!' : 'Đặt gần cho an toàn thì không bao giờ thất bại!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Tìm độ sâu tối ưu', s: 'Giữ được hai điều kiện và nằm trong 0,5 so với độ sâu tối ưu', check: (v, r, st) => { const ok = r.see && Math.abs(v.d - r.dStar) <= 0.5; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: 'Quan sát bẫy: có lúc làm nước trong hơn cũng không tăng được', s: 'Với độ trong của nước từ 35 trở lên (giới hạn kích thước chặn trước), tìm lại độ sâu tối ưu',
+      check: (v, r) => v.T >= 35 && r.dSize < r.dFog && r.see && Math.abs(v.d - r.dStar) <= 0.5 },
+    { t: 'Khi điều kiện thay đổi: đổi kích thước con sứa rồi tìm lại tối ưu', s: 'Đổi kích thước con sứa thành từ 1,5 lần trở lên (hoặc 1/1,5 trở xuống) so với lần đầu rồi tìm lại tối ưu',
+      check: (v, r, st) => !!st.m1 && (v.size >= st.m1.size * 1.5 - 1e-9 || v.size <= st.m1.size / 1.5 + 1e-9) && r.see && Math.abs(v.d - r.dStar) <= 0.5 },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { aquarium: AQUARIUM, cable: CABLE, window: WINDOW };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || AQUARIUM;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>Điều kiện môi trường (xanh lá)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>Quyết định của bạn (xanh dương)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">Nhiệm vụ</h2><ul class="missions" id="ms"></ul>
+  <p class="back">Xem lại chỗ đã học: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="64" height="64"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>Khi bạn trực tiếp di chuyển giá trị, phần phán định sẽ bắt đầu.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'aquarium'); const S = SCENES[id] || AQUARIUM, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

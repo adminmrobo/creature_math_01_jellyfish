@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch02.html", "en": "ch02.en.html", "zh": "ch02.zh.html", "ja": "ch02.ja.html", "uz": "ch02.uz.html", "ru": "ch02.ru.html", "vi": "ch02.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_01_jellyfish_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第2章 边缘为什么更亮——内积与幂 · 水母数学实验室</title>
+<meta name="author" content="安尚善（M-Robo 公司 CEO）">
+<meta name="description" content="让身体上靠近边缘的点更亮。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第 2 章 边缘为什么更亮？—— 点积与幂">
+<meta property="og:description" content="让身体上靠近边缘的点更亮。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "가장자리는 왜 더 빛날까 — 내적과 거듭제곱", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["내적", "프레넬 효과", "거듭제곱"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch02.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第2章 边缘为什么更亮——内积与幂 · 水母数学实验室">
+<meta name="dc.title" content="第2章 边缘为什么更亮——内积与幂 · 水母数学实验室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="水母数学实验室 · creature_math_01_jellyfish">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch02.html"><link rel="alternate" hreflang="en" href="ch02.en.html"><link rel="alternate" hreflang="zh-CN" href="ch02.zh.html"><link rel="alternate" hreflang="ja" href="ch02.ja.html"><link rel="alternate" hreflang="uz" href="ch02.uz.html"><link rel="alternate" hreflang="ru" href="ch02.ru.html"><link rel="alternate" hreflang="vi" href="ch02.vi.html"><link rel="alternate" hreflang="x-default" href="ch02.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录"><a href="index.html">首页</a><a href="ch01.html">1 球面坐标</a><a href="ch02.html" class=on>2 边缘之光</a><a href="ch03.html">3 搏动</a><a href="ch04.html">4 游动</a><a href="ch05.html">5 触手</a><a href="ch06.html">6 远近</a><a href="ch07.html">7 光晕</a><a href="ch08.html">8 漩涡</a><a href="practice/">最后一章练习场</a><a href="playground.html">游乐场</a></nav>
+<div class="kicker">水母数学实验室 · 第2章</div>
+<h1>边缘为什么更亮——内积与幂</h1>
+<figure class="hero"><img src="img/scene_04_swarm_play.webp" alt="墙一样大的水族箱前，西娅举着手电筒照着，哈鲁和茉雅很开心。近处水母的边缘闪闪发光。" width="1200" height="675"><figcaption>墙一样大的水族箱前，西娅举着手电筒照着，哈鲁和茉雅很开心。近处水母的边缘闪闪发光。</figcaption></figure>
+
+<div class="three">
+  <h3>第一次来的朋友，用 3 句话看这一章</h3>
+  <ol><li><b>要做什么：</b>在水母身体的点中，让靠近边缘的部分更亮。</li><li><b>为什么重要：</b>如果所有点亮度相同，身体看起来就像扁平的圆片，圆润感消失。</li><li><b>在现场：</b>凡是要画肥皂泡边缘、玻璃杯边缘这类透明物体的地方，到处都在用。</li></ol>
+  <p class="note">不需要懂公式和代码。Python 代码在最下面的折叠框里。</p>
+  <div class="map" aria-label="整体地图"><span class="">1 球面坐标</span><i>→</i><span class="on">2 边缘之光</span><i>→</i><span class="">3 搏动</span><i>→</i><span class="">4 游动</span><i>→</i><span class="">5 触手</span><i>→</i><span class="">6 远近</span><i>→</i><span class="">7 光晕</span><i>→</i><span class="">8 漩涡</span></div>
+</div>
+<nav class="jump" aria-label="本章快速跳转"><a href="#situation">① 情境</a><a href="#why">② 原因</a><a href="#diagram">③ 图示</a><a href="#experiment">④ 实验</a><a href="#meaning">⑤ 含义</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ 提示词</a><a href="#quiz">⑧ 提问</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 情境 — 今天的问题</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>哈鲁，看真实的水母照片时，身体哪里看起来最亮？</div></div><div class="say "><img src="img/cast/haru.webp" alt="小夏" width="64" height="64"><div class="b"><span class="who">哈鲁</span>边缘比中间闪亮。玻璃杯也是边缘颜色更深。</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>没错。今天我们来看怎样用一个数字衡量“看过去有多倾斜”。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 为什么用这个方法</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>为什么用这个方法</h3>
+      <p><b>问题情境</b>——如果 4,608 个点都用相同亮度画，身体就像扁平的圆片。</p>
+      <p><b>之前方法的局限</b>——“只让边缘附近几行变亮”之类的规则，在水母倾斜时就不对了。视线方向一变，边缘的位置也会变。</p>
+      <p><b>解法</b>——对每个点，计算“向外的方向”与“朝向眼睛的方向”有多吻合（内积），越不吻合就越亮。</p>
+      <div class="easy"><b>简单说</b>正面看时要穿过薄膜的路程很短，斜着看时路程很长，所以颜色更深。</div>
+    </div>
+    <div class="box math">
+      <h3>不擅长数学公式的助手替你问</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="小夏"><div><b>哈鲁</b>内积是什么？把两个箭头相乘是什么意思？</div></div>
+      <p class="school">用学校数学来看：两个向量的内积，以及幂 a^b</p>
+      <div class="formula">亮度 = 0.12 + 1.5 × (1 − |向外方向 · 朝眼方向|)^2.2</div>
+      <table class="parts"><tr><th>符号</th><th>读法与含义</th></tr><tr><td><b>向外方向 · 朝眼方向</b></td><td>内积。对应分量相乘再相加。两个长度为 1 的箭头时，表示“有多朝向同一方向”（1 = 完全相同，0 = 垂直）</td></tr><tr><td><b>| |</b></td><td>绝对值。背面（−）也用同一规则</td></tr><tr><td><b>^2.2</b></td><td>2.2 次方。越大，只有最边缘才会变亮</td></tr><tr><td><b>0.12, 1.5</b></td><td>最暗的亮度与亮度范围</td></tr></table>
+      <h3 style="margin-top:12px">用数字试一次</h3>
+      <ul class="calc"><li>向外方向 (0.6, 0.8)，朝眼方向 (0, 1) → 内积 = 0.6×0 + 0.8×1 = 0.8</li><li>正面（内积 1）：1 − 1 = 0 → 0^2.2 = 0 → 亮度 <b>0.12</b></li><li>斜看（内积 0.2）：1 − 0.2 = 0.8 → 0.8^2.2 = 0.612 → 0.12 + 1.5 × 0.612 = <b>1.038</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="小夏"><div><b>哈鲁</b>正面是 0.12，斜的地方是 1.038，大约亮了 8.6 倍！</div></div>
+    </div>
+  </div>
+  <p class="relax">这里停一下也没关系。上面的计算和下面实验面板、Python 代码里的数值完全一样。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 用图看</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="圆截面上两点中，向外方向与朝眼方向箭头的比较。正面的点两个箭头相同，因此暗；边缘的点接近垂直，因此亮">
+<rect width="860" height="280" fill="#fff"/>
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<circle cx="300" cy="140" r="100" fill="#eef5fb" stroke="#2f7fb8" stroke-width="2"/>
+<circle cx="400" cy="140" r="7" fill="#9bb7cc"/>
+<line x1="400" y1="140" x2="470" y2="140" stroke="#e0952f" stroke-width="3" marker-end="url(#a2)"/>
+<line x1="400" y1="150" x2="470" y2="150" stroke="#2e9d6a" stroke-width="3" marker-end="url(#a2)"/>
+<text x="410" y="178" font-size="13" fill="#5b6878">正面：内积 1 → 暗</text>
+<circle cx="320" cy="41" r="9" fill="#e2577f"/>
+<line x1="320" y1="41" x2="329" y2="4" stroke="#e0952f" stroke-width="3" marker-end="url(#a2)"/>
+<line x1="320" y1="41" x2="390" y2="41" stroke="#2e9d6a" stroke-width="3" marker-end="url(#a2)"/>
+<text x="400" y="45" font-size="13" fill="#5b6878">边缘：内积 0.2 → 亮</text>
+<text x="640" y="145" font-size="20" fill="#1b2430">◀ 眼睛</text>
+<text x="40" y="262" font-size="13" fill="#5b6878">橙色 = 向外方向，绿色 = 朝眼方向</text>
+</svg><figcaption>两个箭头越指向同一方向，内积越接近 1；越接近垂直，内积越接近 0。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 亲自动手</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>如果把指数 2.2 提高到 6，边缘会变成什么样？</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="算盘宝" width="64" height="64"><div class="b"><span class="who">算盘宝</span>数字变大了，整体就会更亮！</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="果蝇" width="64" height="64"><div class="b"><span class="who">果蝇研究员</span>真的吗？把第一个滑块拉到 6，看看右边的曲线。</div></div><div class="say "><img src="img/cast/haru.webp" alt="小夏" width="64" height="64"><div class="b"><span class="who">哈鲁</span>反而中间变暗，只有最边缘变亮。边缘也变细了。</div></div></div>
+  <div id="anim" data-hint="멈춘 뒤 아래 슬라이더로 점을 골라 계산 줄을 확인해 보세요." data-alt="가장자리는 왜 더 빛날까 — 내적과 거듭제곱 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?fresnel=5">在 3D 游乐场里改这个值 →</a>
+  <details class="fold"><summary>用 15 秒短视频再看一遍 <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第2章 15 秒短视频：提问、实验画面、数字字幕三段"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 这些数字代表什么</h2>
+  <div class="cols"><div><h3>用日常来比喻</h3><p>肥皂泡中间是透明的，边缘有彩虹色的边。斜着看时，光穿过的薄膜更长，所以会这样。</p></div><div><h3>在现场</h3><p>把商品照片做成 3D 的购物网站、画汽车玻璃的广告视频、游戏里水和玻璃的表现，都用这个规则。</p></div></div>
+  <div class="limit"><h3>这个方法的局限——这里只做了简化</h3><p>真实的光反射遵循每种材料不同的公式（菲涅耳方程）。这里只保留了“越不正对越亮”这一简化近似。</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 用 Python 验证同样的数值</h2>
+  <p>下面的代码照搬了本章的计算。附有实际运行的输出和图。</p>
+  <details class="fold"><summary>用教案中的 Python 代码看（不懂也没关系） <span class="sub">python/ch02_fresnel.py</span></summary><div class="in">
+    <table class="parts"><tr><th>代码一行</th><th>含义</th></tr><tr><td><code>np.abs(ndv)</code></td><td>为了让背面（负数）也遵循同样的规则，取绝对值</td></tr><tr><td><code>(1 - ...) ** power</code></td><td>把越不正对时越大的值取幂</td></tr><tr><td><code>n @ e</code></td><td>Python 中表示内积所用的符号</td></tr></table>
+    <pre class="code"><code># 第2章 边缘之光 —— 用点积和幂次让轮廓变亮
+# 运行: python ch02_fresnel.py  →  ch02_fresnel.png
+import numpy as np
+import matplotlib.pyplot as plt
+# 图中文字用英文 (在没有中文字体的 Colab 等环境也不会乱码)
+plt.rcParams["axes.unicode_minus"] = False
+
+def brightness(ndv, power=2.2):
+    """ndv: 表面外法线与视线方向的吻合程度(点积,-1~1)。取绝对值,让背面也按同一规则。"""
+    f = (1 - np.abs(ndv)) ** power
+    return 0.12 + 1.5 * f
+
+# 用数字先算一遍
+for ndv in (1.0, 0.5, 0.2, 0.0):
+    print(f"吻合程度 {ndv:.1f} → 1-{ndv:.1f}={1-ndv:.1f} → {1-ndv:.1f}^2.2={(1-ndv)**2.2:.3f} → 亮度 {brightness(ndv):.3f}")
+
+# 点积计算示例: 外法线 (0.6, 0.8), 视线 (0, 1)
+n, e = np.array([0.6, 0.8]), np.array([0.0, 1.0])
+print("点积 =", 0.6*0 + 0.8*1, "=", n @ e)
+
+ang = np.linspace(0, 90, 181)                      # 外法线与视线之间的夹角
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 4.2), dpi=110)
+for p, c in ((1, "#9bb7cc"), (2.2, "#2f7fb8"), (5, "#e2577f")):
+    a1.plot(ang, brightness(np.cos(np.radians(ang)), p), color=c, lw=2, label=f"power {p}")
+a1.set_xlabel("Angle between surface normal and view direction (deg)"); a1.set_ylabel("Brightness"); a1.legend(); a1.grid(alpha=.3)
+a1.set_title("Closer to 90° (the rim) = brighter")
+# 截面圆: 每个点的亮度
+th = np.linspace(0, 2*np.pi, 120, endpoint=False)
+ndv = np.cos(th)                                    # 眼睛在右侧观看: 外法线 (cos, sin) · 视线 (1, 0) = cos
+a2.scatter(np.cos(th), np.sin(th), c=brightness(ndv), cmap="Blues_r", s=40, vmin=0, vmax=1.7)
+a2.annotate("◀ eye (viewing from the right)", (1.25, 0), fontsize=11, va="center")
+a2.set_xlim(-1.4, 2.4); a2.set_aspect("equal"); a2.axis("off")
+a2.set_title("Cross-section: facing = dark, rim = bright", fontsize=10)
+plt.tight_layout(); plt.savefig("ch02_fresnel.png")
+</code></pre>
+    <h3>运行后显示的输出</h3>
+    <div class="out">吻合程度 1.0 → 1-1.0=0.0 → 0.0^2.2=0.000 → 亮度 0.120
+吻合程度 0.5 → 1-0.5=0.5 → 0.5^2.2=0.218 → 亮度 0.446
+吻合程度 0.2 → 1-0.2=0.8 → 0.8^2.2=0.612 → 亮度 1.038
+吻合程度 0.0 → 1-0.0=1.0 → 1.0^2.2=1.000 → 亮度 1.620
+点积 = 0.8 = 0.8</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch02_fresnel.ipynb">在 Colab 中直接运行(无需安装) →</a></p>
+  <figure class="result"><img src="img/py/ch02_fresnel.webp" alt="边缘为什么更亮 —— 点积与幂次 Python 运行结果图" loading="lazy"><figcaption class="kicker">python/ch02_fresnel.py 运行结果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 想让 AI 写出这段代码，怎么办</h2>
+  <div class="prompt"><h3>生成代码的提示词</h3><button class="btn copy">复制提示词</button><pre>请用 Python(numpy, matplotlib)写一段代码,用图形展示“越靠边缘越亮”的规律。
+- 亮度 = 0.12 + 1.5 × (1 − |点积|)^指数。点积是长度为 1 的外法线与视线方向的点积。
+- 务必取绝对值,让背面也按同一规则。
+- 左图: 把两方向夹角 0~90 度对应的亮度曲线,指数取 1、2.2、5 叠在一起画。
+- 右图: 在圆截面上取 120 个点,按亮度上色。眼睛从右侧观看。
+- 点积为 1.0、0.5、0.2、0.0 时,输出亮度(保留三位小数)。
+- 中文字体请选择电脑上已有的字体。</pre></div>
+  <div class="aicheck"><h3>AI 判断角——拿到 AI 写的代码，先看这里</h3><ol><li>检查是否因去掉绝对值导致背面亮度超过 1.62 或出现异常跳变。</li><li>箭头长度没有归一化为 1,点积超过 1 —— 这样 1 − 点积 会变成负数,取 2.2 次方时会计算出错(NaN)。</li><li>如果你解释成“增大指数会整体变亮”,那是错的。请看输出:点积 0.5 时亮度是否随指数减小。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上面的清单是写这类代码时常见的错误类型。要实际验证,请把 AI 写的代码保存为 <code>ai.py</code>,再用 <a href="python/check_ai.py">check_ai.py</a> 与标准值比对: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 确认提问</h2>
+  <div class="quiz" data-right="맞아요. 0.12 + 1.5 × 0.612 = 1.038입니다." data-wrong="0.612는 중간값이에요. 0.12 + 1.5 × 0.612까지 계산해야 밝기가 됩니다."><b>问题 1. 点积为 0.2 的点的亮度是多少? (0.8^2.2 = 0.612)</b><div class="opts"><button class="opt" data-ok="0">0.12</button><button class="opt" data-ok="0">0.612</button><button class="opt" data-ok="1">1.038</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 − 1 = 0이고 0의 2.2제곱도 0이라, 가장 어두운 값 0.12만 남습니다." data-wrong="1 − 내적을 먼저 구해 보세요. 정면이면 0입니다."><b>问题 2. 正面(点积 1)的点的亮度是多少?</b><div class="opts"><button class="opt" data-ok="0">0</button><button class="opt" data-ok="1">0.12</button><button class="opt" data-ok="0">1.62</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1보다 작은 수를 여러 번 곱할수록 작아져서, 1에 가까운 아주 끝만 밝게 남습니다." data-wrong="0.5를 2번 곱할 때와 6번 곱할 때를 비교해 보세요."><b>问题 3. 把指数从 2.2 提高到 6 会怎样?</b><div class="opts"><button class="opt" data-ok="0">整体均匀变亮</button><button class="opt" data-ok="1">只有最边缘变亮,轮廓变细</button><button class="opt" data-ok="0">正面最亮</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">可打印活动单 (3 道问题 · 实验记录表 · AI 结果核对表 · 教师答案) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>同一个点,亮度会随观看方向而变。下一章我们让这个身体随时间动起来。</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>深入阅读——推荐一起看的文章</h2><ul><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/03_vector_ops.html">数学图鉴第3章 向量运算 —— 加法、点积、长度、夹角</a> —— 点积为什么能衡量“有多同向”</li><li><a href="https://adminmrobo.github.io/hilbert_space_lab/h1_arrow_rooms.html">希尔伯特空间① 箭头的房间</a> —— 用点积测量长度与夹角的房间</li></ul><p class="kicker">adminmrobo.github.io 上的其他实验室讲解。</p></section>
+
+<div class="pager"><a href="ch01.html"><small>← 上一章</small>第1章 球坐标</a><a class="next" href="ch03.html"><small>下一章 →</small>第3章 脉动</a></div>
+
+<section id="kg" aria-label="知识索引">
+  <h3>知识索引</h3>
+  <dl><dt>点积</dt><dd>衡量两个箭头有多同向的数</dd><dt>菲涅尔效应</dt><dd>斜着看时表面显得更亮的现象</dd><dt>幂次</dt><dd>同一个数连乘多次。指数越大,变化越集中在末端</dd></dl>
+  <p class="kicker">所有章节的概念与关系，可在<a href="index.html#export">首页的资料包</a>中获取。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch02", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/spherical", "type": "Concept", "label": {"ko": "구면좌표(지구본 자)", "en": "Spherical coordinates"}, "page": "ch02", "anchor": "#more", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "(r, θ, φ). 위도·경도의 뿌리."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "ch02", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch02", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/spherical", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#more", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:hasPart", "o": "lab:concept/norm", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2장 가장자리는 왜 더 빛날까 — 내적과 거듭제곱 · 해파리 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"해파리 수학 연구실 · creature_math_01_jellyfish","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/norm"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/spherical"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/spherical","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"구면좌표(지구본 자)","@language":"ko"},{"@value":"Spherical coordinates","@language":"en"}],"skos:definition":[{"@value":"(r, θ, φ). 위도·경도의 뿌리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#more","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}],"lab:hasPart":[{"@id":"lab:concept/norm"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第2章 边缘为什么更亮——内积与幂 · 水母数学实验室", "number": "02", "series": "水母数学实验室 · creature_math_01_jellyfish", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/norm", "lab:concept/vector-2d", "lab:term/judgment", "lab:concept/spherical"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch02.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2장 가장자리는 왜 더 빛날까 — 내적과 거듭제곱 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "title_ko": "2장 가장자리는 왜 더 빛날까 — 내적과 거듭제곱 · 해파리 수학 연구실", "series_ko": "해파리 수학 연구실 · creature_math_01_jellyfish", "suggestedCitation_ko": "안상선 (2026). 2장 가장자리는 왜 더 빛날까 — 내적과 거듭제곱 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "language": ["zh"], "translationOf": "ch02.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文：安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>）· M-Robo 公司 CEO · 插图：GPT 图像 · 引擎 <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

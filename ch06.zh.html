@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch06.html", "en": "ch06.en.html", "zh": "ch06.zh.html", "ja": "ch06.ja.html", "uz": "ch06.uz.html", "ru": "ch06.ru.html", "vi": "ch06.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_01_jellyfish_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 6 章 远处的水母为何看起来小——透视投影 · 水母数学实验室</title>
+<meta name="author" content="安尚善（M-Robo 公司 CEO）">
+<meta name="description" content="把 40 只水母按深度排列，越远看起来越小。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第 6 章 远处的水母为什么看起来小？—— 透视投影">
+<meta property="og:description" content="把 40 只水母按深度排列，越远看起来越小。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "멀리 있는 해파리는 왜 작아 보일까 — 원근 투영", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["원근 투영", "닮은 삼각형", "연무"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch06.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第 6 章 远处的水母为何看起来小——透视投影 · 水母数学实验室">
+<meta name="dc.title" content="第 6 章 远处的水母为何看起来小——透视投影 · 水母数学实验室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="水母数学实验室 · creature_math_01_jellyfish">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch06.html"><link rel="alternate" hreflang="en" href="ch06.en.html"><link rel="alternate" hreflang="zh-CN" href="ch06.zh.html"><link rel="alternate" hreflang="ja" href="ch06.ja.html"><link rel="alternate" hreflang="uz" href="ch06.uz.html"><link rel="alternate" hreflang="ru" href="ch06.ru.html"><link rel="alternate" hreflang="vi" href="ch06.vi.html"><link rel="alternate" hreflang="x-default" href="ch06.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录"><a href="index.html">首页</a><a href="ch01.html">1 球面坐标</a><a href="ch02.html">2 边缘光</a><a href="ch03.html">3 搏动</a><a href="ch04.html">4 游动</a><a href="ch05.html">5 触手</a><a href="ch06.html" class=on>6 透视</a><a href="ch07.html">7 光晕</a><a href="ch08.html">8 漩涡</a><a href="practice/">最后一章练习场</a><a href="playground.html">游乐场</a></nav>
+<div class="kicker">水母数学实验室 · 第 6 章</div>
+<h1>远处的水母为何看起来小——透视投影</h1>
+<figure class="hero"><img src="img/scene_04_swarm_play.webp" alt="墙一样大的水箱中的多只水母机器人。近处的又大又亮,远处的又小又模糊。" width="1200" height="675"><figcaption>墙一样大的水箱中的多只水母机器人。近处的又大又亮,远处的又小又模糊。</figcaption></figure>
+
+<div class="three">
+  <h3>第一次来的朋友，用 3 句话看这一章</h3>
+  <ol><li><b>做什么:</b>按深度摆放 40 只水母,越远看起来越小。</li><li><b>为何重要:</b>若没有把三维空间的点投影到平面画面上的规则,距离感就会消失。</li><li><b>现场应用:</b>照片、建筑透视图、自动驾驶摄像头的距离估计都遵循同一原理。</li></ol>
+  <p class="note">不需要懂公式和代码。Python 代码在最下面的折叠框里。</p>
+  <div class="map" aria-label="整体地图"><span class="">1 球面坐标</span><i>→</i><span class="">2 边缘光</span><i>→</i><span class="">3 搏动</span><i>→</i><span class="">4 游动</span><i>→</i><span class="">5 触手</span><i>→</i><span class="on">6 透视</span><i>→</i><span class="">7 光晕</span><i>→</i><span class="">8 漩涡</span></div>
+</div>
+<nav class="jump" aria-label="本章快速跳转"><a href="#situation">① 情境</a><a href="#why">② 原因</a><a href="#diagram">③ 图示</a><a href="#experiment">④ 实验</a><a href="#meaning">⑤ 含义</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ 提示词</a><a href="#quiz">⑧ 提问</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 情境 — 今天的问题</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>莫雅同学,同样大小的水母如果远两倍,在画面上会显得多大?</div></div><div class="say "><img src="img/cast/moa.webp" alt="阿雅" width="64" height="64"><div class="b"><span class="who">莫雅</span>一半……?我不确定是不是正好一半。</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>正好一半。今天我们用一个除法来看看原因。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 为什么用这个方法</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>为什么用这个方法</h3>
+      <p><b>问题情境</b> —— 40 只水母位于三维空间,但画面是平的。需要一条规则把深度映射到画面上。</p>
+      <p><b>之前方法的局限</b> —— 若忽略深度只用 x、y,远近感消失,所有水母看起来像贴在同一平面上。</p>
+      <p><b>解法</b> —— 画面位置 = 横向距离 ÷ 前向距离。距离越大,除数越大,看起来越小。模糊程度另按距离单独设定。</p>
+      <div class="easy"><b>简单来说</b>:隔着窗户描摹远处的山,即使是大山也只能画成指甲盖大小。</div>
+    </div>
+    <div class="box math">
+      <h3>不擅长数学公式的助手替你问</h3>
+      <div class="qa"><img src="img/cast/moa.webp" alt="阿雅"><div><b>莫雅</b>只用 x ÷ z 就真的能做出远近吗?</div></div>
+      <p class="school">用学校数学来看:相似三角形的比例,反比例 y = 1/x</p>
+      <div class="formula">画面位置 = x ÷ z,   模糊系数 = 1.15 − 距离 ÷ 26(介于 0.18 ~ 1 之间)</div>
+      <table class="parts"><tr><th>符号</th><th>读法与含义</th></tr><tr><td><b>x</b></td><td>离眼睛的横向距离</td></tr><tr><td><b>z</b></td><td>离眼睛的前向距离(须大于 0)</td></tr><tr><td><b>÷ z</b></td><td>越远越小 = 反比例</td></tr><tr><td><b>模糊系数</b></td><td>与透视无关、另外设定的规则。越远越模糊</td></tr></table>
+      <h3 style="margin-top:12px">用数字试一次</h3>
+      <ul class="calc"><li>横向 1,前向 2 → 1 ÷ 2 = <b>0.5</b></li><li>横向 1,前向 4 → 1 ÷ 4 = <b>0.25</b>(距离 2 倍 → 大小减半)</li><li>距离 20 的模糊系数 = 1.15 − 20 ÷ 26 = 1.15 − 0.769 = <b>0.38</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.webp" alt="阿雅"><div><b>莫雅</b>变小是除法的结果,变模糊则是另外设定的规则。不能把两者搞混。</div></div>
+    </div>
+  </div>
+  <p class="relax">这里停一下也没关系。上面的计算和下面实验面板、Python 代码里的数值完全一样。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 用图看</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 260" role="img" aria-label="从眼睛引出的两条线穿过画面,分别连到近处与远处的水母。同样大小,远处的在画面上只有一半大。">
+<rect width="860" height="260" fill="#fff"/>
+<circle cx="50" cy="130" r="8" fill="#1b2430"/><text x="34" y="160" font-size="13" fill="#5b6878">眼睛</text>
+<line x1="150" y1="20" x2="150" y2="240" stroke="#2e9d6a" stroke-width="3"/><text x="132" y="16" font-size="12" fill="#2e9d6a">画面</text>
+<line x1="50" y1="130" x2="350" y2="70" stroke="#9bb7cc"/><line x1="50" y1="130" x2="350" y2="190" stroke="#9bb7cc"/>
+<line x1="350" y1="70" x2="350" y2="190" stroke="#2f7fb8" stroke-width="5"/><text x="330" y="212" font-size="12" fill="#2f7fb8">距离 2</text>
+<line x1="50" y1="130" x2="650" y2="70" stroke="#e2577f" stroke-opacity=".5"/><line x1="50" y1="130" x2="650" y2="190" stroke="#e2577f" stroke-opacity=".5"/>
+<line x1="650" y1="70" x2="650" y2="190" stroke="#2f7fb8" stroke-width="5" opacity=".45"/><text x="630" y="212" font-size="12" fill="#2f7fb8">距离 4</text>
+<line x1="156" y1="110" x2="156" y2="150" stroke="#2f7fb8" stroke-width="5"/>
+<line x1="164" y1="120" x2="164" y2="140" stroke="#e2577f" stroke-width="5"/>
+<text x="176" y="112" font-size="12" fill="#1b2430">画面上:0.5</text><text x="176" y="148" font-size="12" fill="#e2577f">画面上:0.25</text>
+<text x="420" y="250" font-size="12" fill="#5b6878">大小相同时,距离翻倍则画面大小减半</text>
+</svg><figcaption>相似三角形:画面上的大小 ÷ 到画面的距离 = 实际大小 ÷ 到水母的距离。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 亲自动手</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>远处的水母变模糊也是因为 x ÷ z 吗?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="算盘宝" width="64" height="64"><div class="b"><span class="who">算盘宝</span>对!除一下就变小了,所以变模糊也是同一个原因!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="果蝇" width="64" height="64"><div class="b"><span class="who">果蝇研究员</span>真的吗?把“开启雾效”关掉试试。变小了,但亮度应该没变吧。</div></div><div class="say "><img src="img/cast/moa.webp" alt="阿雅" width="64" height="64"><div class="b"><span class="who">莫雅</span>关掉后只是变小,亮度没变。模糊是另外加的规则。</div></div></div>
+  <div id="anim" data-hint="멈춘 뒤 슬라이더로 거리를 직접 바꿔 보세요." data-alt="멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=40">在 3D 游乐场中改这些数值 →</a>
+  <details class="fold"><summary>用 15 秒短视频再看一遍 <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第 6 章 15 秒短视频:问题、实验画面、三段数字字幕"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 这些数字代表什么</h2>
+  <div class="cols"><div><h3>用日常来比喻</h3><p>铁轨两条轨道平行,但越远越靠近,最终在一点相交。</p></div><div><h3>在现场</h3><p>自动驾驶汽车与倒车辅助摄像头,会根据“已知大小的物体在画面中有多小”反过来推算距离。</p></div></div>
+  <div class="limit"><h3>这个方法的局限——这里只做了简化</h3><p>实际相机还要乘上镜头视角和画面尺寸。这里省略了这些常数,只保留“÷ 距离”。模糊系数 1.15、26 是为了好看而定的值,并非物理测量值。</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 用 Python 验证同样的数值</h2>
+  <p>下面的代码照搬了本章的计算。附有实际运行的输出和图。</p>
+  <details class="fold"><summary>从教案的 Python 代码来看(不懂也没关系) <span class="sub">python/ch06_perspective.py</span></summary><div class="in">
+    <table class="parts"><tr><th>代码一行</th><th>含义</th></tr><tr><td><code>return x / z</code></td><td>透视投影:横向距离 ÷ 前向距离</td></tr><tr><td><code>if z &lt;= 0: raise</code></td><td>位于眼睛后方的点不绘制</td></tr><tr><td><code>np.clip(1.15 - dist / 26, 0.18, 1.0)</code></td><td>模糊系数:另外设定的规则</td></tr></table>
+    <pre class="code"><code># 第6章 透视 —— 屏幕上的大小 = 实际大小 ÷ 距离，模糊感需单独计算
+# 运行：python ch06_perspective.py  →  ch06_perspective.png
+import numpy as np
+import matplotlib.pyplot as plt
+# 图表文字使用英文（这样在 Colab 等没有中文字体的环境也不会乱码）
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def project(x, z):
+    &quot;&quot;&quot;离眼睛 z 远、横向偏离 x 的点 → 屏幕上的位置（z 必须大于 0）&quot;&quot;&quot;
+    if z &lt;= 0:
+        raise ValueError(&quot;位于眼睛后方（z≤0）的点不绘制到屏幕上&quot;)
+    return x / z
+
+def haze(dist):
+    &quot;&quot;&quot;越远越淡：与透视分开设定的规则（与游乐场着色器的公式相同）&quot;&quot;&quot;
+    return np.clip(1.15 - dist / 26, 0.18, 1.0)
+
+for z in (2, 4, 8, 20):
+    print(f&quot;距离 {z:&gt;2} → 横向偏移 1 的点在屏幕上为 {project(1, z):.3f}，模糊系数 {haze(z):.2f}&quot;)
+
+d = np.linspace(1, 30, 300)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+a1.plot(d, 1 / d, color=&quot;#2f7fb8&quot;, lw=2); a1.set_title(&quot;Size: twice as far = half as big (perspective)&quot;)
+a1.set_xlabel(&quot;Distance&quot;); a1.grid(alpha=.3)
+a2.plot(d, haze(d), color=&quot;#e0952f&quot;, lw=2); a2.set_title(&quot;Brightness: fainter with distance (separate haze rule)&quot;)
+a2.set_xlabel(&quot;Distance&quot;); a2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch06_perspective.png&quot;)
+</code></pre>
+    <h3>运行后显示的输出</h3>
+    <div class="out">距离  2 → 横向 1 的点在画面上为 0.500,模糊系数 1.00
+距离  4 → 横向 1 的点在画面上为 0.250,模糊系数 1.00
+距离  8 → 横向 1 的点在画面上为 0.125,模糊系数 0.84
+距离 20 → 横向 1 的点在画面上为 0.050,模糊系数 0.38</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch06_perspective.ipynb">直接在 Colab 中运行(无需安装)→</a></p>
+  <figure class="result"><img src="img/py/ch06_perspective.webp" alt="远处的水母为何看起来小——透视投影 Python 运行结果图" loading="lazy"><figcaption class="kicker">python/ch06_perspective.py 运行结果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 想让 AI 写出这段代码，怎么办</h2>
+  <div class="prompt"><h3>生成代码的提示词</h3><button class="btn copy">复制提示词</button><pre>请用 Python(numpy、matplotlib)编写一段对比透视投影与按距离模糊的代码。
+- project(x, z) = x / z。若 z 不大于 0,则抛出“位于眼睛后方的点”的错误。
+- haze(距离) = 1.15 − 距离/26,截取到 0.18~1 之间。在注释中写明这是与透视投影无关的另外规则。
+- 对距离 2、4、8、20,输出 project(1, 距离) 与 haze(距离)。
+- 左图画距离 1~30 的 1/距离 曲线,右图画模糊系数曲线。</pre></div>
+  <div class="aicheck"><h3>AI 判断角——拿到 AI 写的代码，先看这里</h3><ol><li>当 z 为 0 或负数时直接相除,会把位于眼睛后方的物体翻转绘制,或得到无穷大的值。</li><li>若说“远处变模糊也是透视投影的缘故”,那是错误的。模糊是另外设定的规则(雾效)。</li><li>检查输出:距离 2 → 0.5、距离 4 → 0.25,确认距离翻倍时大小减半。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">以上列表是编写此类代码时常见的错误类型。要实际检验,请将 AI 生成的代码保存为 <code>ai.py</code>,并用 <a href="python/check_ai.py">check_ai.py</a> 与基准值比对:<code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 确认提问</h2>
+  <div class="quiz" data-right="맞아요. 1 ÷ 8 = 0.125입니다. 0.84는 거리 8의 흐림 계수예요." data-wrong="화면 위 자리는 옆 거리 ÷ 앞 거리예요. 1 ÷ 8을 계산해 보세요."><b>问题 1. 横向 1、前向 8 的点在画面上位于多少处?</b><div class="opts"><button class="opt" data-ok="0">8</button><button class="opt" data-ok="1">0.125</button><button class="opt" data-ok="0">0.84</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 20 ÷ 26 = 0.769, 1.15 − 0.769 = 0.38입니다." data-wrong="20 ÷ 26을 먼저 구한 뒤 1.15에서 빼 보세요."><b>问题 2. 距离 20 的水母的模糊系数是多少?(1.15 − 距离 ÷ 26)</b><div class="opts"><button class="opt" data-ok="0">0.05</button><button class="opt" data-ok="1">0.38</button><button class="opt" data-ok="0">0.77</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 작아지는 것은 원근 투영(÷ 거리), 흐려지는 것은 따로 정한 규칙이라 서로 따로 움직입니다." data-wrong="6장 실험에서 연무 상자를 끄고 크기와 밝기를 따로 보세요."><b>问题 3. 关掉雾效(远处变模糊)后,远处的水母会怎样呈现?</b><div class="opts"><button class="opt" data-ok="1">变小的程度不变,亮度也不会减弱</button><button class="opt" data-ok="0">大小也不变</button><button class="opt" data-ok="0">在画面上消失</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">打印用活动单(3 个问题 · 实验记录表 · AI 结果核对表 · 教师答案)→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>变小来自除法,变模糊则是另外设定的规则。下一章我们再加入最后的柔和光晕。</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>深入阅读——推荐一起看的文章</h2><ul><li><a href="https://adminmrobo.github.io/drawing_lab_15/">先画结构研究室 15 · 镜头角度篇</a> —— 同一场景随相机位置变化的不同呈现</li><li><a href="https://adminmrobo.github.io/ai_rendering/">AI 渲染研究室三部曲</a> —— 把三维场景变成画面的渲染</li></ul><p class="kicker">adminmrobo.github.io 上的其他实验室讲解。</p></section>
+
+<div class="pager"><a href="ch05.html"><small>← 上一章</small>第 5 章 触手</a><a class="next" href="ch07.html"><small>下一章 →</small>第 7 章 光晕</a></div>
+
+<section id="kg" aria-label="知识索引">
+  <h3>知识索引</h3>
+  <dl><dt>透视投影</dt><dd>用 x ÷ z 把三维的点映射到平面画面的规则</dd><dt>相似三角形</dt><dd>形状相同、大小不同的三角形。对应边的比例相等</dd><dt>雾效</dt><dd>为了让远处看起来模糊而另外设定的规则</dd></dl>
+  <p class="kicker">所有章节的概念与关系，可在<a href="index.html#export">首页的资料包</a>中获取。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch06", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "ch06", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:concept/spherical", "type": "Concept", "label": {"ko": "구면좌표(지구본 자)", "en": "Spherical coordinates"}, "page": "ch06", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "(r, θ, φ). 위도·경도의 뿌리."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/spherical", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6장 멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 · 해파리 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"해파리 수학 연구실 · creature_math_01_jellyfish","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"},{"@id":"lab:term/google-colab"},{"@id":"lab:concept/spherical"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:concept/spherical","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"구면좌표(지구본 자)","@language":"ko"},{"@value":"Spherical coordinates","@language":"en"}],"skos:definition":[{"@value":"(r, θ, φ). 위도·경도의 뿌리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第 6 章 远处的水母为何看起来小——透视投影 · 水母数学实验室", "number": "06", "series": "水母数学实验室 · creature_math_01_jellyfish", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:term/judgment", "lab:concept/token", "lab:term/google-colab", "lab:concept/spherical"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch06.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6장 멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "title_ko": "6장 멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 · 해파리 수학 연구실", "series_ko": "해파리 수학 연구실 · creature_math_01_jellyfish", "suggestedCitation_ko": "안상선 (2026). 6장 멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "language": ["zh"], "translationOf": "ch06.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文：安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>）· M-Robo 公司 CEO · 插图：GPT 图像 · 引擎 <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

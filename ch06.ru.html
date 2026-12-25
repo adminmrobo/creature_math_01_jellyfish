@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch06.html", "en": "ch06.en.html", "zh": "ch06.zh.html", "ja": "ch06.ja.html", "uz": "ch06.uz.html", "ru": "ch06.ru.html", "vi": "ch06.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_01_jellyfish_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гл. 6 Почему далёкие медузы кажутся маленькими — перспективная проекция · Лаборатория математики медуз</title>
+<meta name="author" content="Ан Сансун (генеральный директор M-Robo)">
+<meta name="description" content="Ставим 40 медуз на разной глубине — дальние выглядят меньше.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Глава 6. Почему далёкая медуза кажется маленькой — перспективная проекция">
+<meta property="og:description" content="Ставим 40 медуз на разной глубине — дальние выглядят меньше.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "멀리 있는 해파리는 왜 작아 보일까 — 원근 투영", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["원근 투영", "닮은 삼각형", "연무"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch06.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Гл. 6 Почему далёкие медузы кажутся маленькими — перспективная проекция · Лаборатория математики медуз">
+<meta name="dc.title" content="Гл. 6 Почему далёкие медузы кажутся маленькими — перспективная проекция · Лаборатория математики медуз">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория математики медуз · creature_math_01_jellyfish">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch06.html"><link rel="alternate" hreflang="en" href="ch06.en.html"><link rel="alternate" hreflang="zh-CN" href="ch06.zh.html"><link rel="alternate" hreflang="ja" href="ch06.ja.html"><link rel="alternate" hreflang="uz" href="ch06.uz.html"><link rel="alternate" hreflang="ru" href="ch06.ru.html"><link rel="alternate" hreflang="vi" href="ch06.vi.html"><link rel="alternate" hreflang="x-default" href="ch06.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Список глав"><a href="index.html">Главная</a><a href="ch01.html">1 Сферические координаты</a><a href="ch02.html">2 Свет на краю</a><a href="ch03.html">3 Пульсация</a><a href="ch04.html">4 Плавание</a><a href="ch05.html">5 Щупальца</a><a href="ch06.html" class=on>6 Перспектива</a><a href="ch07.html">7 Свечение</a><a href="ch08.html">8 Водоворот</a><a href="practice/">Практикум</a><a href="playground.html">Площадка</a></nav>
+<div class="kicker">Лаборатория математики медуз · гл. 6</div>
+<h1>Почему далёкие медузы кажутся маленькими — перспективная проекция</h1>
+<figure class="hero"><img src="img/scene_04_swarm_play.webp" alt="Роботы-медузы в аквариуме размером со стену. Ближние большие и яркие, дальние маленькие и тусклые." width="1200" height="675"><figcaption>Роботы-медузы в аквариуме размером со стену. Ближние большие и яркие, дальние маленькие и тусклые.</figcaption></figure>
+
+<div class="three">
+  <h3>Если вы здесь впервые — эта глава в трёх строках</h3>
+  <ol><li><b>Что делаем:</b> расставляем 40 медуз по глубине так, чтобы дальние выглядели меньше.</li><li><b>Зачем это нужно:</b> без правила переноса точек 3D-пространства на плоский экран теряется ощущение расстояния.</li><li><b>На производстве:</b> оценка расстояния в фотографии, архитектурных перспективных чертежах и камерах беспилотных автомобилей основана на том же принципе.</li></ol>
+  <p class="note">Знать код и формулы не обязательно. Код на Python — в раскрывающемся блоке внизу.</p>
+  <div class="map" aria-label="Общая карта"><span class="">1 Сферические координаты</span><i>→</i><span class="">2 Свет на краю</span><i>→</i><span class="">3 Пульсация</span><i>→</i><span class="">4 Плавание</span><i>→</i><span class="">5 Щупальца</span><i>→</i><span class="on">6 Перспектива</span><i>→</i><span class="">7 Свечение</span><i>→</i><span class="">8 Водоворот</span></div>
+</div>
+<nav class="jump" aria-label="Быстрые переходы внутри главы"><a href="#situation">① Ситуация</a><a href="#why">② Почему</a><a href="#diagram">③ Схема</a><a href="#experiment">④ Опыт</a><a href="#meaning">⑤ Смысл</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Промпт</a><a href="#quiz">⑧ Вопросы</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Ситуация — вопрос дня</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Доктор" width="64" height="64"><div class="b"><span class="who">Доктор</span>Моа, если одинаковую медузу отодвинуть вдвое дальше, насколько она будет выглядеть меньше на экране?</div></div><div class="say "><img src="img/cast/moa.webp" alt="Моа" width="64" height="64"><div class="b"><span class="who">Моа</span>Наполовину…? Точно не уверена.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="Доктор" width="64" height="64"><div class="b"><span class="who">Доктор</span>Ровно наполовину. Сегодня мы разберёмся почему на примере одного деления.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Почему используем этот метод</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Почему используем этот метод</h3>
+      <p><b>Ситуация</b> — 40 медуз находятся в 3D-пространстве, а экран плоский. Нужно правило, как перенести глубину на экран.</p>
+      <p><b>Ограничение прежнего метода</b> — если игнорировать глубину и брать только x и y, ближнее и дальнее перестают различаться, и все медузы выглядят сплющенными на одном уровне.</p>
+      <p><b>Решение</b> — положение на экране = боковое расстояние ÷ расстояние вперёд. Чем дальше, тем больше делитель и тем меньше картинка. Размытие задаём отдельно от расстояния.</p>
+      <div class="easy"><b>Проще говоря:</b> если рисуете далёкую гору через оконное стекло, даже большая гора выйдет размером с ноготь.</div>
+    </div>
+    <div class="box math">
+      <h3>Ассистент, который не любит формулы, спрашивает за вас</h3>
+      <div class="qa"><img src="img/cast/moa.webp" alt="Моа"><div><b>Моа</b> Неужели одно лишь x ÷ z дает всю перспективу?</div></div>
+      <p class="school">Если смотреть школьной математикой: отношение подобных треугольников, обратная пропорциональность y = 1/x</p>
+      <div class="formula">Положение на экране = x ÷ z,   коэффициент размытия = 1,15 − расстояние ÷ 26 (в пределах 0,18 ~ 1)</div>
+      <table class="parts"><tr><th>Фрагмент</th><th>Как читать и что значит</th></tr><tr><td><b>x</b></td><td>боковое расстояние от глаза</td></tr><tr><td><b>z</b></td><td>расстояние вперёд от глаза (должно быть больше 0)</td></tr><tr><td><b>÷ z</b></td><td>чем дальше, тем меньше = обратная пропорция</td></tr><tr><td><b>Коэффициент размытия</b></td><td>правило, заданное отдельно от перспективы. Чем дальше, тем размытее</td></tr></table>
+      <h3 style="margin-top:12px">Попробуем на числах</h3>
+      <ul class="calc"><li>боковое 1, вперёд 2 → 1 ÷ 2 = <b>0,5</b></li><li>боковое 1, вперёд 4 → 1 ÷ 4 = <b>0,25</b> (расстояние вдвое → размер вдвое меньше)</li><li>Коэффициент размытия при расстоянии 20 = 1,15 − 20 ÷ 26 = 1,15 − 0,769 = <b>0,38</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.webp" alt="Моа"><div><b>Моа</b> Уменьшение — это деление, а размытие — отдельно заданное правило. Наверное, нельзя путать одно с другим.</div></div>
+    </div>
+  </div>
+  <p class="relax">Здесь можно остановиться. Эти расчёты совпадают с величинами в панели опыта и в коде Python ниже.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Смотрим на схеме</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 260" role="img" aria-label="Два луча из глаза проходят через экран и попадают на близкую и далёкую медузы. Одинаковые по размеру, но дальняя на экране выглядит вдвое меньше.">
+<rect width="860" height="260" fill="#fff"/>
+<circle cx="50" cy="130" r="8" fill="#1b2430"/><text x="34" y="160" font-size="13" fill="#5b6878">глаз</text>
+<line x1="150" y1="20" x2="150" y2="240" stroke="#2e9d6a" stroke-width="3"/><text x="132" y="16" font-size="12" fill="#2e9d6a">экран</text>
+<line x1="50" y1="130" x2="350" y2="70" stroke="#9bb7cc"/><line x1="50" y1="130" x2="350" y2="190" stroke="#9bb7cc"/>
+<line x1="350" y1="70" x2="350" y2="190" stroke="#2f7fb8" stroke-width="5"/><text x="330" y="212" font-size="12" fill="#2f7fb8">расстояние 2</text>
+<line x1="50" y1="130" x2="650" y2="70" stroke="#e2577f" stroke-opacity=".5"/><line x1="50" y1="130" x2="650" y2="190" stroke="#e2577f" stroke-opacity=".5"/>
+<line x1="650" y1="70" x2="650" y2="190" stroke="#2f7fb8" stroke-width="5" opacity=".45"/><text x="630" y="212" font-size="12" fill="#2f7fb8">расстояние 4</text>
+<line x1="156" y1="110" x2="156" y2="150" stroke="#2f7fb8" stroke-width="5"/>
+<line x1="164" y1="120" x2="164" y2="140" stroke="#e2577f" stroke-width="5"/>
+<text x="176" y="112" font-size="12" fill="#1b2430">на экране: 0,5</text><text x="176" y="148" font-size="12" fill="#e2577f">на экране: 0,25</text>
+<text x="420" y="250" font-size="12" fill="#5b6878">Одинаковый размер, но при вдвое большем расстоянии размер на экране вдвое меньше</text>
+</svg><figcaption>Подобные треугольники: размер на экране ÷ расстояние до экрана = реальный размер ÷ расстояние до медузы.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Двигаем сами</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Доктор" width="64" height="64"><div class="b"><span class="who">Доктор</span>Значит, и то, что далёкие медузы размыты, тоже из-за x ÷ z?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="АбаБот" width="64" height="64"><div class="b"><span class="who">АбаБот</span>Да! Раз деление уменьшает, то и размытие от того же!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="Дрозофила" width="64" height="64"><div class="b"><span class="who">Исследователь-дрозофила</span>Правда? Выключи «дымку». Уменьшаться-то будут, но яркость останется той же.</div></div><div class="say "><img src="img/cast/moa.webp" alt="Моа" width="64" height="64"><div class="b"><span class="who">Моа</span>Выключила — уменьшаются, но яркость та же. Размытие оказалось отдельным правилом.</div></div></div>
+  <div id="anim" data-hint="멈춘 뒤 슬라이더로 거리를 직접 바꿔 보세요." data-alt="멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=40">Поменять эти значения на 3D-площадке →</a>
+  <details class="fold"><summary>Посмотреть снова в коротком видео на 15 секунд <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Короткое видео 6 главы 15 секунд: вопрос, экран опыта и три числовых подписи"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Что значат эти числа</h2>
+  <div class="cols"><div><h3>В быту</h3><p>Два рельса железной дороги параллельны, но вдали сближаются и кажутся сходящимися в одной точке.</p></div><div><h3>На производстве</h3><p>Камеры помощи при парковке и беспилотные автомобили оценивают расстояние наоборот: по тому, насколько мал предмет известного размера на экране.</p></div></div>
+  <div class="limit"><h3>Предел этого метода — здесь мы упростили</h3><p>В реальных камерах также учитывают угол обзора объектива и размер матрицы. Здесь эти константы убраны и оставлено только «÷ расстояние». Коэффициенты 1,15 и 26 выбраны для наглядности и не являются физическими измерениями.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Проверяем те же значения в Python</h2>
+  <p>Код ниже повторяет расчёт этой главы. Вывод и рисунок получены при реальном запуске.</p>
+  <details class="fold"><summary>Если посмотреть на код на Python из учебника (знать не обязательно) <span class="sub">python/ch06_perspective.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Строка кода</th><th>Смысл</th></tr><tr><td><code>return x / z</code></td><td>Перспективная проекция: боковое расстояние ÷ расстояние вперёд</td></tr><tr><td><code>if z &lt;= 0: raise</code></td><td>точки за глазом не рисуются</td></tr><tr><td><code>np.clip(1.15 - dist / 26, 0.18, 1.0)</code></td><td>коэффициент размытия: отдельно заданное правило</td></tr></table>
+    <pre class="code"><code># Глава 6. Перспектива — размер на экране = реальный размер ÷ расстояние; размытие считается отдельно
+# Запуск: python ch06_perspective.py  →  ch06_perspective.png
+import numpy as np
+import matplotlib.pyplot as plt
+# Надписи на графике — по-английски (чтобы не ломались там, где нет русского шрифта, например в Colab)
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def project(x, z):
+    &quot;&quot;&quot;Точка на расстоянии z от глаза и на x вбок → её место на экране (z должен быть больше 0)&quot;&quot;&quot;
+    if z &lt;= 0:
+        raise ValueError(&quot;Точку за глазом (z≤0) на экране не рисуем&quot;)
+    return x / z
+
+def haze(dist):
+    &quot;&quot;&quot;Чем дальше, тем бледнее: правило отдельно от перспективы (то же, что в шейдере игровой площадки)&quot;&quot;&quot;
+    return np.clip(1.15 - dist / 26, 0.18, 1.0)
+
+for z in (2, 4, 8, 20):
+    print(f&quot;Расстояние {z:&gt;2} → точка на 1 вбок окажется на экране на {project(1, z):.3f}, коэффициент размытия {haze(z):.2f}&quot;)
+
+d = np.linspace(1, 30, 300)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+a1.plot(d, 1 / d, color=&quot;#2f7fb8&quot;, lw=2); a1.set_title(&quot;Size: twice as far = half as big (perspective)&quot;)
+a1.set_xlabel(&quot;Distance&quot;); a1.grid(alpha=.3)
+a2.plot(d, haze(d), color=&quot;#e0952f&quot;, lw=2); a2.set_title(&quot;Brightness: fainter with distance (separate haze rule)&quot;)
+a2.set_xlabel(&quot;Distance&quot;); a2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch06_perspective.png&quot;)
+</code></pre>
+    <h3>Вывод при запуске</h3>
+    <div class="out">расстояние  2 → точка, сбоку на 1, на экране 0,500, коэффициент размытия 1,00
+расстояние  4 → точка, сбоку на 1, на экране 0,250, коэффициент размытия 1,00
+расстояние  8 → точка, сбоку на 1, на экране 0,125, коэффициент размытия 0,84
+расстояние 20 → точка, сбоку на 1, на экране 0,050, коэффициент размытия 0,38</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch06_perspective.ipynb">Запустить сразу в Colab (без установки) →</a></p>
+  <figure class="result"><img src="img/py/ch06_perspective.webp" alt="Почему далёкие медузы кажутся маленькими — график результата выполнения Python-кода о перспективной проекции" loading="lazy"><figcaption class="kicker">Результат выполнения python/ch06_perspective.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Если хотите, чтобы ИИ написал этот код</h2>
+  <div class="prompt"><h3>Промпт для написания кода</h3><button class="btn copy">Скопировать промпт</button><pre>Напиши код на Python (numpy, matplotlib), сравнивающий перспективную проекцию и размытие по расстоянию.
+- project(x, z) = x / z. Если z ≤ 0, выдай ошибку «точка за глазом».
+- haze(расстояние) = 1,15 − расстояние/26, ограниченное диапазоном 0,18~1. В комментарии укажи, что это правило независимо от перспективной проекции.
+- Для расстояний 2, 4, 8, 20 выведи project(1, расстояние) и haze(расстояние).
+- Слева нарисуй кривую 1/расстояние для расстояний 1~30, справа — кривую коэффициента размытия.</pre></div>
+  <div class="aicheck"><h3>Раздел проверки ИИ — сначала проверьте это в коде, который выдал ИИ</h3><ol><li>Код, который просто делит на z, при z = 0 или отрицательном z будет рисовать объект за глазом перевёрнутым или выдаст бесконечность.</li><li>Нельзя объяснять, что «далёкое размывается из-за перспективной проекции». Размытие — отдельно заданное правило (дымка).</li><li>Проверь в выводе, что при расстоянии 2 → 0,5 и 4 → 0,25, то есть при вдвое большем расстоянии размер ровно вдвое меньше.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Список выше — типичные ошибки, которые возникают при написании такого кода. Чтобы проверить на деле, сохраните код, созданный ИИ, как <code>ai.py</code> и сравните с эталонными значениями через <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Контрольные вопросы</h2>
+  <div class="quiz" data-right="맞아요. 1 ÷ 8 = 0.125입니다. 0.84는 거리 8의 흐림 계수예요." data-wrong="화면 위 자리는 옆 거리 ÷ 앞 거리예요. 1 ÷ 8을 계산해 보세요."><b>Вопрос 1. Точка сбоку на 1 и вперёд на 8 — где она окажется на экране?</b><div class="opts"><button class="opt" data-ok="0">8</button><button class="opt" data-ok="1">0.125</button><button class="opt" data-ok="0">0.84</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 20 ÷ 26 = 0.769, 1.15 − 0.769 = 0.38입니다." data-wrong="20 ÷ 26을 먼저 구한 뒤 1.15에서 빼 보세요."><b>Вопрос 2. Коэффициент размытия медузы на расстоянии 20? (1,15 − расстояние ÷ 26)</b><div class="opts"><button class="opt" data-ok="0">0.05</button><button class="opt" data-ok="1">0.38</button><button class="opt" data-ok="0">0.77</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 작아지는 것은 원근 투영(÷ 거리), 흐려지는 것은 따로 정한 규칙이라 서로 따로 움직입니다." data-wrong="6장 실험에서 연무 상자를 끄고 크기와 밝기를 따로 보세요."><b>Вопрос 3. Если выключить дымку (размытие по расстоянию), как будут выглядеть далёкие медузы?</b><div class="opts"><button class="opt" data-ok="1">уменьшаются, но яркость не падает</button><button class="opt" data-ok="0">размер тоже не меняется</button><button class="opt" data-ok="0">исчезают с экрана</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">Рабочий лист для печати (3 вопроса · таблица опытов · таблица проверки результатов ИИ · ответы для учителя) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Доктор" width="64" height="64"><div class="b"><span class="who">Доктор</span>Уменьшение — это деление, а размытие — отдельно заданное правило. В следующей главе добавим мягкое свечение.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>Для углубления — полезные тексты</h2><ul><li><a href="https://adminmrobo.github.io/drawing_lab_15/">Лаборатория «Сначала рисуем структуру» 15 · выпуск о ракурсах камеры</a> — одна и та же сцена выглядит по-разному в зависимости от положения камеры</li><li><a href="https://adminmrobo.github.io/ai_rendering/">Трилогия лаборатории AI-рендеринга</a> — рендеринг, превращающий 3D-сцену в картинку на экране</li></ul><p class="kicker">Другие разборы лабораторий на adminmrobo.github.io.</p></section>
+
+<div class="pager"><a href="ch05.html"><small>← предыдущая глава</small>Гл. 5 Щупальца</a><a class="next" href="ch07.html"><small>следующая глава →</small>Гл. 7 Свечение</a></div>
+
+<section id="kg" aria-label="Указатель знаний">
+  <h3>Указатель знаний</h3>
+  <dl><dt>Перспективная проекция</dt><dd>правило переноса 3D-точки на плоский экран по x ÷ z</dd><dt>подобные треугольники</dt><dd>треугольники одной формы, но разного размера. Отношения соответствующих сторон равны</dd><dt>дымка</dt><dd>правило, заданное отдельно, чтобы дальнее выглядело размытым</dd></dl>
+  <p class="kicker">Понятия и связи всех глав можно получить в <a href="index.html#export">наборе на начальной странице</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch06", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "ch06", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:concept/spherical", "type": "Concept", "label": {"ko": "구면좌표(지구본 자)", "en": "Spherical coordinates"}, "page": "ch06", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "(r, θ, φ). 위도·경도의 뿌리."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/spherical", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6장 멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 · 해파리 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"해파리 수학 연구실 · creature_math_01_jellyfish","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"},{"@id":"lab:term/google-colab"},{"@id":"lab:concept/spherical"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:concept/spherical","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"구면좌표(지구본 자)","@language":"ko"},{"@value":"Spherical coordinates","@language":"en"}],"skos:definition":[{"@value":"(r, θ, φ). 위도·경도의 뿌리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Гл. 6 Почему далёкие медузы кажутся маленькими — перспективная проекция · Лаборатория математики медуз", "number": "06", "series": "Лаборатория математики медуз · creature_math_01_jellyfish", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:term/judgment", "lab:concept/token", "lab:term/google-colab", "lab:concept/spherical"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch06.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6장 멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "title_ko": "6장 멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 · 해파리 수학 연구실", "series_ko": "해파리 수학 연구실 · creature_math_01_jellyfish", "suggestedCitation_ko": "안상선 (2026). 6장 멀리 있는 해파리는 왜 작아 보일까 — 원근 투영 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "language": ["ru"], "translationOf": "ch06.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Текст · Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о себе</a>) · генеральный директор M-Robo · иллюстрации: GPT Image · движок <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

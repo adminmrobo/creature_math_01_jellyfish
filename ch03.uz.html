@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch03.html", "en": "ch03.en.html", "zh": "ch03.zh.html", "ja": "ch03.ja.html", "uz": "ch03.uz.html", "ru": "ch03.ru.html", "vi": "ch03.vi.html"}, "cur": "uz", "auto": true, "key": "creature_math_01_jellyfish_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-bob 1,5 soniyada qayta uriladigan yurak — qoldiqli amal va darajali susayish · Medusa matematika laboratoriyasi</title>
+<meta name="author" content="Ahn Sangsun (M-Robo kompaniyasi rahbari)">
+<meta name="description" content="Medusa har 1.5 soniyada tanasini qisib-yozish harakatini hosil qiladi.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3-bob Har 1,5 soniyada qayta uradigan yurak — qoldiqli bo'lish va eksponensial so'nish">
+<meta property="og:description" content="Medusa har 1.5 soniyada tanasini qisib-yozish harakatini hosil qiladi.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["나머지 연산", "주기 함수", "지수 감쇠"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch03.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="3-bob 1,5 soniyada qayta uriladigan yurak — qoldiqli amal va darajali susayish · Medusa matematika laboratoriyasi">
+<meta name="dc.title" content="3-bob 1,5 soniyada qayta uriladigan yurak — qoldiqli amal va darajali susayish · Medusa matematika laboratoriyasi">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Medusa matematika laboratoriyasi · creature_math_01_jellyfish">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch03.html"><link rel="alternate" hreflang="en" href="ch03.en.html"><link rel="alternate" hreflang="zh-CN" href="ch03.zh.html"><link rel="alternate" hreflang="ja" href="ch03.ja.html"><link rel="alternate" hreflang="uz" href="ch03.uz.html"><link rel="alternate" hreflang="ru" href="ch03.ru.html"><link rel="alternate" hreflang="vi" href="ch03.vi.html"><link rel="alternate" hreflang="x-default" href="ch03.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Boblar roʻyxati"><a href="index.html">Bosh sahifa</a><a href="ch01.html">1 Sferik koordinatalar</a><a href="ch02.html">2 Chekka yorugʻlik</a><a href="ch03.html" class=on>3 Puls</a><a href="ch04.html">4 Suzish</a><a href="ch05.html">5 Tentaklar</a><a href="ch06.html">6 Perspektiv</a><a href="ch07.html">7 Yorugʻlik tarqalishi</a><a href="ch08.html">8 Girdob</a><a href="practice/">Yakuniy bob mashqlari</a><a href="playground.html">Oʻyin maydoni</a></nav>
+<div class="kicker">Medusa matematika laboratoriyasi · 3-bob</div>
+<h1>1,5 soniyada qayta uriladigan yurak — qoldiqli amal va darajali susayish</h1>
+<figure class="hero"><img src="img/scene_01_haru_pulse.webp" alt="Haru katta sferani burganda Medusa-bot tanasini qisib, yuqoriga sakrab chiqadi." width="1200" height="675"><figcaption>Haru katta sferani burganda Medusa-bot tanasini qisib, yuqoriga sakrab chiqadi.</figcaption></figure>
+
+<div class="three">
+  <h3>Birinchi marta kelganlar uchun — bu bobni 3 qatorda</h3>
+  <ol><li><b>Nima haqida:</b> Medusa har 1,5 soniyada tanasini qisib, keyin yozib harakat qiladi.</li><li><b>Nega muhim:</b> Vaqt doimiy oqadi, puls esa takrorlanishi kerak. Shuning uchun vaqtni “bir davr ichidagi necha soniya” ga aylantiradigan usul kerak.</li><li><b>Amaliyotda:</b> Svetofor davri, zavoddagi uskunalarning takroriy ishi, yurak urishini oʻlchaydigan ilovalar bir xil gʻoyadan foydalanadi.</li></ol>
+  <p class="note">Kod va formulalarni bilish shart emas. Python kodi pastdagi yigʻiladigan qutida.</p>
+  <div class="map" aria-label="Umumiy xarita"><span class="">1 Sferik koordinatalar</span><i>→</i><span class="">2 Chekka yorugʻlik</span><i>→</i><span class="on">3 Puls</span><i>→</i><span class="">4 Suzish</span><i>→</i><span class="">5 Tentaklar</span><i>→</i><span class="">6 Perspektiv</span><i>→</i><span class="">7 Yorugʻlik tarqalishi</span><i>→</i><span class="">8 Girdob</span></div>
+</div>
+<nav class="jump" aria-label="Bu bob ichida tezkor havolalar"><a href="#situation">① Vaziyat</a><a href="#why">② Nega</a><a href="#diagram">③ Chizma</a><a href="#experiment">④ Tajriba</a><a href="#meaning">⑤ Maʼnosi</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ So‘rov</a><a href="#quiz">⑧ Savol</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Vaziyat — bugungi savol</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="64" height="64"><div class="b"><span class="who">Doktor</span>Haru, agar hozir 4,7 soniya boʻlsa, medusa puls davrining qaysi qismida boʻladi?</div></div><div class="say "><img src="img/cast/haru.webp" alt="Haru" width="64" height="64"><div class="b"><span class="who">Haru</span>Hm… 1,5 soniyadan uch marta oʻtdi va 0,2 soniya qoldi, demak yangi puls endi boshlangan boʻladi!</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="64" height="64"><div class="b"><span class="who">Doktor</span>Hozir qilgan hisobimizga nom beraylik. Bu qoldiqli amal.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Nega bu usuldan foydalanamiz</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Nega bu usuldan foydalanamiz</h3>
+      <p><b>Muammo</b> — Vaqt 0, 1, 2, … 100 soniya tarzida cheksiz oʻsadi. Puls esa har 1,5 soniyada bir xil shaklda takrorlanishi kerak.</p>
+      <p><b>Oldingi usulning chegarasi</b> — Puls shaklini 1 soniyalik, 2 soniyalik … har bir vaqt uchun alohida yozib boʻlmaydi.</p>
+      <p><b>Yechim</b> — Vaqtni 1,5 ga boʻlgandagi qoldiq u (0 ~ 1,5) ni olamiz. Agar u 0,18 dan kichik boʻlsa tez qisamiz, keyin esa sekin yozamiz.</p>
+      <div class="easy"><b>Oddiy qilib aytganda</b> — Soat strelkasi qanchalik aylansa ham, 12 ta raqam yozilgan doira ichida aylanadi.</div>
+    </div>
+    <div class="box math">
+      <h3>Matematik formulalardan qoʻrqadigan yordamchi savol beradi</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="Haru"><div><b>Haru</b> mod, exp chiqdi. Bular nima?</div></div>
+      <p class="school">Maktab matematikasi bilan: boʻlishdan qolgan qoldiq, koʻrsatkichli funksiya e^x</p>
+      <div class="formula">① Necha soniya oʻtganini topamiz: u = t mod 1.5<br>② Qisilayotgan payt (u &lt; 0.18): puls = sin(90° × u ÷ 0.18)<br>③ Yozilayotgan payt: puls = (e^(−(u−0.18)/0.6) − oxirgi qiymat) ÷ (1 − oxirgi qiymat),   oxirgi qiymat = e^(−1.32/0.6) = 0.111</div>
+      <table class="parts"><tr><th>Formula</th><th>Oʻqilishi va maʼnosi</th></tr><tr><td><b>t mod 1.5</b></td><td>t ni 1,5 ga boʻlgandagi qoldiq (mod deb oʻqiladi)</td></tr><tr><td><b>e^(−x)</b></td><td>Darajali susayish. x oshgani sari 0 ga yaqinlashadi. Qolgan miqdor har safar bir xil foizga kamayadigan shakl</td></tr><tr><td><b>0.6</b></td><td>Yozilish sekinligi. Katta boʻlsa, sekin yoziladi</td></tr><tr><td><b>− e^(−1.32/0.6)</b></td><td>Oxirgi tuzatish. Davr oxirida aniq 0 boʻlishi uchun ayiriladigan qiymat</td></tr></table>
+      <h3 style="margin-top:12px">Sonlar bilan bir marta sinab koʻring</h3>
+      <ul class="calc"><li>t = 2,0 soniya → 2,0 ÷ 1,5 = 1 qoldiq <b>0,5</b></li><li>0,5 ≥ 0,18 boʻlgani uchun yozilmoqda: e^(−0,32/0,6) = e^(−0,533) = 0,587</li><li>Oxirgi tuzatish qiymati e^(−2,2) = 0,111 → (0,587 − 0,111) ÷ (1 − 0,111) = <b>0,535</b></li><li>t = 0,1 soniya → 0,1 < 0.18이므로 sin(90° × 0.1 ÷ 0.18) = sin 50° = <b>0.766</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="Haru"><div><b>Haru</b> Vaqt qanchalik katta boʻlsa ham qoldiq doim 0~1,5 oraligʻida, demak bir xil shakl takrorlanar ekan.</div></div>
+    </div>
+  </div>
+  <p class="relax">Shu yerda toʻxtasangiz ham boʻladi. Yuqoridagi hisob pastdagi tajriba paneli va Python kodida xuddi shu qiymatlar bilan chiqadi.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Chizmada koʻrish</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 260" role="img" aria-label="Chapda 1,5 soniyalik soat ciferblatiga 4,7 soniya qoʻyilganda, strelka 0,2 soniya oʻrniga kelishi tasvirlangan; oʻngda tez koʻtarilib, sekin tushadigan puls egri chizigʻi">
+<rect width="860" height="260" fill="#fff"/>
+<circle cx="150" cy="125" r="85" fill="none" stroke="#c9d3dd" stroke-width="2"/>
+<path d="M150 40 A85 85 0 0 1 206 61" fill="none" stroke="#e0952f" stroke-width="10"/>
+<line x1="150" y1="125" x2="200" y2="57" stroke="#e2577f" stroke-width="3"/>
+<text x="140" y="30" font-size="13" fill="#5b6878">0</text>
+<text x="215" y="58" font-size="13" fill="#e0952f">0.18</text>
+<text x="70" y="240" font-size="13" fill="#5b6878">4,7 soniya → uch marta aylanib, 0,2 soniya oʻrni</text>
+<line x1="330" y1="200" x2="830" y2="200" stroke="#c9d3dd"/>
+<rect x="340" y="50" width="30" height="150" fill="#e0952f" opacity=".18"/>
+<rect x="590" y="50" width="30" height="150" fill="#e0952f" opacity=".18"/>
+<path d="M340 200 Q352 60 370 55 C420 120 500 190 590 200 Q602 60 620 55 C670 120 750 190 830 200" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<text x="345" y="44" font-size="12" fill="#e0952f">0,18 soniya qisilish</text>
+<text x="430" y="105" font-size="12" fill="#5b6878">1,32 soniya davomida sekin yozilish</text>
+<text x="340" y="225" font-size="12" fill="#5b6878">0</text><text x="580" y="225" font-size="12" fill="#5b6878">1,5 soniya</text><text x="815" y="225" font-size="12" fill="#5b6878">3 soniya</text>
+</svg><figcaption>Vaqtni 1,5 soniyalik ciferblatga qoʻysak, istalgan vaqtda “bitta puls ichidagi necha soniya” chiqadi.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Oʻzingiz harakatlantirib koʻring</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="64" height="64"><div class="b"><span class="who">Doktor</span>Agar bu kodni AIga yozdirsangiz, “oxirgi tuzatish”ni tez-tez unutadi. Uni olib tashlasak nima oʻzgaradi?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="AbaBot" width="64" height="64"><div class="b"><span class="who">AbaBot</span>0,111 kichik son-ku, farqi sezilmaydi!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="Pashsha" width="64" height="64"><div class="b"><span class="who">Pashsha tadqiqotchisi</span>Kichik son har 1,5 soniyada birdan uzilsa-chi? Pastdagi “oxirgi tuzatishni ayirish”ni yoqib koʻr.</div></div><div class="say "><img src="img/cast/haru.webp" alt="Haru" width="64" height="64"><div class="b"><span class="who">Haru</span>Davr oxirida 0,11 dan birdan 0 ga tushib ketyapti. Medusa xoʻrsinib qolgandek boʻlyapti.</div></div></div>
+  <div id="anim" data-hint="세 슬라이더로 주기를 바꾸면 그래프와 종 단면이 같이 바뀝니다." data-alt="1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?period=1.5">Bu qiymatni 3D oʻyin maydonida oʻzgartirib koʻring →</a>
+  <details class="fold"><summary>15 soniyalik shorts bilan qayta koʻrish <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="3-bob 15 soniyalik shorts: savol, tajriba ekrani, raqamli subtitrlar — uchta qism"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Bu raqamlar nimani anglatadi</h2>
+  <div class="cols"><div><h3>Kundalik hayotda</h3><p>Avtobus jadvali 15 daqiqa boʻlsa, “hozir qaysi vaqt boʻlishidan qatʼi nazar” 15 ga boʻlgandagi qoldiq bilan keyingi avtobusgacha qancha vaqt qolganini bilish mumkin.</p></div><div><h3>Amaliyotda</h3><p>Zavod uskunalari bir xil harakatni belgilangan davrlarda takrorlaydi. Ishlab chiqarish boshqaruvi ekrani “hozirgi davrning necha soniyasi” ni qoldiq orqali hisoblab koʻrsatadi.</p></div></div>
+  <div class="limit"><h3>Bu usulning chegarasi — bu yerda soddalashtirildi</h3><p>Haqiqiy medusa pulsi har safar biroz farq qiladi va ovqat yoki suv harorati bilan tezlashib yoki sekinlashishi mumkin. Bu yerda esa bir xil puls takrorlanadi deb soddalashtirildi.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Python bilan xuddi shu qiymatlarni tekshirish</h2>
+  <p>Quyidagi kod shu bobdagi hisobni aynan koʻchirgan. Haqiqatda bajarilgan chiqish va rasm birga berilgan.</p>
+  <details class="fold"><summary>Darsdagi Python kodi boʻyicha (bilmasangiz ham boʻladi) <span class="sub">python/ch03_pulse.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Kod qatori</th><th>Maʼnosi</th></tr><tr><td><code>t % PERIOD</code></td><td>Pythonda qoldiqni topish belgisi %</td></tr><tr><td><code>np.exp(-x)</code></td><td>Darajali susayish e^(−x)</td></tr><tr><td><code>- end) / (1 - end)</code></td><td>Oxirgi tuzatish: davr oxirida aniq 0 boʻlishi uchun</td></tr></table>
+    <pre class="code"><code># 3-bob Puls — qoldiqli amal bilan yasalgan 1,5 soniyalik davr funksiyasi
+# Ishga tushirish: python ch03_pulse.py  →  ch03_pulse.png
+import numpy as np
+import matplotlib.pyplot as plt
+# Grafik yozuvlari inglizcha qoldirilgan (Colab va boshqa muhitlarda koreys shriftlari yoʻq boʻlsa ham buzilmasin)
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+PERIOD, FAST, SLOW = 1.5, 0.18, 0.6
+
+def pulse(t):
+    u = t % PERIOD                                     # Har doim 0 ~ 1,5 oraligʻiga qaytadi
+    if u &lt; FAST:                                       # 0,18 soniya davomida 0 → 1 tez qisiladi
+        return np.sin(0.5 * np.pi * u / FAST)
+    end = np.exp(-(PERIOD - FAST) / SLOW)             # Davr oxiri qiymati (uni ayirish kerak, davr oxirida aniq 0 boʻlishi uchun)
+    return (np.exp(-(u - FAST) / SLOW) - end) / (1 - end)
+
+for t in (0.1, 0.18, 2.0, 4.7, 1.49):
+    print(f&quot;t={t:4.2f}s → qoldiq u={t % PERIOD:.2f} → puls {pulse(t):.3f}&quot;)
+
+ts = np.linspace(0, 4.5, 900)
+fig, ax = plt.subplots(figsize=(9, 3.8), dpi=110)
+for k in range(3):
+    ax.axvspan(k * PERIOD, k * PERIOD + FAST, color=&quot;#e0952f&quot;, alpha=.18)
+ax.plot(ts, [pulse(t) for t in ts], color=&quot;#2f7fb8&quot;, lw=2.2)
+ax.scatter([2.0], [pulse(2.0)], color=&quot;#e2577f&quot;, zorder=3); ax.annotate(&quot;t = 2.0 s → remainder 0.5 → 0.535&quot;, (2.0, pulse(2.0)), (2.3, .8), arrowprops=dict(arrowstyle=&quot;-&gt;&quot;))
+ax.set_xlabel(&quot;Time (s)&quot;); ax.set_ylabel(&quot;Contraction (0 = open, 1 = fully squeezed)&quot;); ax.grid(alpha=.3)
+ax.set_title(&quot;Orange = fast squeeze (0.18 s), then slow relaxation (1.32 s)&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch03_pulse.png&quot;)
+</code></pre>
+    <h3>Ishga tushirganda chiqadigan natija</h3>
+    <div class="out">t=0,10 s → qoldiq u=0,10 → puls 0,766
+t=0,18 s → qoldiq u=0,18 → puls 1,000
+t=2,00 s → qoldiq u=0,50 → puls 0,535
+t=4,70 s → qoldiq u=0,20 → puls 0,963
+t=1,49 s → qoldiq u=1,49 → puls 0,002</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch03_pulse.ipynb">Colab’da darhol ishga tushirish (oʻrnatishsiz) →</a></p>
+  <figure class="result"><img src="img/py/ch03_pulse.webp" alt="1,5 soniyada qayta uriladigan yurak — qoldiqli amal va darajali susayish. Python natijasi: grafik" loading="lazy"><figcaption class="kicker">python/ch03_pulse.py ishga tushirish natijasi</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Bu kodni AI ga yozdirish uchun</h2>
+  <div class="prompt"><h3>Kod yaratuvchi soʻrov</h3><button class="btn copy">Soʻrovni nusxalash</button><pre>Python (numpy, matplotlib) bilan medusa puls funksiyasi pulse(t) ni yasab, grafikda chizing.
+- Davr 1,5 soniya, qisilish vaqti 0,18 soniya, sekin yozilish koeffitsienti 0,6.
+- u = t ning 1,5 ga boʻlgandagi qoldigʻi.
+- u &lt; 0,18 boʻlsa, sin(π/2 × u/0,18) bilan 0 dan 1 gacha tez koʻtariladi.
+- Aks holda e^(−(u−0,18)/0,6) bilan sekin pasayadi, lekin davr oxirida (u=1,5) aniq 0 boʻlishi uchun oxirgi qiymat e^(−1,32/0,6) ayiriladi va (1 − oxirgi qiymat) ga boʻlinadi.
+- 0~4,5 soniya grafigini chizing, qisilish oraligʻini och toʻq sariq rang bilan boʻyang.
+- t = 0,1, 0,18, 2,0, 4,7, 1,49 uchun qoldiq va puls qiymatlarini uchinchi oʻnlik xonagacha chiqaring.</pre></div>
+  <div class="aicheck"><h3>AI tekshiruv burchagi — AI yozgan kodda avval shularni tekshiring</h3><ol><li>Oxirgi tuzatishni olib tashlasangiz 1,49 soniyadagi qiymat 0,002 emas, 0,11 atrofida chiqadimi — tekshiring. Shunda har davrda birdan uziladi.</li><li>sin ichida gradus va radianni aralashtirib yozilmaganini tekshiring — Pythonning sin funksiyasi radian qabul qiladi. 0,1 soniyadagi qiymat 0,766 ekanini koʻring.</li><li>Manfiy vaqtda qoldiq manfiy chiqadigan tillarga (masalan, JavaScript) oʻtkazganda buni hisobga olinganini tekshiring.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Yuqoridagi roʻyxat bunday kodni yozishda tez-tez uchraydigan xatolar turlari. Haqiqatan tekshirish uchun AI yozgan kodni <code>ai.py</code> sifatida saqlang va <a href="python/check_ai.py">check_ai.py</a> bilan etalon qiymatlarga solishtiring: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Tekshiruv savollari</h2>
+  <div class="quiz" data-right="맞아요. 1.5 × 3 = 4.5이고 남은 것이 0.2초입니다. 0.18보다 크니 막 펴지기 시작한 때예요." data-wrong="1.5를 몇 번 뺄 수 있는지 세어 보세요. 4.7 − 4.5 = ?"><b>Savol 1. t = 4,7 soniyada 1,5 soniyalik davrning qoldiqi u nechaga teng?</b><div class="opts"><button class="opt" data-ok="1">0,2 soniya</button><button class="opt" data-ok="0">1,7 soniya</button><button class="opt" data-ok="0">3.13</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.1 &lt; 0.18이라 오므리는 중이고, sin(90° × 0.1 ÷ 0.18) = sin 50° = 0.766입니다." data-wrong="0.1초는 0.18초보다 작으니 오므리는 식(sin)을 써야 해요."><b>Savol 2. t = 0,1 soniyada puls qiymati nechaga teng? (sin 50° = 0,766)</b><div class="opts"><button class="opt" data-ok="0">0.1</button><button class="opt" data-ok="0">0.535</button><button class="opt" data-ok="1">0.766</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 주기 끝 값이 0이 아니라 0.111로 남아, 다음 주기 시작(0)과 이어지지 않습니다." data-wrong="주기 끝(u = 1.5)에서 e^(−2.2)가 0인지 생각해 보세요."><b>Savol 3. Oxirgi tuzatishni (oxirgi qiymatni ayirishni) unutsak nima boʻladi?</b><div class="opts"><button class="opt" data-ok="1">Davr oxirida 0,11 dan birdan 0 ga tushib ketadi</button><button class="opt" data-ok="0">Puls toʻxtaydi</button><button class="opt" data-ok="0">Davr ikki baravar uzayadi</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">Chop etish uchun faoliyat varaqasi (3 savol · tajriba jadvali · AI natijasini tekshirish jadvali · oʻqituvchi uchun javoblar) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doktor" width="64" height="64"><div class="b"><span class="who">Doktor</span>Puls “necha soniyaligini” qoldiq orqali topishdan boshlanadi. Keyingi bobda bu puls medusani yuqoriga itaradigan kuchga aylanadi.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>Chuqurroq — birga oʻqish uchun maqolalar</h2><ul><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/01_math_basics.html">Matematika lugʻati 1-bob: matematika asoslari — oʻzgaruvchi, ifoda, funksiya</a> — takrorlanuvchi funksiya va koʻrsatkichli funksiyaning shakli</li><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/11_calculus.html">Matematika lugʻati 11-bob: hisobning asoslari — limit, hosila, integral</a> — darajali susayish qanchalik tez kamayishi (oʻzgarish tezligi)</li></ul><p class="kicker">adminmrobo.github.io saytidagi boshqa tadqiqot laboratoriyalarining sharhlari.</p></section>
+
+<div class="pager"><a href="ch02.html"><small>← Oldingi bob</small>2-bob Chekka yorugʻlik</a><a class="next" href="ch04.html"><small>Keyingi bob →</small>4-bob Suzish</a></div>
+
+<section id="kg" aria-label="Bilimlar indeksi">
+  <h3>Bilimlar indeksi</h3>
+  <dl><dt>Qoldiqli amal</dt><dd>Boʻlgandan keyin qolgan son. Takrorlanuvchi harakat yaratishda ishlatiladi</dd><dt>Davr funksiyasi</dt><dd>Har doim bir xil vaqt oraligʻida bir xil qiymat takrorlanadigan funksiya</dd><dt>Darajali susayish</dt><dd>Qolgan miqdor har safar bir xil foizga kamayadigan oʻzgarish</dd></dl>
+  <p class="kicker">Barcha boblarning tushunchalari va bogʻliqliklari <a href="index.html#export">bosh sahifadagi toʻplamdan</a> olinishi mumkin.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch03", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "ch03", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:concept/spherical", "type": "Concept", "label": {"ko": "구면좌표(지구본 자)", "en": "Spherical coordinates"}, "page": "ch03", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "(r, θ, φ). 위도·경도의 뿌리."}}, {"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:concept/m11-integral", "type": "Concept", "label": {"ko": "적분", "en": "Integrals"}, "page": "ch03", "anchor": "#more", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "미분의 반대 과정. 곡선 아래 넓이를 구한다. ∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ −1)."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/riemann-integral", "type": "Topic", "label": {"ko": "적분", "en": "Integration"}, "page": "ch03", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/spherical", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/m11-integral", "p": "lab:broader", "o": "lab:topic/riemann-integral", "anchor": "#more", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3장 1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠 · 해파리 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"해파리 수학 연구실 · creature_math_01_jellyfish","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"},{"@id":"lab:term/google-colab"},{"@id":"lab:concept/spherical"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:concept/spherical","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"구면좌표(지구본 자)","@language":"ko"},{"@value":"Spherical coordinates","@language":"en"}],"skos:definition":[{"@value":"(r, θ, φ). 위도·경도의 뿌리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:concept/m11-integral","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"적분","@language":"ko"},{"@value":"Integrals","@language":"en"}],"skos:definition":[{"@value":"미분의 반대 과정. 곡선 아래 넓이를 구한다. ∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ −1).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#more","lab:broader":[{"@id":"lab:topic/riemann-integral"}],"skos:broader":[{"@id":"lab:topic/riemann-integral"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/riemann-integral","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"적분","@language":"ko"},{"@value":"Integration","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "3-bob 1,5 soniyada qayta uriladigan yurak — qoldiqli amal va darajali susayish · Medusa matematika laboratoriyasi", "number": "03", "series": "Medusa matematika laboratoriyasi · creature_math_01_jellyfish", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:term/judgment", "lab:concept/token", "lab:term/google-colab", "lab:concept/spherical"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch03.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3장 1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "title_ko": "3장 1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠 · 해파리 수학 연구실", "series_ko": "해파리 수학 연구실 · creature_math_01_jellyfish", "suggestedCitation_ko": "안상선 (2026). 3장 1.5초마다 다시 뛰는 심장 — 나머지 연산과 지수 감쇠 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "language": ["uz"], "translationOf": "ch03.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Matn · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtiruv</a>) · M-Robo kompaniyasi rahbari · Rasm: GPT image · Dvigatel <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

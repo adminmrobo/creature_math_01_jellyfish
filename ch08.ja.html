@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch08.html", "en": "ch08.en.html", "zh": "ch08.zh.html", "ja": "ch08.ja.html", "uz": "ch08.uz.html", "ru": "ch08.ru.html", "vi": "ch08.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_01_jellyfish_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8章 クラゲが残す渦の輪 — ストークスの定理 · クラゲ数学研究室</title>
+<meta name="author" content="アン・サンソン（(株)M-Robo 代表）">
+<meta name="description" content="クラゲが縮むとき、かさの縁に生じる渦の強さ（循環）を、数字一つで測ります。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="8章 クラゲが残す渦の輪 — ストークスの定理">
+<meta property="og:description" content="クラゲが縮むとき、かさの縁に生じる渦の強さ（循環）を、数字一つで測ります。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "해파리가 남기는 소용돌이 고리 — 스토크스 정리", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["순환(circulation)", "회전도(curl)", "스토크스 정리", "소용돌이 고리"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch08.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="8章 クラゲが残す渦の輪 — ストークスの定理 · クラゲ数学研究室">
+<meta name="dc.title" content="8章 クラゲが残す渦の輪 — ストークスの定理 · クラゲ数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="クラゲ数学研究室 · creature_math_01_jellyfish">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch08.html"><link rel="alternate" hreflang="en" href="ch08.en.html"><link rel="alternate" hreflang="zh-CN" href="ch08.zh.html"><link rel="alternate" hreflang="ja" href="ch08.ja.html"><link rel="alternate" hreflang="uz" href="ch08.uz.html"><link rel="alternate" hreflang="ru" href="ch08.ru.html"><link rel="alternate" hreflang="vi" href="ch08.vi.html"><link rel="alternate" hreflang="x-default" href="ch08.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の一覧"><a href="index.html">はじめ</a><a href="ch01.html">1 球面座標</a><a href="ch02.html">2 縁の光</a><a href="ch03.html">3 拍動</a><a href="ch04.html">4 泳ぎ</a><a href="ch05.html">5 触手</a><a href="ch06.html">6 遠近</a><a href="ch07.html">7 光のにじみ</a><a href="ch08.html" class=on>8 渦</a><a href="practice/">最後の章の練習場</a><a href="playground.html">遊び場</a></nav>
+<div class="kicker">クラゲ数学研究室 · 8章</div>
+<h1>クラゲが残す渦の輪 — ストークスの定理</h1>
+<figure class="hero"><img src="img/scene_05_vortex_ring.webp" alt="水槽の中、クラゲボットの下に、水がドーナツのように巻いた渦の輪が残った。ハルは棒の先の丸い輪を輪の片側に当ててみて、シアはペンでその渦を指している。輪の真ん中では水が下へ流れている。" width="1200" height="675"><figcaption>水槽の中、クラゲボットの下に、水がドーナツのように巻いた渦の輪が残った。ハルは棒の先の丸い輪を輪の片側に当ててみて、シアはペンでその渦を指している。輪の真ん中では水が下へ流れている。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ ── この章を3行で</h3>
+  <ol><li><b>何を:</b> クラゲがすぼまるとき、かさの縁にできる渦の強さ（循環）を数字一つで測ります。</li><li><b>なぜ大切か:</b> 水の流れを一つずつ測らなくても、まわりを一周歩けば、内側の渦をすべて足した値が得られます。</li><li><b>現場では:</b> 飛行機の翼が浮く力、台風の強さ、風力発電機の後ろの流れの分析に、同じ考えを使います。</li></ol>
+  <p class="note">コードや数式を知らなくてかまいません。Pythonのコードは一番下の折りたたみにあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="">1 球面座標</span><i>→</i><span class="">2 縁の光</span><i>→</i><span class="">3 拍動</span><i>→</i><span class="">4 泳ぎ</span><i>→</i><span class="">5 触手</span><i>→</i><span class="">6 遠近</span><i>→</i><span class="">7 光のにじみ</span><i>→</i><span class="on">8 渦</span></div>
+</div>
+<nav class="jump" aria-label="この章の中で直接移動"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 問題</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 ── 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>ハルさん、クラゲが一度すぼまると、かさの下の水の中に何が残るでしょうか？</div></div><div class="say "><img src="img/cast/haru.webp" alt="ハル" width="64" height="64"><div class="b"><span class="who">ハル</span>水が下へ押し出されます。でも映像で見ると、縁のところで水がドーナツのように巻いています。</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>そのドーナツが渦の輪です。今日は、その輪がどれくらい強く回っているかを数字一つで測ってみましょう。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うか</h3>
+      <p><b>問題の状況</b> — 渦がどれくらい強いかを知るには、水の中のすべての点の流れを測って「どれくらい回っているか」を足す必要がありそうです。点が数万個あれば、きりがありません。</p>
+      <p><b>前の方法の限界</b> — 流れの速さだけを平均してはいけません。一方向にただ流れていく水も速く、その場で回る水も速いからです。速さだけでは「回っていること」を見分けられません。</p>
+      <p><b>解決策</b> — 輪を一つ決めて、そのまわりを一周歩きながら、歩く方向と同じ向きに押す流れだけを集めます（循環）。ストークスの定理は、この値が輪の内側の小さな渦をすべて足した値と同じだと教えてくれます。</p>
+      <div class="easy"><b>簡単に言うと</b> 運動場の中で人々がばらばらにくるくる回っていても、隣同士で接している側では互いに逆向きに動いて打ち消し合います。だから運動場の柵に沿って歩きながら感じる流れだけを測れば、内側全体を数えたことになります。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="ハル"><div><b>ハル</b> ∮や∇×は初めて見ました。丸のついた積分って何ですか、三角に掛け算は何ですか？</div></div>
+      <p class="school">学校の数学で見ると: 円の周り 2πR と面積 πR²、そして「少しずつ切って足す」（積分）</p>
+      <div class="formula">∮ F · dr  =  ∬ (∇ × F) · n dS<br>（平面では）周りを歩きながら集めた流れ  =  Σ（マスごとの回転度 × マスの面積）</div>
+      <table class="parts"><tr><th>部品</th><th>読み方と意味</th></tr><tr><td><b>F</b></td><td>流れ。点ごとに「どの向きにどれくらい速く」を持つ矢印</td></tr><tr><td><b>∮ … dr</b></td><td>閉じた道を一周しながら、一歩（dr）ずつ足す。歩く方向の成分だけを数える → 循環 Γ</td></tr><tr><td><b>∇ × F（回転度、curl）</b></td><td>その場所に小さな風車を置いたとき、どれくらい回るかの強さ。全体が回る水なら 2ω</td></tr><tr><td><b>n dS</b></td><td>面を細かく分けた一片と、その一片が向いている方向（法線）。平面では画面の外への向き</td></tr><tr><td><b>右手の法則</b></td><td>四本の指を歩く方向に巻くと、親指が n。逆に歩くと符号が変わる</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>全体が回る水（ω = 1）、半径1の円: 周りの速さ ωR = 1、周りの長さ 2π → 周りの合計 = <b>6.283</b></li><li>内側で計算: 回転度 2ω = 2 × 面積 π = <b>6.283</b> — 二つの値は同じです</li><li>クラゲの渦の芯（半径 a = 0.3、ω = 5）: Γ = 2π × 5 × 0.3² = <b>2.827</b></li><li>芯より小さい輪（R = 0.2）: 内側の回転度だけを数える → 2 × 5 × π × 0.2² = <b>1.257</b></li><li>芯をすべて囲めば、R = 0.5でも1.0でも 2.827 のまま。芯の外の水は回って流れても、回転度が0だからです</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="ハル"><div><b>ハル</b> ああ、輪をどれだけ大きく描いても、中に入っている渦が同じなら値は同じなんですね。周りを歩くだけで、中をすべて数えたことになるんだ。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まってもかまいません。上の計算は下の実験パネルとPythonコードで同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 330" role="img" aria-label="左: 3×3の小さなマスごとに反時計回りの小さな渦があり、隣のマスと接する辺では二つの矢印が逆向きになって打ち消し合い、外のまわりを回るオレンジの矢印だけが残る。右: クラゲのかさ断面の下、両側の縁に逆向きに回る渦が二つ。右側だけを囲む輪は +2.827、左側だけを囲む輪は −2.827、両方をまとめて囲む輪は 0">
+<rect width="860" height="330" fill="#fff"/>
+<rect x="40" y="60" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M87 88 A13 13 0 1 0 88 102" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M88 102 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="40" y="130" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M87 158 A13 13 0 1 0 88 172" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M88 172 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="40" y="200" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M87 228 A13 13 0 1 0 88 242" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M88 242 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="110" y="60" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M157 88 A13 13 0 1 0 158 102" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M158 102 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="110" y="130" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M157 158 A13 13 0 1 0 158 172" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M158 172 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="110" y="200" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M157 228 A13 13 0 1 0 158 242" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M158 242 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="180" y="60" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M227 88 A13 13 0 1 0 228 102" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M228 102 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="180" y="130" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M227 158 A13 13 0 1 0 228 172" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M228 172 l-1 -8 l7 3z" fill="#2f7fb8"/><rect x="180" y="200" width="70" height="70" fill="#f3f8fc" stroke="#9cc3e0"/><path d="M227 228 A13 13 0 1 0 228 242" fill="none" stroke="#2f7fb8" stroke-width="2"/><path d="M228 242 l-1 -8 l7 3z" fill="#2f7fb8"/>
+<rect x="40" y="60" width="210" height="210" fill="none" stroke="#e0952f" stroke-width="4"/>
+<path d="M250 175 v-20" stroke="#e0952f" stroke-width="4"/><path d="M250 140 l-8 14 h16z" fill="#e0952f"/>
+<path d="M120 275 h20" stroke="#e0952f" stroke-width="4"/><path d="M155 275 l-14 -8 v16z" fill="#e0952f"/>
+<line x1="110" y1="85" x2="110" y2="115" stroke="#e2577f" stroke-width="2"/><path d="M104 88 l6 -10 l6 10z" fill="#e2577f"/>
+<text x="270" y="96" font-size="14" fill="#e2577f">接する辺: 一方のマスは上へ、</text>
+<text x="270" y="116" font-size="14" fill="#e2577f">隣のマスは下へ → 打ち消し合う</text>
+<text x="270" y="170" font-size="14" fill="#e0952f">外のまわりだけが残る</text>
+<text x="40" y="40" font-size="14" fill="#1b2430">内側の小さな渦をすべて足すと</text>
+<text x="40" y="310" font-size="13" fill="#5b6878">= 外のまわりを一周歩きながら集めた流れ</text>
+<path d="M500 140 Q640 10 780 140" fill="none" stroke="#7fb9e0" stroke-width="5"/>
+<text x="610" y="70" font-size="13" fill="#5b6878">クラゲのかさ（断面）</text>
+<path d="M640 150 v70" stroke="#9aa8b6" stroke-width="2" stroke-dasharray="5 5"/><path d="M640 232 l-7 -12 h14z" fill="#9aa8b6"/>
+<text x="650" y="200" font-size="12" fill="#5b6878">水が下へ</text>
+<circle cx="500" cy="185" r="12" fill="#fde3ea"/><path d="M488 185 A12 12 0 1 1 500 197" fill="none" stroke="#e2577f" stroke-width="2"/>
+<circle cx="780" cy="185" r="12" fill="#fdeedb"/><path d="M792 185 A12 12 0 1 0 780 197" fill="none" stroke="#e0952f" stroke-width="2"/>
+<circle cx="500" cy="185" r="38" fill="none" stroke="#e2577f" stroke-width="2.5"/>
+<circle cx="780" cy="185" r="38" fill="none" stroke="#e0952f" stroke-width="2.5"/>
+<ellipse cx="640" cy="185" rx="200" ry="62" fill="none" stroke="#2f7fb8" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="440" y="282" font-size="15" fill="#e2577f">左側だけ −2.827</text>
+<text x="722" y="282" font-size="15" fill="#e0952f">右側だけ +2.827</text>
+<text x="590" y="315" font-size="15" fill="#2f7fb8">両方囲むと 0</text>
+</svg><figcaption>左: 内側の辺は隣同士で打ち消し合い、外のまわりだけが残ります。右: クラゲの断面にある二つの渦は逆向きに回るので、まとめて囲むと 0 になります。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>輪をもっと大きく描くと、循環も大きくなるでしょうか？</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="アバボット" width="64" height="64"><div class="b"><span class="who">アバボット</span>周りが長くなるんだから、当然大きくなります！半径を二倍にすれば二倍です！</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="ショウジョウバエ" width="64" height="64"><div class="b"><span class="who">ショウジョウバエ研究員</span>本当に？右側の渦を囲んだままで、輪の半径のスライダーを最後まで上げてみて。</div></div><div class="say "><img src="img/cast/haru.webp" alt="ハル" width="64" height="64"><div class="b"><span class="who">ハル</span>0.3まではどんどん大きくなって、その後は 2.827 で動かなくなりました。芯の外には新しく足される渦がないからですね。</div></div></div>
+  <div id="anim" data-hint="고리 가운데를 왼쪽·가운데·오른쪽으로 옮기고, 반지름도 바꿔 보세요." data-alt="해파리가 남기는 소용돌이 고리 — 스토크스 정리 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?thrust=4">3D 遊び場でこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートでもう一度見る <span class="sub">video/shorts/short_ch8.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch8.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第8章の15秒ショート: 質問、実験の画面、数字の字幕の三つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>メリーゴーラウンドの外の柵に沿って一周歩くと、中で馬がどれだけ回っていても、「全体がどれくらい回っているか」は柵で感じる流れ一つで決まります。</p></div><div><h3>現場では</h3><p>飛行機の翼の周りの循環が大きいと、浮く力も大きくなります（クッタ–ジューコフスキーの定理）。海洋生物学者はクラゲの後ろの流れをレーザーで撮影（PIV）し、渦の輪の循環を測って、泳ぎの効率を比べます。</p></div></div>
+  <div class="limit"><h3>この方法の限界 ── ここでは単純に見ています</h3><p>実際の渦の輪は三次元のドーナツで、水の粘り気のため時間がたつと弱くなります。ここではドーナツを縦に切った断面（平面）だけを見て、芯の中は全体が回り、外は距離に反比例する「ランキン渦」として単純に考えました。数字（a = 0.3、ω = 5）も遊びのための値です。</p><p class="kicker" style="margin:6px 0 0">出典: <a href="https://doi.org/10.1242/jeb.01519">Dabiri ほか (2005) Flow patterns generated by oblate medusan jellyfish: field measurements and laboratory analyses, Journal of Experimental Biology 208, 1257–1265</a> — ビゼンクラゲ類がすぼまるときと広がるときに渦の輪を残すことを測定</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードはこの章の計算をそのまま写したものです。実際に実行した出力と図をあわせて載せています。</p>
+  <details class="fold"><summary>授業のPythonコードで見ると（分からなくても大丈夫です） <span class="sub">python/ch08_vortex.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コードの一行</th><th>意味</th></tr><tr><td><code>np.sum(u * np.diff(x) + v * np.diff(y))</code></td><td>周りを歩きながら F · dr を足す（歩く方向の成分だけ）</td></tr><tr><td><code>dvdx - dudy</code></td><td>回転度（平面の curl）= 横へ進むときの縦方向の流れの変化 − 上へ進むときの横方向の流れの変化</td></tr><tr><td><code>np.where(r2 &lt; a * a, w, w * a * a / r2)</code></td><td>ランキン渦: 芯の中は全体が回り、外は距離に反比例</td></tr></table>
+    <pre class="code"><code># 第8章（ボーナス）渦の輪 — ストークスの定理：縁に沿って集めた流れ = 内側の小さな渦の合計
+# 実行: python ch08_vortex.py  →  ch08_vortex.png
+import numpy as np
+import matplotlib.pyplot as plt
+# グラフの文字は英語にします（Colabなど韓国語フォントがない環境でも崩れないように）
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+CORE, SPIN = 0.3, 5.0          # 渦の芯の半径 a、芯の中で回る速さ ω
+VORTS = [(-0.8, 0.0, -1), (0.8, 0.0, +1)]   # クラゲの断面：左は時計回り(−)、右は反時計回り(+)
+
+def rigid(x, y, w=1.0):
+    &quot;&quot;&quot;全体が回る水（剛体回転）: F = (−ωy, ωx)&quot;&quot;&quot;
+    return -w * y, w * x
+
+def rankine(x, y, cx, cy, s, a=CORE, w=SPIN):
+    &quot;&quot;&quot;ランキン渦: 芯の中は全体が回り（速さ ωr）、芯の外は ωa²/r に減る。&quot;&quot;&quot;
+    dx, dy = x - cx, y - cy
+    r2 = dx * dx + dy * dy
+    k = np.where(r2 &lt; a * a, w, w * a * a / np.maximum(r2, 1e-12))   # 中心で0除算しないように
+    return -s * k * dy, s * k * dx
+
+def jelly(x, y):
+    u = v = 0.0
+    for cx, cy, s in VORTS:
+        du, dv = rankine(x, y, cx, cy, s); u = u + du; v = v + dv
+    return u, v
+
+def walk(field, cx, cy, R, n=4000, reverse=False):
+    &quot;&quot;&quot;縁を n 歩で一周し、F·dr（流れ × 一歩）をすべて足す。&quot;&quot;&quot;
+    t = np.linspace(0, 2 * np.pi, n + 1)
+    if reverse: t = t[::-1]
+    x, y = cx + R * np.cos(t), cy + R * np.sin(t)
+    xm, ym = (x[1:] + x[:-1]) / 2, (y[1:] + y[:-1]) / 2
+    u, v = field(xm, ym)
+    return float(np.sum(u * np.diff(x) + v * np.diff(y)))
+
+def curl_sum(field, cx, cy, R, h=0.004):
+    &quot;&quot;&quot;内側を h×h のマスに分け、マスごとに回転度（∂v/∂x − ∂u/∂y）× マス面積を足す。&quot;&quot;&quot;
+    g = np.arange(-R + h / 2, R, h)
+    X, Y = np.meshgrid(cx + g, cy + g)
+    inside = (X - cx) ** 2 + (Y - cy) ** 2 &lt; R * R
+    e = 1e-5
+    dvdx = (field(X + e, Y)[1] - field(X - e, Y)[1]) / (2 * e)
+    dudy = (field(X, Y + e)[0] - field(X, Y - e)[0]) / (2 * e)
+    return float(np.sum((dvdx - dudy)[inside]) * h * h)
+
+r3 = lambda z: f&quot;{round(z, 3) + 0.0:.3f}&quot;
+print(&quot;① 全体が回る水 (ω = 1、半径1の円)&quot;)
+print(&quot;   縁を歩いて集めた合計:&quot;, r3(walk(rigid, 0, 0, 1)), &quot;  内側の回転度 2 × 面積 π:&quot;, r3(2 * np.pi), &quot;  マスで足した合計（概算）:&quot;, r3(curl_sum(rigid, 0, 0, 1)))
+
+G = 2 * np.pi * SPIN * CORE ** 2
+print(f&quot;② クラゲの渦一つの強さ Γ = 2π × {SPIN} × {CORE}² =&quot;, r3(G))
+for R in (0.2, 0.5, 1.0):
+    print(f&quot;   右の渦を半径 {R} の輪で囲むと:&quot;, r3(walk(jelly, 0.8, 0, R)))
+print(&quot;   左の渦を囲むと:&quot;, r3(walk(jelly, -0.8, 0, 0.5)))
+print(&quot;   二つの渦を一緒に囲むと:&quot;, r3(walk(jelly, 0, 0, 1.5)))
+print(&quot;   渦のない場所（上側）を囲むと:&quot;, r3(walk(jelly, 0, 1.0, 0.4)))
+print(&quot;   右を逆向き（時計回り）に回ると:&quot;, r3(walk(jelly, 0.8, 0, 0.5, reverse=True)))
+
+# ③ 小さなマスに分けても内側の辺は互いに打ち消す: 一辺2の正方形を20×20マスに
+n, L = 20, 2.0
+h = L / n
+def edge(x0, y0, x1, y1, m=50):
+    t = np.linspace(0, 1, m + 1); x = x0 + (x1 - x0) * t; y = y0 + (y1 - y0) * t
+    u, v = rigid((x[1:] + x[:-1]) / 2, (y[1:] + y[:-1]) / 2)
+    return float(np.sum(u * np.diff(x) + v * np.diff(y)))
+def square(x0, y0, s):
+    return edge(x0, y0, x0 + s, y0) + edge(x0 + s, y0, x0 + s, y0 + s) + edge(x0 + s, y0 + s, x0, y0 + s) + edge(x0, y0 + s, x0, y0)
+cells = sum(square(-1 + i * h, -1 + j * h, h) for i in range(n) for j in range(n))
+print(&quot;③ 正方形（一辺2）を20×20 = 400マスに分ける&quot;)
+print(&quot;   一マスの縁の合計:&quot;, r3(square(-1, -1, h)), &quot;  400マスをすべて足すと:&quot;, r3(cells), &quot;  外周だけ歩くと:&quot;, r3(square(-1, -1, L)))
+
+# 図
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4), dpi=110)
+xs, ys = np.meshgrid(np.linspace(-2, 2, 36), np.linspace(-1.3, 1.3, 24))
+U, V = jelly(xs, ys)
+a1.streamplot(xs, ys, U, V, color=np.hypot(U, V), cmap=&quot;Blues&quot;, density=1.3, linewidth=.8)
+for (cx, cy, R, c, lab) in ((0.8, 0, 0.5, &quot;#e0952f&quot;, &quot;+2.827&quot;), (-0.8, 0, 0.5, &quot;#e2577f&quot;, &quot;-2.827&quot;), (0, 0, 1.5, &quot;#2f7fb8&quot;, &quot;0.000&quot;)):
+    a1.add_patch(plt.Circle((cx, cy), R, fill=False, ec=c, lw=2)); a1.text(cx, cy + R + 0.06, lab, color=c, ha=&quot;center&quot;, fontsize=9)
+a1.set_aspect(&quot;equal&quot;); a1.set_xlim(-2, 2); a1.set_ylim(-1.7, 1.7)
+a1.set_title(&quot;Jellyfish wake (cross-section of a vortex ring)&quot;)
+Rs = np.linspace(0.02, 1.2, 60)
+a2.plot(Rs, [walk(jelly, 0.8, 0, R, n=800) for R in Rs], color=&quot;#e0952f&quot;, label=&quot;walk around the loop&quot;)
+a2.plot(Rs, [curl_sum(jelly, 0.8, 0, R, h=0.01) for R in Rs], &quot;--&quot;, color=&quot;#2f7fb8&quot;, label=&quot;add up tiny whirls inside&quot;)
+a2.axvline(CORE, color=&quot;#999&quot;, lw=.8); a2.text(CORE + 0.02, 0.3, &quot;core edge a = 0.3&quot;, fontsize=8, color=&quot;#666&quot;)
+a2.set_xlabel(&quot;Loop radius R&quot;); a2.set_title(&quot;Circulation: grows as R², then stays at 2.827&quot;); a2.legend(); a2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch08_vortex.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">① 全体が回る水 (ω = 1、半径1の円)
+   縁を歩いて集めた合計: 6.283   内側の回転度 2 × 面積 π: 6.283   マスで足した合計（概算）: 6.284
+② クラゲの渦一つの強さ Γ = 2π × 5.0 × 0.3² = 2.827
+   右の渦を半径 0.2 の輪で囲むと: 1.257
+   右の渦を半径 0.5 の輪で囲むと: 2.827
+   右の渦を半径 1.0 の輪で囲むと: 2.827
+   左の渦を囲むと: -2.827
+   二つの渦を一緒に囲むと: 0.000
+   渦のない場所（上側）を囲むと: 0.000
+   右を逆向き（時計回り）に回ると: -2.827
+③ 正方形（一辺2）を20×20 = 400マスに分ける
+   一マスの縁の合計: 0.020   400マスをすべて足すと: 8.000   外周だけ歩くと: 8.000</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch08_vortex.ipynb">Colabですぐ実行する（インストール不要）→</a></p>
+  <figure class="result"><img src="img/py/ch08_vortex.webp" alt="クラゲが残す渦の輪 — ストークスの定理 Python実行結果のグラフ" loading="lazy"><figcaption class="kicker">python/ch08_vortex.py の実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy, matplotlib）で「縁を一周した合計 = 内側の回転度の合計」（平面のストークスの定理）を数値で確かめるコードを書いてください。
+- 剛体回転 F = (−ωy, ωx)、ω = 1。半径1の円の縁を4000歩で回り、F·drを足して、回転度 2ω × 面積 π と比べ、小数第3位まで出力する。
+- ランキン渦：芯の半径 a = 0.3、ω = 5。芯の中の速さ ωr、芯の外の速さ ωa²/r、縁の方向に流れる。中心で0除算しないこと。
+- クラゲの断面のように (−0.8, 0) に時計回り、(0.8, 0) に反時計回りの渦を一つずつ置く。
+- 右の渦を半径 0.2, 0.5, 1.0 の円で囲んだとき、左を囲んだとき、両方を囲んだとき（中心 (0,0)、半径 1.5）、渦のない上側（中心 (0,1)、半径 0.4）を囲んだとき、逆向きに回ったときの循環を出力する。
+- 一辺2の正方形を20×20マスに分け、マスごとに縁の合計を求め、400マスの合計と外周の合計を出力する。
+- 左には流線図と三つの輪、右には輪の半径による循環のグラフを描く。</pre></div>
+  <div class="aicheck"><h3>AI判定コーナー ── AIが出したコードでまずこれを確認してください</h3><ol><li>流れの速さ（大きさ）だけを足すと、渦のない場所を囲んでも0でない値が出ます。縁の方向成分（F · dr）だけを足したかを確認してください — 上側の何もない場所の循環は 0.000 になるはずです。</li><li>芯の中でも Γ/(2πr) の式をそのまま使うと、中心で0除算が起きます。R = 0.2 の輪が 1.257 になるか確認してください。</li><li>芯の半径 a の代わりに輪の半径 R を入れて Γ = 2πωR² で計算すると、R = 0.5 で 7.854 が出ます。基準値は 2.827 です。</li><li>回る向きを決めないと符号がばらばらになります。逆に回ると −2.827、二つの渦を一緒に囲むと 0.000 になるか確認してください。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上のリストは、このようなコードを作るときによくある間違いの類型です。実際に確かめるには、AIが作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照合してください: <code>python check_ai.py ch08 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認問題</h2>
+  <div class="quiz" data-right="맞아요. 2π × 5 × 0.09 = 2.827입니다. 고리가 심보다 크면 고리 크기와 상관없이 같습니다." data-wrong="a에는 고리 반지름 0.5가 아니라 심 반지름 0.3을 넣어야 해요. 심 밖은 회전도가 0이라 더해질 것이 없습니다."><b>質問1. 芯の半径 0.3、ω = 5 の渦を半径 0.5 の輪で囲むと循環は？（Γ = 2π × ω × a²）</b><div class="opts"><button class="opt" data-ok="0">1.257</button><button class="opt" data-ok="1">2.827</button><button class="opt" data-ok="0">7.854</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. −2.827 + 2.827 = 0입니다. 해파리 뒤 물살이 아래로 세차게 흘러도, 고리 전체로는 0이 됩니다." data-wrong="두 소용돌이는 서로 반대로 돌아요. 부호를 붙여 더해 보세요."><b>質問2. 左（時計回り）と右（反時計回り）の渦を一つの輪で一緒に囲むと循環は？</b><div class="opts"><button class="opt" data-ok="0">5.654</button><button class="opt" data-ok="1">0</button><button class="opt" data-ok="0">2.827</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 걷는 방향을 바꾸면 F · dr의 부호가 모두 바뀝니다. 오른손 규칙으로 엄지(n)가 뒤집히는 것과 같습니다." data-wrong="같은 물살이라도 거꾸로 걸으면 &#x27;맞바람&#x27;이 됩니다."><b>質問3. 右の渦を囲んだ輪を逆向き（時計回り）に回ると？</b><div class="opts"><button class="opt" data-ok="1">−2.827</button><button class="opt" data-ok="0">2.827</button><button class="opt" data-ok="0">0</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch08.html">印刷用ワークシート（質問3つ・実験記録表・AI結果確認表・教師用の答え）→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>一周した縁だけで内側全体がわかる。これがストークスの定理です。では練習帳で学んだことを書いてみましょう。</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>さらに深く ── 一緒に読むとよい記事</h2><ul><li><a href="https://adminmrobo.github.io/stokes_theorem_lab/">ハイパーパラメータの安全点検 — 縁だけ回っても内側が見える</a> — ストークスの定理を遊具13個と3次元の実習で</li><li><a href="https://adminmrobo.github.io/vector_calculus_lab/02_integral.html">∇ 特別編・三つの定理 — 一点の微分を広い領域で足し合わせる</a> — グリーン・ストークス・発散定理を一本の線でつなぐ</li><li><a href="https://adminmrobo.github.io/vector_calculus_lab/01_differential.html">∇ 特別編・∇ の四兄弟 — 丘・湧き出し・渦</a> — 回転度（curl）を「渦」としてまず見る</li></ul><p class="kicker">adminmrobo.github.io の他の研究室の解説です。</p></section>
+
+<div class="pager"><a href="ch07.html"><small>← 前の章</small>第7章 光のにじみ</a><a class="next" href="practice/"><small>最後の章 →</small>実戦練習帳</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>循環(circulation)</dt><dd>閉じた道を一周し、歩く方向の流れをすべて足した値 Γ</dd><dt>回転度(curl)</dt><dd>その場所に置いた小さな風車が回る強さ ∇ × F</dd><dt>ストークスの定理</dt><dd>縁の循環 = 内側の回転度を面全体で足した値</dd><dt>渦の輪</dt><dd>クラゲが縮むとき、かさの縁からめくれ出るドーナツ型の渦</dd></dl>
+  <p class="kicker">すべての章の概念と関係は <a href="index.html#export">はじめのページのパック</a> から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch08", "nodes": [{"id": "lab:concept/curl", "type": "Concept", "label": {"ko": "회전", "en": "Curl"}, "page": "ch08", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배)."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch08", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/stokes-theorem", "type": "Concept", "label": {"ko": "스토크스 정리", "en": "Stokes' theorem", "ja": "ストークスの定理"}, "page": "ch08", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "곡면 위 회전의 합 = 테두리 순환량."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch08", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch08", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch08", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "ch08", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:metric/r2", "type": "Metric", "label": {"ko": "R² (결정계수)", "en": "Coefficient of determination"}, "page": "ch08", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설명된 변동의 비율."}}, {"id": "lab:concept/spherical", "type": "Concept", "label": {"ko": "구면좌표(지구본 자)", "en": "Spherical coordinates"}, "page": "ch08", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "(r, θ, φ). 위도·경도의 뿌리."}}, {"id": "lab:concept/base-value", "type": "Concept", "label": {"ko": "기준값", "en": "base value (expected prediction)"}, "page": "ch08", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "crime"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "아무 정보가 없을 때의 예측 = 배경 배치의 평균 예측."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch08", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch08", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/differential-forms", "type": "Topic", "label": {"ko": "미분형식", "en": "Differential forms"}, "page": "ch08", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch08", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch08", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch08", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "ch08", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "ch08", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems"}, "page": "ch08", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/curl", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#why", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/stokes-theorem", "p": "lab:broader", "o": "lab:topic/differential-forms", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#python", "confidence": "medium"}, {"s": "lab:metric/r2", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/spherical", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/base-value", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/curl", "p": "lab:prerequisiteOf", "o": "lab:concept/stokes-theorem", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/08","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"8장 해파리가 남기는 소용돌이 고리 — 스토크스 정리 · 해파리 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"해파리 수학 연구실 · creature_math_01_jellyfish","schema:about":[{"@id":"lab:concept/curl"},{"@id":"lab:method/s09-01"},{"@id":"lab:concept/stokes-theorem"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/curl","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"회전","@language":"ko"},{"@value":"Curl","@language":"en"}],"skos:definition":[{"@value":"∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"lab:prerequisiteOf":[{"@id":"lab:concept/stokes-theorem"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/stokes-theorem","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"스토크스 정리","@language":"ko"},{"@value":"Stokes' theorem","@language":"en"}],"skos:definition":[{"@value":"곡면 위 회전의 합 = 테두리 순환량.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/differential-forms"}],"skos:broader":[{"@id":"lab:topic/differential-forms"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch08","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:metric/r2","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"R² (결정계수)","@language":"ko"},{"@value":"Coefficient of determination","@language":"en"}],"skos:definition":[{"@value":"설명된 변동의 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/spherical","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"구면좌표(지구본 자)","@language":"ko"},{"@value":"Spherical coordinates","@language":"en"}],"skos:definition":[{"@value":"(r, θ, φ). 위도·경도의 뿌리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:concept/base-value","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준값","@language":"ko"},{"@value":"base value (expected prediction)","@language":"en"}],"skos:definition":[{"@value":"아무 정보가 없을 때의 예측 = 배경 배치의 평균 예측.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/differential-forms","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미분형식","@language":"ko"},{"@value":"Differential forms","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch08","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "8章 クラゲが残す渦の輪 — ストークスの定理 · クラゲ数学研究室", "number": "08", "series": "クラゲ数学研究室 · creature_math_01_jellyfish", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/curl", "lab:method/s09-01", "lab:concept/stokes-theorem", "lab:concept/prompt", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch08.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 8장 해파리가 남기는 소용돌이 고리 — 스토크스 정리 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "title_ko": "8장 해파리가 남기는 소용돌이 고리 — 스토크스 정리 · 해파리 수학 연구실", "series_ko": "해파리 수학 연구실 · creature_math_01_jellyfish", "suggestedCitation_ko": "안상선 (2026). 8장 해파리가 남기는 소용돌이 고리 — 스토크스 정리 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "language": ["ja"], "translationOf": "ch08.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>） · (株)M-Robo 代表 · 絵: GPT画像 · エンジン <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch08.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

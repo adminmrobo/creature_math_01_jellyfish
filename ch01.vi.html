@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_01_jellyfish_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 1 Chấm điểm ở đâu — Tọa độ cầu · Phòng thí nghiệm toán sứa</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc M-Robo)">
+<meta name="description" content="Xác định vị trí của 4.608 điểm trên thân sứa.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 1 Chấm điểm ở đâu — tọa độ cầu">
+<meta property="og:description" content="Xác định vị trí của 4.608 điểm trên thân sứa.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "점을 어디에 찍을까 — 구면좌표", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["구면좌표", "삼각함수", "점 구름"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch01.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 1 Chấm điểm ở đâu — Tọa độ cầu · Phòng thí nghiệm toán sứa">
+<meta name="dc.title" content="Chương 1 Chấm điểm ở đâu — Tọa độ cầu · Phòng thí nghiệm toán sứa">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng thí nghiệm toán học sứa · creature_math_01_jellyfish">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương"><a href="index.html">Trang chủ</a><a href="ch01.html" class=on>1 Tọa độ cầu</a><a href="ch02.html">2 Ánh sáng viền</a><a href="ch03.html">3 Nhịp đập</a><a href="ch04.html">4 Bơi</a><a href="ch05.html">5 Xúc tu</a><a href="ch06.html">6 Phối cảnh</a><a href="ch07.html">7 Lan sáng</a><a href="ch08.html">8 Xoáy nước</a><a href="practice/">Bài luyện cuối</a><a href="playground.html">Sân chơi</a></nav>
+<div class="kicker">Phòng thí nghiệm toán sứa · Chương 1</div>
+<h1>Chấm điểm ở đâu — Tọa độ cầu</h1>
+<figure class="hero"><img src="img/scene_03_sia_magnifier.webp" alt="Sia soi thân sứa bằng kính lúp, thấy các chấm sáng xếp thành hàng dọc và ngang như kinh tuyến và vĩ tuyến trên quả địa cầu." width="1200" height="675"><figcaption>Sia soi thân sứa bằng kính lúp, thấy các chấm sáng xếp thành hàng dọc và ngang như kinh tuyến và vĩ tuyến trên quả địa cầu.</figcaption></figure>
+
+<div class="three">
+  <h3>Dành cho người mới — Chương này trong 3 dòng</h3>
+  <ol><li><b>Làm gì:</b> xác định vị trí của 4.608 chấm trên thân sứa.</li><li><b>Vì sao quan trọng:</b> nếu không có quy tắc định vị, các chấm sẽ dồn lại hoặc để trống, và hình chuông sẽ không hiện ra.</li><li><b>Ngoài thực tế:</b> bản đồ kinh vĩ, hướng camera drone, vị trí vật thể trong game 3D đều dùng cùng cách này.</li></ol>
+  <p class="note">Không cần biết công thức hay mã nào cũng được. Đoạn code Python nằm trong hộp mở rộng ở cuối trang.</p>
+  <div class="map" aria-label="Bản đồ toàn bộ"><span class="on">1 Tọa độ cầu</span><i>→</i><span class="">2 Ánh sáng viền</span><i>→</i><span class="">3 Nhịp đập</span><i>→</i><span class="">4 Bơi</span><i>→</i><span class="">5 Xúc tu</span><i>→</i><span class="">6 Phối cảnh</span><i>→</i><span class="">7 Lan sáng</span><i>→</i><span class="">8 Xoáy nước</span></div>
+</div>
+<nav class="jump" aria-label="Đi nhanh trong chương này"><a href="#situation">① Tình huống</a><a href="#why">② Vì sao</a><a href="#diagram">③ Hình</a><a href="#experiment">④ Thí nghiệm</a><a href="#meaning">⑤ Ý nghĩa</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Câu hỏi</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Tình huống — Câu hỏi hôm nay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Tiến sĩ" width="64" height="64"><div class="b"><span class="who">Tiến sĩ</span>Sia, để rải đều 4.608 chấm trên quả chuông tròn, mỗi chấm cần biết điều gì?</div></div><div class="say "><img src="img/cast/sia.webp" alt="Sia" width="64" height="64"><div class="b"><span class="who">Sia</span>Ba số x, y, z ạ. Nhưng em không chắc mình chọn được ba số cho 4.608 lần.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="Tiến sĩ" width="64" height="64"><div class="b"><span class="who">Tiến sĩ</span>Không sao. Ai cũng vướng ở đây lúc đầu. Hôm nay ta xem cách chỉ cần hai số.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Vì sao dùng cách này</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> — màn hình đặt chấm bằng ba số x, y, z. Nếu chọn trực tiếp ba số trên mặt tròn, các chấm dễ dồn về một phía.</p>
+      <p><b>Hạn chế của cách trước</b> — lưới ô vuông (như bàn cờ phẳng) hợp với mặt phẳng, nhưng khi bọc quanh quả chuông thì phần trên bị méo.</p>
+      <p><b>Lời giải</b> — định vị bằng hai góc: “xuống bao nhiêu từ đỉnh” và “quay quanh bao nhiêu”. Sau đó đổi hai góc thành x, y, z.</p>
+      <div class="easy"><b>Nói đơn giản</b> giống như gọi Seoul là “vĩ độ 37°B, kinh độ 127°Đ” trên quả địa cầu.</div>
+    </div>
+    <div class="box math">
+      <h3>Trợ lý ngại công thức toán sẽ hỏi thay</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="Sia"><div><b>Sia</b> θ, φ là ký hiệu lạ quá. Đọc thế nào, nghĩa là gì ạ?</div></div>
+      <p class="school">Theo toán phổ thông: hàm lượng giác (sin, cos) và điểm trên đường tròn (cos φ, sin φ).</p>
+      <div class="formula">r = sin θ,  y = 0.82 × cos θ,  x = r × cos φ,  z = r × sin φ</div>
+      <table class="parts"><tr><th>Phần</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>θ (theta)</b></td><td>Góc nghiêng từ đỉnh. 0 là đỉnh, 1,72 là mép (khoảng 99°)</td></tr><tr><td><b>φ (phi)</b></td><td>Góc đã quay quanh trục. Từ 0° đến 360°</td></tr><tr><td><b>r</b></td><td>Khoảng cách từ trục giữa = sin θ</td></tr><tr><td><b>0.82</b></td><td>Số làm chuông hơi dẹt (chiều cao ÷ bán kính)</td></tr></table>
+      <h3 style="margin-top:12px">Thử tính bằng số</h3>
+      <ul class="calc"><li>Dòng thứ 18 thì v = 18 ÷ 36 = 0,5</li><li>θ = 1.72 × 0.5 = 0.86</li><li>r = sin 0.86 = 0.758,  y = 0.82 × cos 0.86 = 0.82 × 0.652 = <b>0.535</b></li><li>Chấm thứ 32 quanh vòng thì φ = 360° × 32 ÷ 128 = 90° → x = 0,758 × cos 90° = 0, z = 0,758 × sin 90° = <b>0,758</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="Sia"><div><b>Sia</b> À, chỉ cần số dòng và số chấm là x, y, z ra được hết ạ.</div></div>
+    </div>
+  </div>
+  <p class="relax">Dừng ở đây cũng được. Phép tính trên sẽ xuất hiện lại với cùng giá trị trong bảng thí nghiệm và đoạn code Python bên dưới.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Xem bằng hình</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Bên trái: quả chuông nhìn từ bên, góc nghiêng θ. Bên phải: vòng tròn nhìn từ trên, góc quanh vòng φ.">
+<rect width="860" height="300" fill="#fff"/>
+<line x1="200" y1="40" x2="200" y2="250" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<path d="M200 60 A150 120 0 0 1 350 190" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<path d="M200 60 A150 120 0 0 0 50 190" fill="none" stroke="#2f7fb8" stroke-width="3" opacity=".35"/>
+<line x1="200" y1="150" x2="306" y2="104" stroke="#e0952f" stroke-width="2.5"/>
+<path d="M200 115 A35 35 0 0 1 232 136" fill="none" stroke="#e0952f" stroke-width="2"/>
+<text x="230" y="120" font-size="16" fill="#e0952f">θ</text>
+<circle cx="306" cy="104" r="7" fill="#e2577f"/>
+<text x="318" y="98" font-size="14" fill="#1b2430">Một chấm</text>
+<text x="60" y="280" font-size="14" fill="#5b6878">Nhìn từ bên: θ = xuống bao nhiêu từ đỉnh</text>
+<circle cx="640" cy="150" r="100" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<line x1="640" y1="150" x2="755" y2="150" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<line x1="640" y1="150" x2="711" y2="79" stroke="#e0952f" stroke-width="2.5"/>
+<path d="M680 150 A40 40 0 0 0 668 122" fill="none" stroke="#e0952f" stroke-width="2"/>
+<text x="688" y="132" font-size="16" fill="#e0952f">φ</text>
+<circle cx="711" cy="79" r="7" fill="#e2577f"/>
+<text x="520" y="280" font-size="14" fill="#5b6878">Nhìn từ trên: φ = đã quay quanh bao nhiêu</text>
+</svg><figcaption>Chỉ cần định hai góc (θ, φ) là xác định vị trí một chấm. 36 dòng × 128 chấm = 4.608 chấm.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Tự thao tác</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Tiến sĩ" width="64" height="64"><div class="b"><span class="who">Tiến sĩ</span>Nếu giảm số dòng xuống 2 thì sẽ thế nào?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="AbaBot" width="64" height="64"><div class="b"><span class="who">AbaBot</span>Ít dòng thì tính nhanh hơn, chắc chắn là tốt!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="Ruồi giấm" width="64" height="64"><div class="b"><span class="who">Nhà nghiên cứu Ruồi giấm</span>Nhanh thì có nhanh. Nhưng nó còn giống con sứa không? Kéo thanh trượt đầu tiên xuống hết đi.</div></div><div class="say "><img src="img/cast/sia.webp" alt="Sia" width="64" height="64"><div class="b"><span class="who">Sia</span>Với 2 dòng chỉ còn hai vòng mép thôi ạ. Phải đến 36 dòng mới thành hình chuông.</div></div></div>
+  <div id="anim" data-hint="오른쪽 아래 두 슬라이더로 점 하나를 골라 θ와 φ를 확인해 보세요." data-alt="점을 어디에 찍을까 — 구면좌표 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?rings=36">Thử đổi giá trị này trong sân 3D →</a>
+  <details class="fold"><summary>Xem lại bằng video 15 giây <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Video ngắn 15 giây chương 1: câu hỏi, màn hình thí nghiệm, ba chú thích số"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Những con số này có nghĩa gì</h2>
+  <div class="cols"><div><h3>Trong đời thường</h3><p>Gọi chỗ ngồi quán cà phê học là “tầng 3 số 12” thì tìm ra ngay. Hai số là đủ: tầng và số ghế.</p></div><div><h3>Ngoài thực tế</h3><p>App quay drone lưu hướng camera thành hai góc “xuống bao nhiêu độ, sang ngang bao nhiêu độ”. Game 3D đổi hai góc này thành x, y, z để đặt vật thể.</p></div></div>
+  <div class="limit"><h3>Hạn chế của cách này — ở đây giữ đơn giản</h3><p>Cố ý bỏ dòng đỉnh (θ = 0). Nếu đưa vào, 128 chấm sẽ chồng lên một điểm. Ngoài ra cách này làm các chấm ở dòng trên xếp sát nhau hơn. Ở đây giữ nguyên sự khác biệt đó và nói đơn giản.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Kiểm tra cùng giá trị bằng Python</h2>
+  <p>Đoạn code dưới đây chép nguyên phép tính của chương này. Kèm theo kết quả và hình vẽ thật khi chạy.</p>
+  <details class="fold"><summary>Xem bằng code Python trong bài giảng (không cần biết cũng được) <span class="sub">python/ch01_sphere.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Một dòng code</th><th>Ý nghĩa</th></tr><tr><td><code>np.arange(1, 37) / 36</code></td><td>1/36, 2/36, … 36/36 — 36 dòng, bỏ 0 ở đỉnh</td></tr><tr><td><code>np.meshgrid(v, phi)</code></td><td>Tạo mọi tổ hợp 36 dòng × 128 chấm</td></tr><tr><td><code>np.sin(theta), np.cos(theta)</code></td><td>Đổi góc thành bán kính và chiều cao</td></tr></table>
+    <pre class="code"><code># Chương 1 Tọa độ cầu — chấm 4.608 điểm lên hình chuông bằng hai góc
+# Chạy: python ch01_sphere.py  →  ch01_sphere.png
+import numpy as np
+import matplotlib.pyplot as plt
+# Chữ trên đồ thị để tiếng Anh (để không lỗi ở nơi không có phông chữ tiếng Hàn như Colab)
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+RINGS, RIBS = 36, 128        # từ trên xuống 36 vòng, 128 điểm quanh vòng
+THETA_MAX = 1.72             # độ nghiêng từ đỉnh (0) tới mép (radian, khoảng 99 độ)
+H = 0.82                     # độ dẹt của chuông
+
+v = np.arange(1, RINGS + 1) / RINGS                 # 1/36 … 36/36  (bỏ đỉnh 0 để 128 điểm không chồng lên một chỗ)
+phi = 2 * np.pi * np.arange(RIBS) / RIBS            # 0 … 2π
+V, PHI = np.meshgrid(v, phi, indexing=&quot;ij&quot;)         # tổ hợp 36 × 128
+theta = THETA_MAX * V
+r = np.sin(theta)                                   # khoảng cách từ trục giữa
+x, z = r * np.cos(PHI), r * np.sin(PHI)
+y = H * np.cos(theta)                               # độ cao
+print(&quot;Số điểm:&quot;, x.size)                           # 4608
+
+# Thử bằng số: vòng thứ 18 (v=0.5), điểm thứ 32 quanh vòng (φ=90°)
+t = THETA_MAX * 0.5
+print(f&quot;θ={t:.2f}  r=sin θ={np.sin(t):.3f}  y=0.82·cos θ={H*np.cos(t):.3f}  → (x,y,z)=({np.sin(t)*np.cos(np.pi/2):.3f}, {H*np.cos(t):.3f}, {np.sin(t):.3f})&quot;)
+
+fig = plt.figure(figsize=(9, 4.5), dpi=110)
+ax = fig.add_subplot(1, 2, 1, projection=&quot;3d&quot;)
+ax.scatter(x, z, y, s=1.2, c=V, cmap=&quot;cool&quot;)
+ax.set_title(f&quot;Chuông gồm {x.size:,} chấm (36 vòng × 128)&quot;)
+ax.set_box_aspect((1, 1, 0.7)); ax.view_init(elev=22, azim=35); ax.set_axis_off()
+ax2 = fig.add_subplot(1, 2, 2)
+th = np.linspace(0, THETA_MAX, 200)
+ax2.plot(np.sin(th), H * np.cos(th), color=&quot;#2f7fb8&quot;, lw=2, label=&quot;Chuông nhìn từ bên (θ: 0 → 1.72)&quot;)
+ax2.plot(-np.sin(th), H * np.cos(th), color=&quot;#2f7fb8&quot;, lw=2)
+ax2.scatter(np.sin(THETA_MAX * v), H * np.cos(THETA_MAX * v), s=14, color=&quot;#e0952f&quot;, zorder=3, label=&quot;Vị trí của 36 vòng&quot;)
+ax2.annotate(&quot;v=0.5 (vòng 18)&quot;, (np.sin(t), H*np.cos(t)), (-0.35, 0.3), arrowprops=dict(arrowstyle=&quot;-&gt;&quot;))
+ax2.set_aspect(&quot;equal&quot;); ax2.legend(loc=&quot;lower center&quot;, fontsize=8); ax2.set_title(&quot;Nhìn bên: mỗi vòng cố định một độ cao và một bán kính&quot;)
+ax2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch01_sphere.png&quot;)
+</code></pre>
+    <h3>Kết quả in ra khi chạy</h3>
+    <div class="out">Số chấm: 4608
+θ=0.86  r=sin θ=0.758  y=0.82·cos θ=0.535  → (x,y,z)=(0.000, 0.535, 0.758)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch01_sphere.ipynb">Chạy ngay trên Colab (không cần cài) →</a></p>
+  <figure class="result"><img src="img/py/ch01_sphere.webp" alt="Đồ thị kết quả chạy code: chấm điểm ở đâu — tọa độ cầu" loading="lazy"><figcaption class="kicker">Kết quả chạy python/ch01_sphere.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Nếu muốn AI viết code này</h2>
+  <div class="prompt"><h3>Prompt để AI viết code</h3><button class="btn copy">Sao chép prompt</button><pre>Viết cho tôi đoạn code Python (numpy, matplotlib) vẽ đám chấm hình chuông sứa.
+- Từ trên xuống 36 dòng, quanh vòng 128 chấm, tổng 4.608 chấm.
+- Chỉ số dòng i chạy từ 1 đến 36 và v = i/36. Không đưa đỉnh (v=0) vào (để 128 chấm không chồng lên một điểm).
+- Góc nghiêng θ = 1,72 × v (radian), góc quanh vòng φ = 2π × j/128 (j = 0~127).
+- r = sin θ, chiều cao y = 0,82 × cos θ, x = r cos φ, z = r sin φ.
+- Bên trái vẽ scatter 3D, bên phải vẽ đường viền chuông nhìn từ bên và vị trí 36 dòng.
+- In số chấm và (x, y, z) của chấm có v=0,5, φ=90° đến 3 chữ số thập phân.
+- Chọn phông chữ có sẵn trên máy để nhãn tiếng Việt không bị lỗi.</pre></div>
+  <div class="aicheck"><h3>Mục kiểm tra AI — kiểm tra trước những điểm này trong code AI đưa ra</h3><ol><li>Có dùng θ từ 0 đến π (180°) để tạo cả quả cầu không — hình sứa phải dừng ở 1,72 (khoảng 99°).</li><li>Có đưa đỉnh vào bằng linspace(0, …) làm 128 chấm chồng lên một điểm không — kiểm tra số chấm có đúng 4.608 không.</li><li>Có quên nhân chiều cao với 0,82 nên chuông thành bán cầu tròn không — xem y in ra có là 0,535 không.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Danh sách trên là các lỗi hay gặp khi viết code kiểu này. Để kiểm tra thật, lưu code AI vào <code>ai.py</code> rồi đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Câu hỏi kiểm tra</h2>
+  <div class="quiz" data-right="맞아요. y = 0.82 × 0.652 = 0.535입니다." data-wrong="높이는 cos θ에 0.82를 곱한 값이에요. 0.82 × 0.652를 계산해 보세요."><b>Câu 1. Với sứa 36 dòng × 128 chấm, chấm ở dòng thứ 18, chấm thứ 32 quanh vòng có chiều cao y là bao nhiêu? (θ = 0,86, cos 0,86 = 0,652)</b><div class="opts"><button class="opt" data-ok="0">0.652</button><button class="opt" data-ok="1">0.535</button><button class="opt" data-ok="0">0.758</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 18 × 128 = 2,304개입니다." data-wrong="줄 수 × 둘레 개수를 계산해 보세요."><b>Câu 2. Nếu giảm số dòng từ 36 xuống 18, số chấm sẽ là bao nhiêu? (giữ nguyên 128 chấm quanh vòng)</b><div class="opts"><button class="opt" data-ok="0">1.152 chấm</button><button class="opt" data-ok="1">2.304 chấm</button><button class="opt" data-ok="0">4.608 chấm</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. θ = 0이면 sin θ = 0이라 둘레 128개가 모두 꼭대기 한 점에 모입니다." data-wrong="θ = 0일 때 반지름 r = sin 0이 얼마인지 생각해 보세요."><b>Câu 3. Nếu không bỏ dòng đỉnh (v = 0) mà đưa vào thì điều gì xảy ra?</b><div class="opts"><button class="opt" data-ok="1">128 chấm chồng lên một điểm</button><button class="opt" data-ok="0">Quả chuông bị dẹt</button><button class="opt" data-ok="0">Tất cả các chấm biến mất</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">Phiếu hoạt động in được (3 câu hỏi · bảng ghi thí nghiệm · bảng kiểm kết quả AI · đáp án cho giáo viên) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Tiến sĩ" width="64" height="64"><div class="b"><span class="who">Tiến sĩ</span>Phương pháp định vị bằng hai số này được dùng giống nhau trong bản đồ, camera và game. Chương sau sẽ quyết định chấm nào sáng hơn.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>Đọc thêm — bài viết nên đọc cùng</h2><ul><li><a href="https://adminmrobo.github.io/sphere_tag_lab/">Trò bắt hạt cầu — tìm đường ngắn nhất trên trái đất tròn</a> — dùng cùng hai góc (vĩ độ·kinh độ) để định vị trên quả cầu và tìm đường đi</li><li><a href="https://adminmrobo.github.io/hello_space_lab/">Tôi đang ở đâu? — ánh xạ nhìn từ hệ tọa độ</a> — đổi hệ tọa độ để gọi cùng một vị trí theo cách khác</li></ul><p class="kicker">Bài giải thích khác từ các phòng thí nghiệm trên adminmrobo.github.io.</p></section>
+
+<div class="pager"><a href="index.html"><small>← Về trang chủ</small>Phòng thí nghiệm toán sứa</a><a class="next" href="ch02.html"><small>Chương sau →</small>Chương 2 Ánh sáng viền</a></div>
+
+<section id="kg" aria-label="Chỉ mục tri thức">
+  <h3>Chỉ mục tri thức</h3>
+  <dl><dt>Tọa độ cầu</dt><dd>Cách định vị trên mặt tròn bằng hai góc (θ, φ)</dd><dt>Hàm lượng giác</dt><dd>sin, cos đổi góc thành độ dài</dd><dt>Đám chấm</dt><dd>Cách biểu diễn hình dạng bằng cách rải nhiều chấm</dd></dl>
+  <p class="kicker">Có thể tải toàn bộ khái niệm và mối liên hệ của mọi chương từ <a href="index.html#export">gói xuất ở trang chủ</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch01", "nodes": [{"id": "lab:concept/spherical", "type": "Concept", "label": {"ko": "구면좌표(지구본 자)", "en": "Spherical coordinates"}, "page": "ch01", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "(r, θ, φ). 위도·경도의 뿌리."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "ch01", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "ch01", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/latitude-longitude", "type": "Concept", "label": {"ko": "위도·경도", "en": "Latitude and longitude"}, "page": "ch01", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지구본 자에서 r을 지구 반지름으로 고정하고 남은 각도 두 개."}}, {"id": "lab:concept/combinatorics", "type": "Concept", "label": {"ko": "조합", "en": "Combinatorics"}, "page": "ch01", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/coordinate-system", "type": "Concept", "label": {"ko": "좌표계", "en": "Coordinate system"}, "page": "ch01", "anchor": "#more", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리를 숫자로 적는 약속: 기준점·방향·눈금."}}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/combinatorics", "type": "Topic", "label": {"ko": "조합", "en": "Combinatorics"}, "page": "ch01", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/spherical", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/latitude-longitude", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/combinatorics", "p": "lab:broader", "o": "lab:topic/combinatorics", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/coordinate-system", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#more", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1장 점을 어디에 찍을까 — 구면좌표 · 해파리 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"해파리 수학 연구실 · creature_math_01_jellyfish","schema:about":[{"@id":"lab:concept/spherical"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"},{"@id":"lab:term/google-colab"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/spherical","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"구면좌표(지구본 자)","@language":"ko"},{"@value":"Spherical coordinates","@language":"en"}],"skos:definition":[{"@value":"(r, θ, φ). 위도·경도의 뿌리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/latitude-longitude","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"위도·경도","@language":"ko"},{"@value":"Latitude and longitude","@language":"en"}],"skos:definition":[{"@value":"지구본 자에서 r을 지구 반지름으로 고정하고 남은 각도 두 개.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:concept/combinatorics","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조합","@language":"ko"},{"@value":"Combinatorics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/combinatorics"}],"skos:broader":[{"@id":"lab:topic/combinatorics"}]},{"@id":"lab:concept/coordinate-system","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate system","@language":"en"}],"skos:definition":[{"@value":"자리를 숫자로 적는 약속: 기준점·방향·눈금.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#more","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/combinatorics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"조합","@language":"ko"},{"@value":"Combinatorics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 1 Chấm điểm ở đâu — Tọa độ cầu · Phòng thí nghiệm toán sứa", "number": "01", "series": "Phòng thí nghiệm toán học sứa · creature_math_01_jellyfish", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/spherical", "lab:concept/prompt", "lab:term/judgment", "lab:concept/token", "lab:term/google-colab"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch01.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1장 점을 어디에 찍을까 — 구면좌표 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "title_ko": "1장 점을 어디에 찍을까 — 구면좌표 · 해파리 수학 연구실", "series_ko": "해파리 수학 연구실 · creature_math_01_jellyfish", "suggestedCitation_ko": "안상선 (2026). 1장 점을 어디에 찍을까 — 구면좌표 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "language": ["vi"], "translationOf": "ch01.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Viết · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc M-Robo · Hình: GPT Image · Engine <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

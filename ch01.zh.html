@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_01_jellyfish_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第1章 点应该放在哪里——球面坐标 · 水母数学实验室</title>
+<meta name="author" content="安尚善（M-Robo 公司 CEO）">
+<meta name="description" content="决定水母身体上 4,608 个点的位置。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第 1 章 点该点在哪里？—— 球面坐标">
+<meta property="og:description" content="决定水母身体上 4,608 个点的位置。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "점을 어디에 찍을까 — 구면좌표", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["구면좌표", "삼각함수", "점 구름"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch01.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第1章 点应该放在哪里——球面坐标 · 水母数学实验室">
+<meta name="dc.title" content="第1章 点应该放在哪里——球面坐标 · 水母数学实验室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="水母数学实验室 · creature_math_01_jellyfish">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录"><a href="index.html">首页</a><a href="ch01.html" class=on>1 球面坐标</a><a href="ch02.html">2 边缘之光</a><a href="ch03.html">3 搏动</a><a href="ch04.html">4 游动</a><a href="ch05.html">5 触手</a><a href="ch06.html">6 远近</a><a href="ch07.html">7 光晕</a><a href="ch08.html">8 漩涡</a><a href="practice/">最后一章练习场</a><a href="playground.html">游乐场</a></nav>
+<div class="kicker">水母数学实验室 · 第1章</div>
+<h1>点应该放在哪里——球面坐标</h1>
+<figure class="hero"><img src="img/scene_03_sia_magnifier.webp" alt="西娅用放大镜看水母机器人的身体，发光的点像地球仪上的经纬线一样整齐排列。" width="1200" height="675"><figcaption>西娅用放大镜看水母机器人的身体，发光的点像地球仪上的经纬线一样整齐排列。</figcaption></figure>
+
+<div class="three">
+  <h3>第一次来的朋友，用 3 句话看这一章</h3>
+  <ol><li><b>要做什么：</b>决定水母身体上 4,608 个点的位置。</li><li><b>为什么重要：</b>如果没有定位规则，点会挤在一起或空着，就画不出钟形。</li><li><b>在现场：</b>地图的经纬度、无人机相机的朝向、3D 游戏里物体的摆放，都用同样的方法。</li></ol>
+  <p class="note">不需要懂公式和代码。Python 代码在最下面的折叠框里。</p>
+  <div class="map" aria-label="整体地图"><span class="on">1 球面坐标</span><i>→</i><span class="">2 边缘之光</span><i>→</i><span class="">3 搏动</span><i>→</i><span class="">4 游动</span><i>→</i><span class="">5 触手</span><i>→</i><span class="">6 远近</span><i>→</i><span class="">7 光晕</span><i>→</i><span class="">8 漩涡</span></div>
+</div>
+<nav class="jump" aria-label="本章快速跳转"><a href="#situation">① 情境</a><a href="#why">② 原因</a><a href="#diagram">③ 图示</a><a href="#experiment">④ 实验</a><a href="#meaning">⑤ 含义</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ 提示词</a><a href="#quiz">⑧ 提问</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 情境 — 今天的问题</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>西娅，要在圆钟上均匀画 4,608 个点，每个点需要知道什么？</div></div><div class="say "><img src="img/cast/sia.webp" alt="诗雅" width="64" height="64"><div class="b"><span class="who">西娅</span>x、y、z 三个数。可是要为 4,608 个点各定三个数，我没有把握。</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>没关系，一开始大家都卡在这里。今天我们看怎样只用两个数就能搞定。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 为什么用这个方法</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>为什么用这个方法</h3>
+      <p><b>问题情境</b>——画面用 x、y、z 三个数放点。在圆面上直接选三个数，点容易挤到一边。</p>
+      <p><b>之前方法的局限</b>——方格网（平面棋盘）适合平面，但包住圆钟时，顶部会被压扁。</p>
+      <p><b>解法</b>——用“从顶部向下偏了多少”和“绕圈转了多少”两个角度定位，然后再把两个角度换算成 x、y、z。</p>
+      <div class="easy"><b>简单说</b>就像在地球仪上把首尔叫作“北纬 37 度、东经 127 度”。</div>
+    </div>
+    <div class="box math">
+      <h3>不擅长数学公式的助手替你问</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="诗雅"><div><b>西娅</b>θ、φ 是第一次见的字母。该怎么读，是什么意思？</div></div>
+      <p class="school">用学校数学来看：三角函数（sin、cos）和圆上的点 (cos φ, sin φ)</p>
+      <div class="formula">r = sin θ,  y = 0.82 × cos θ,  x = r × cos φ,  z = r × sin φ</div>
+      <table class="parts"><tr><th>符号</th><th>读法与含义</th></tr><tr><td><b>θ（theta）</b></td><td>从顶部倾斜的角度。0 是顶部，1.72 是边缘（约 99°）</td></tr><tr><td><b>φ（phi）</b></td><td>绕圈转过的角度。从 0° 到 360°</td></tr><tr><td><b>r</b></td><td>离中心轴的距离 = sin θ</td></tr><tr><td><b>0.82</b></td><td>让钟形稍微压扁的数（高度 ÷ 半径）</td></tr></table>
+      <h3 style="margin-top:12px">用数字试一次</h3>
+      <ul class="calc"><li>如果是第 18 行，v = 18 ÷ 36 = 0.5</li><li>θ = 1.72 × 0.5 = 0.86</li><li>r = sin 0.86 = 0.758,  y = 0.82 × cos 0.86 = 0.82 × 0.652 = <b>0.535</b></li><li>如果是绕圈第 32 个，φ = 360° × 32 ÷ 128 = 90° → x = 0.758 × cos 90° = 0，z = 0.758 × sin 90° = <b>0.758</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="诗雅"><div><b>西娅</b>哦，只要知道行号和位置号两个数，x、y、z 就自然算出来了。</div></div>
+    </div>
+  </div>
+  <p class="relax">这里停一下也没关系。上面的计算和下面实验面板、Python 代码里的数值完全一样。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 用图看</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="左边是侧面看的钟与倾斜角 θ，右边是俯视圆与绕圈角 φ">
+<rect width="860" height="300" fill="#fff"/>
+<line x1="200" y1="40" x2="200" y2="250" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<path d="M200 60 A150 120 0 0 1 350 190" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<path d="M200 60 A150 120 0 0 0 50 190" fill="none" stroke="#2f7fb8" stroke-width="3" opacity=".35"/>
+<line x1="200" y1="150" x2="306" y2="104" stroke="#e0952f" stroke-width="2.5"/>
+<path d="M200 115 A35 35 0 0 1 232 136" fill="none" stroke="#e0952f" stroke-width="2"/>
+<text x="230" y="120" font-size="16" fill="#e0952f">θ</text>
+<circle cx="306" cy="104" r="7" fill="#e2577f"/>
+<text x="318" y="98" font-size="14" fill="#1b2430">一个点</text>
+<text x="60" y="280" font-size="14" fill="#5b6878">侧面看钟：θ = 从顶部向下走了多少</text>
+<circle cx="640" cy="150" r="100" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<line x1="640" y1="150" x2="755" y2="150" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<line x1="640" y1="150" x2="711" y2="79" stroke="#e0952f" stroke-width="2.5"/>
+<path d="M680 150 A40 40 0 0 0 668 122" fill="none" stroke="#e0952f" stroke-width="2"/>
+<text x="688" y="132" font-size="16" fill="#e0952f">φ</text>
+<circle cx="711" cy="79" r="7" fill="#e2577f"/>
+<text x="520" y="280" font-size="14" fill="#5b6878">俯视钟：φ = 绕圈转了多少</text>
+</svg><figcaption>只要定下两个角度（θ、φ），一个点的位置就确定了。36 行 × 128 个位置 = 4,608 个点。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 亲自动手</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>如果把行数改成 2，会怎样？</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="算盘宝" width="64" height="64"><div class="b"><span class="who">算盘宝</span>行数少计算就快，当然越少越好！</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="果蝇" width="64" height="64"><div class="b"><span class="who">果蝇研究员</span>是快，可这还像水母吗？把左边第一个滑块拉到底看看。</div></div><div class="say "><img src="img/cast/sia.webp" alt="诗雅" width="64" height="64"><div class="b"><span class="who">西娅</span>2 行的话只剩两个边缘圈。要 36 行才像钟形。</div></div></div>
+  <div id="anim" data-hint="오른쪽 아래 두 슬라이더로 점 하나를 골라 θ와 φ를 확인해 보세요." data-alt="점을 어디에 찍을까 — 구면좌표 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?rings=36">在 3D 游乐场里改这个值 →</a>
+  <details class="fold"><summary>用 15 秒短视频再看一遍 <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第1章 15 秒短视频：提问、实验画面、数字字幕三段"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 这些数字代表什么</h2>
+  <div class="cols"><div><h3>用日常来比喻</h3><p>把自习咖啡座位叫作“3 层 12 号”，一下子就能找到。楼层和编号两个数就够了。</p></div><div><h3>在现场</h3><p>无人机拍摄应用把相机朝向保存为“向下多少度、向侧面多少度”两个角度。3D 游戏再把这两个角度换算成 x、y、z 来摆放物体。</p></div></div>
+  <div class="limit"><h3>这个方法的局限——这里只做了简化</h3><p>我们故意去掉了顶部（θ = 0）那一行。加上的话，128 个点会重叠在同一个位置。另外，这个方法在靠上的行里点之间会更密。这里只是简化地看待这些差异。</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 用 Python 验证同样的数值</h2>
+  <p>下面的代码照搬了本章的计算。附有实际运行的输出和图。</p>
+  <details class="fold"><summary>用教案中的 Python 代码看（不懂也没关系） <span class="sub">python/ch01_sphere.py</span></summary><div class="in">
+    <table class="parts"><tr><th>代码一行</th><th>含义</th></tr><tr><td><code>np.arange(1, 37) / 36</code></td><td>1/36、2/36、…、36/36 — 去掉顶部 0 后的 36 行</td></tr><tr><td><code>np.meshgrid(v, phi)</code></td><td>生成 36 行 × 128 个位置的所有组合</td></tr><tr><td><code>np.sin(theta), np.cos(theta)</code></td><td>把角度换算成半径和高度</td></tr></table>
+    <pre class="code"><code># 第1章 球坐标——用两个角度在钟形表面上描出 4,608 个点
+# 运行：python ch01_sphere.py  →  ch01_sphere.png
+import numpy as np
+import matplotlib.pyplot as plt
+# 图中文字保持英文（这样在 Colab 等没有中文字体的环境里也不会乱码）
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+RINGS, RIBS = 36, 128        # 从上到下 36 圈，每圈 128 个点
+THETA_MAX = 1.72             # 从顶点(0)到边缘的倾斜角（弧度，约 99 度）
+H = 0.82                     # 钟的扁平程度
+
+v = np.arange(1, RINGS + 1) / RINGS                 # 1/36 … 36/36  (去掉顶点 0，避免 128 个点叠在同一个点上)
+phi = 2 * np.pi * np.arange(RIBS) / RIBS            # 0 … 2π
+V, PHI = np.meshgrid(v, phi, indexing=&quot;ij&quot;)         # 36 × 128 种组合
+theta = THETA_MAX * V
+r = np.sin(theta)                                   # 到中心轴的距离
+x, z = r * np.cos(PHI), r * np.sin(PHI)
+y = H * np.cos(theta)                               # 高度
+print(&quot;点 个数:&quot;, x.size)                           # 4608
+
+# 用数字算一次：第 18 圈(v=0.5)，圆周上第 32 个点(φ=90°)
+t = THETA_MAX * 0.5
+print(f&quot;θ={t:.2f}  r=sin θ={np.sin(t):.3f}  y=0.82·cos θ={H*np.cos(t):.3f}  → (x,y,z)=({np.sin(t)*np.cos(np.pi/2):.3f}, {H*np.cos(t):.3f}, {np.sin(t):.3f})&quot;)
+
+fig = plt.figure(figsize=(9, 4.5), dpi=110)
+ax = fig.add_subplot(1, 2, 1, projection=&quot;3d&quot;)
+ax.scatter(x, z, y, s=1.2, c=V, cmap=&quot;cool&quot;)
+ax.set_title(f&quot;Bell made of {x.size:,} dots (36 rings × 128)&quot;)
+ax.set_box_aspect((1, 1, 0.7)); ax.view_init(elev=22, azim=35); ax.set_axis_off()
+ax2 = fig.add_subplot(1, 2, 2)
+th = np.linspace(0, THETA_MAX, 200)
+ax2.plot(np.sin(th), H * np.cos(th), color=&quot;#2f7fb8&quot;, lw=2, label=&quot;Bell seen from the side (θ: 0 → 1.72)&quot;)
+ax2.plot(-np.sin(th), H * np.cos(th), color=&quot;#2f7fb8&quot;, lw=2)
+ax2.scatter(np.sin(THETA_MAX * v), H * np.cos(THETA_MAX * v), s=14, color=&quot;#e0952f&quot;, zorder=3, label=&quot;Positions of the 36 rings&quot;)
+ax2.annotate(&quot;v=0.5 (ring 18)&quot;, (np.sin(t), H*np.cos(t)), (-0.35, 0.3), arrowprops=dict(arrowstyle=&quot;-&gt;&quot;))
+ax2.set_aspect(&quot;equal&quot;); ax2.legend(loc=&quot;lower center&quot;, fontsize=8); ax2.set_title(&quot;Side view: each ring fixes a height and a radius&quot;)
+ax2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch01_sphere.png&quot;)
+</code></pre>
+    <h3>运行后显示的输出</h3>
+    <div class="out">点的个数: 4608
+θ=0.86  r=sin θ=0.758  y=0.82·cos θ=0.535  → (x,y,z)=(0.000, 0.535, 0.758)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch01_sphere.ipynb">在 Colab 中直接运行（无需安装）→</a></p>
+  <figure class="result"><img src="img/py/ch01_sphere.webp" alt="点应该放在哪里——球面坐标 Python 运行结果图" loading="lazy"><figcaption class="kicker">python/ch01_sphere.py 运行结果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 想让 AI 写出这段代码，怎么办</h2>
+  <div class="prompt"><h3>生成代码的提示词</h3><button class="btn copy">复制提示词</button><pre>请用 Python（numpy、matplotlib）写一段代码，画出水母钟形的点云。
+- 从上到下 36 行，每行绕圈 128 个，共 4,608 个点。
+- 行号 i 从 1 到 36，取 v = i/36。不要包含顶部（v=0），避免 128 个点重叠在同一位置。
+- 倾斜角 θ = 1.72 × v（弧度），绕圈角 φ = 2π × j/128（j = 0~127）。
+- r = sin θ，高度 y = 0.82 × cos θ，x = r cos φ，z = r sin φ。
+- 左边画 3D 散点图，右边画侧面看的钟形轮廓以及 36 行的位置。
+- 输出点的个数，以及 v=0.5、φ=90° 那个点的 (x, y, z)，保留到小数点后三位。
+- 为避免中文坐标轴名称乱码，请选用电脑上已有的中文字体。</pre></div>
+  <div class="aicheck"><h3>AI 判断角——拿到 AI 写的代码，先看这里</h3><ol><li>是否让 θ 从 0 取到 π（180°）以生成整个球——水母钟形应在 1.72（约 99°）处停止。</li><li>是否用 linspace(0, …) 包含了顶部，导致 128 个点重叠在同一位置——请确认点的个数是否为 4,608。</li><li>是否没有把高度乘以 0.82，使钟形变成了圆的半球——请看输出的 y 是否为 0.535。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">以上列表是写这类代码时常见的错误类型。要实际核对，请把 AI 写的代码保存为 <code>ai.py</code>，再用 <a href="python/check_ai.py">check_ai.py</a> 与基准值对照：<code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 确认提问</h2>
+  <div class="quiz" data-right="맞아요. y = 0.82 × 0.652 = 0.535입니다." data-wrong="높이는 cos θ에 0.82를 곱한 값이에요. 0.82 × 0.652를 계산해 보세요."><b>提问 1. 在 36 行 × 128 个位置的水母上，第 18 行、绕圈第 32 个点的高度 y 是多少？（θ = 0.86，cos 0.86 = 0.652）</b><div class="opts"><button class="opt" data-ok="0">0.652</button><button class="opt" data-ok="1">0.535</button><button class="opt" data-ok="0">0.758</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 18 × 128 = 2,304개입니다." data-wrong="줄 수 × 둘레 개수를 계산해 보세요."><b>提问 2. 如果行数从 36 减到 18，点的个数会是多少？（绕圈仍是 128 个）</b><div class="opts"><button class="opt" data-ok="0">1,152 个</button><button class="opt" data-ok="1">2,304 个</button><button class="opt" data-ok="0">4,608 个</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. θ = 0이면 sin θ = 0이라 둘레 128개가 모두 꼭대기 한 점에 모입니다." data-wrong="θ = 0일 때 반지름 r = sin 0이 얼마인지 생각해 보세요."><b>提问 3. 如果不去掉顶部那一行（v = 0），会发生什么？</b><div class="opts"><button class="opt" data-ok="1">128 个点重叠在同一位置</button><button class="opt" data-ok="0">钟形被压扁</button><button class="opt" data-ok="0">所有点都消失</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">可打印活动单（3 道提问 · 实验记录表 · AI 结果核对表 · 教师答案）→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>只用两个数定位的这个方法，在地图、相机和游戏里都一样使用。下一章我们来决定这些点中哪些要更亮。</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>深入阅读——推荐一起看的文章</h2><ul><li><a href="https://adminmrobo.github.io/sphere_tag_lab/">弹珠星球捉迷藏——在圆形大地上找最短路线</a> — 用同样的两个角度（纬度、经度）在球面上定位并寻路</li><li><a href="https://adminmrobo.github.io/hello_space_lab/">我在哪里？——从坐标系看映射</a> — 改变坐标系，用不同的名字称呼同一个位置</li></ul><p class="kicker">adminmrobo.github.io 上的其他实验室讲解。</p></section>
+
+<div class="pager"><a href="index.html"><small>← 回到首页</small>水母数学实验室</a><a class="next" href="ch02.html"><small>下一章 →</small>第2章 边缘之光</a></div>
+
+<section id="kg" aria-label="知识索引">
+  <h3>知识索引</h3>
+  <dl><dt>球面坐标</dt><dd>用两个角度（θ、φ）定位圆面上位置的方法</dd><dt>三角函数</dt><dd>把角度换算成长度的 sin、cos</dd><dt>点云</dt><dd>通过画出大量的点来表现形状的方法</dd></dl>
+  <p class="kicker">所有章节的概念与关系，可在<a href="index.html#export">首页的资料包</a>中获取。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch01", "nodes": [{"id": "lab:concept/spherical", "type": "Concept", "label": {"ko": "구면좌표(지구본 자)", "en": "Spherical coordinates"}, "page": "ch01", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "(r, θ, φ). 위도·경도의 뿌리."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "ch01", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "ch01", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/latitude-longitude", "type": "Concept", "label": {"ko": "위도·경도", "en": "Latitude and longitude"}, "page": "ch01", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지구본 자에서 r을 지구 반지름으로 고정하고 남은 각도 두 개."}}, {"id": "lab:concept/combinatorics", "type": "Concept", "label": {"ko": "조합", "en": "Combinatorics"}, "page": "ch01", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/coordinate-system", "type": "Concept", "label": {"ko": "좌표계", "en": "Coordinate system"}, "page": "ch01", "anchor": "#more", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리를 숫자로 적는 약속: 기준점·방향·눈금."}}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/combinatorics", "type": "Topic", "label": {"ko": "조합", "en": "Combinatorics"}, "page": "ch01", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/spherical", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/latitude-longitude", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/combinatorics", "p": "lab:broader", "o": "lab:topic/combinatorics", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/coordinate-system", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#more", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1장 점을 어디에 찍을까 — 구면좌표 · 해파리 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"해파리 수학 연구실 · creature_math_01_jellyfish","schema:about":[{"@id":"lab:concept/spherical"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"},{"@id":"lab:term/google-colab"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/spherical","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"구면좌표(지구본 자)","@language":"ko"},{"@value":"Spherical coordinates","@language":"en"}],"skos:definition":[{"@value":"(r, θ, φ). 위도·경도의 뿌리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/latitude-longitude","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"위도·경도","@language":"ko"},{"@value":"Latitude and longitude","@language":"en"}],"skos:definition":[{"@value":"지구본 자에서 r을 지구 반지름으로 고정하고 남은 각도 두 개.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:concept/combinatorics","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조합","@language":"ko"},{"@value":"Combinatorics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/combinatorics"}],"skos:broader":[{"@id":"lab:topic/combinatorics"}]},{"@id":"lab:concept/coordinate-system","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate system","@language":"en"}],"skos:definition":[{"@value":"자리를 숫자로 적는 약속: 기준점·방향·눈금.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#more","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/combinatorics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"조합","@language":"ko"},{"@value":"Combinatorics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第1章 点应该放在哪里——球面坐标 · 水母数学实验室", "number": "01", "series": "水母数学实验室 · creature_math_01_jellyfish", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/spherical", "lab:concept/prompt", "lab:term/judgment", "lab:concept/token", "lab:term/google-colab"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch01.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1장 점을 어디에 찍을까 — 구면좌표 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "title_ko": "1장 점을 어디에 찍을까 — 구면좌표 · 해파리 수학 연구실", "series_ko": "해파리 수학 연구실 · creature_math_01_jellyfish", "suggestedCitation_ko": "안상선 (2026). 1장 점을 어디에 찍을까 — 구면좌표 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "language": ["zh"], "translationOf": "ch01.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文：安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>）· M-Robo 公司 CEO · 插图：GPT 图像 · 引擎 <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

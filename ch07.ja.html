@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch07.html", "en": "ch07.en.html", "zh": "ch07.zh.html", "ja": "ch07.ja.html", "uz": "ch07.uz.html", "ru": "ch07.ru.html", "vi": "ch07.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_01_jellyfish_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7章 ほのかな光のにじみ — ガウス・ぼかし · クラゲ数学研究室</title>
+<meta name="author" content="アン・サンソン（(株)M-Robo 代表）">
+<meta name="description" content="明るい点の周りに光がやわらかく広がる効果を作ります。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7章 ほんのりした光のにじみ — ガウシアンぼかし">
+<meta property="og:description" content="明るい点の周りに光がやわらかく広がる効果を作ります。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_01_jellyfish/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "은은한 빛 번짐 — 가우시안 흐림", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "해파리 수학 연구실"}, "teaches": ["가우시안 흐림", "정규화", "빛 번짐(블룸)"], "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch07.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="7章 ほのかな光のにじみ — ガウス・ぼかし · クラゲ数学研究室">
+<meta name="dc.title" content="7章 ほのかな光のにじみ — ガウス・ぼかし · クラゲ数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="クラゲ数学研究室 · creature_math_01_jellyfish">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch07.html"><link rel="alternate" hreflang="en" href="ch07.en.html"><link rel="alternate" hreflang="zh-CN" href="ch07.zh.html"><link rel="alternate" hreflang="ja" href="ch07.ja.html"><link rel="alternate" hreflang="uz" href="ch07.uz.html"><link rel="alternate" hreflang="ru" href="ch07.ru.html"><link rel="alternate" hreflang="vi" href="ch07.vi.html"><link rel="alternate" hreflang="x-default" href="ch07.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の一覧"><a href="index.html">ホーム</a><a href="ch01.html">1 球面座標</a><a href="ch02.html">2 縁の光</a><a href="ch03.html">3 拍動</a><a href="ch04.html">4 泳ぎ</a><a href="ch05.html">5 触手</a><a href="ch06.html">6 遠近</a><a href="ch07.html" class=on>7 光のにじみ</a><a href="ch08.html">8 渦</a><a href="practice/">最後の章 練習場</a><a href="playground.html">遊び場</a></nav>
+<div class="kicker">クラゲ数学研究室 · 7章</div>
+<h1>ほのかな光のにじみ — ガウス・ぼかし</h1>
+<figure class="hero"><img src="img/cover_jellyfish.webp" alt="研究室メンバーの表紙：水槽の中のクラゲボットがほのかに光り、メンバーがそれぞれクラゲを見守る。" width="1200" height="675"><figcaption>研究室メンバーの表紙：水槽の中のクラゲボットがほのかに光り、メンバーがそれぞれクラゲを見守る。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ ── この章を3行で</h3>
+  <ol><li><b>何を:</b> 明るい点の周りに光がほのかににじむ効果を作ります。</li><li><b>なぜ大事か:</b> 光のにじみがないとクラゲは硬い点の集まりに見え、強すぎると画面全体が真っ白になります。</li><li><b>現場では:</b> 写真アプリのぼかし効果、医療画像のノイズ低減、カメラの露出補正に同じ計算が使われています。</li></ol>
+  <p class="note">コードや数式を知らなくてかまいません。Pythonのコードは一番下の折りたたみにあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="">1 球面座標</span><i>→</i><span class="">2 縁の光</span><i>→</i><span class="">3 拍動</span><i>→</i><span class="">4 泳ぎ</span><i>→</i><span class="">5 触手</span><i>→</i><span class="">6 遠近</span><i>→</i><span class="on">7 光のにじみ</span><i>→</i><span class="">8 渦</span></div>
+</div>
+<nav class="jump" aria-label="この章の中で直接移動"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 問題</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 ── 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>シアさん、遊び場を最初に作ったとき、画面がどうだったか覚えていますか？</div></div><div class="say "><img src="img/cast/sia.webp" alt="シア" width="64" height="64"><div class="b"><span class="who">シア</span>全部まっ白ににじんで、クラゲが見えませんでした。ショウジョウバエさんがにじみを強くしすぎたと言っていましたよね。</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="ショウジョウバエ" width="64" height="64"><div class="b"><span class="who">ショウジョウバエ</span>僕のせいじゃないよ！ 明るいものだけ選ぶべきなのに、背景まで全部にじませたのが問題だったんだ。</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>どちらも正しいです。今日は「どれくらい、どこまで、何を」にじませるかを数字で決めます。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うか</h3>
+      <p><b>問題の状況</b> — 点ひとつひとつははっきりしていますが、水中のクラゲは光が周りへ広がって見えます。</p>
+      <p><b>前の方法の限界</b> — すべての点を同じように大きくするとぼやけてしまい、画面全体をぼかすと背景まで霞みます。</p>
+      <p><b>解決策</b> — ① 明るい点だけを選び、②中心は多く、遠いほど少なく分けるガウスでぼかし、③元の絵に足す。</p>
+      <div class="easy"><b>やさしく言うと</b> 水の一滴をティッシュに落とすと、中心が一番濃く、外側へ行くほど薄くなります。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="シア"><div><b>シア</b> σ（シグマ）とは何で、なぜ「分ける割合」の合計を1にそろえるのですか？</div></div>
+      <p class="school">学校の数学で見ると: 指数関数 e^(−x²)、確率での正規分布の形</p>
+      <div class="formula">分ける割合(x) = e^(−x² ÷ (2σ²)),  そのあとすべての割合を合計で割って合計を1に</div>
+      <table class="parts"><tr><th>部品</th><th>読み方と意味</th></tr><tr><td><b>x</b></td><td>中心の点から離れた距離（−2, −1, 0, 1, 2 …）</td></tr><tr><td><b>σ（シグマ）</b></td><td>広がる幅。大きいほど広くにじむ</td></tr><tr><td><b>合計を1に</b></td><td>光の総量をそのままに保つ。しないと、ぼかすたびに画面が明るくなる</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>σ = 1のとき x = 0, ±1, ±2 の割合: 1, 0.607, 0.135 → 合計 1 + 2×0.607 + 2×0.135 = 2.484</li><li>合計で割る: 1 ÷ 2.484 = <b>0.403</b>,  0.607 ÷ 2.484 = <b>0.244</b>,  0.135 ÷ 2.484 = <b>0.054</b></li><li>もう一度足すと 0.403 + 2×0.244 + 2×0.054 = <b>1.0</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="シア"><div><b>シア</b> 明るい点ひとつの光を隣の点に分けて渡すけれど、総量はそのままにするんですね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まってもかまいません。上の計算は下の実験パネルとPythonコードで同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 240" role="img" aria-label="明るい点ひとつがガウスの割合に従って、隣の五つの点へ 0.054、0.244、0.403、0.244、0.054 と分かれる棒グラフと、明るいものだけを選んでぼかし、足すまでの三段階">
+<rect width="860" height="240" fill="#fff"/>
+<rect x="160" y="40" width="40" height="160" fill="#c9d3dd"/><text x="120" y="30" font-size="13" fill="#5b6878">元: 明るさ1の点ひとつ</text>
+<g fill="#e0952f"><rect x="40" y="191" width="34" height="9"/><rect x="84" y="161" width="34" height="39"/><rect x="128" y="136" width="34" height="64"/><rect x="172" y="161" width="34" height="39"/><rect x="216" y="191" width="34" height="9"/></g>
+<text x="40" y="222" font-size="12" fill="#e0952f">0.054   0.244   0.403   0.244   0.054</text>
+<line x1="30" y1="200" x2="270" y2="200" stroke="#c9d3dd"/>
+<text x="360" y="70" font-size="15" fill="#1b2430">光のにじみ三段階</text>
+<text x="360" y="104" font-size="14" fill="#1b2430">① 明るい点だけを選ぶ</text>
+<text x="360" y="134" font-size="14" fill="#1b2430">② ガウスでぼかす（横に一度、縦に一度）</text>
+<text x="360" y="164" font-size="14" fill="#1b2430">③ 元の絵に強さの分だけ足す</text>
+<text x="360" y="200" font-size="12" fill="#5b6878">①を抜くと背景まで広がり、画面が霞んでしまいます</text>
+</svg><figcaption>中心が一番多く受け取り、遠いほど少なく受け取ります。割合の合計は常に1です。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>割合の合計を1にそろえないと、どうなるでしょうか？</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="アバボット" width="64" height="64"><div class="b"><span class="who">アバボット</span>光が増えるから、もっときれいになります！</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="ショウジョウバエ" width="64" height="64"><div class="b"><span class="who">ショウジョウバエ</span>一度ならそうだね。でも毎フレーム繰り返したら？ 最初の箱を開けてみて。</div></div><div class="say "><img src="img/cast/sia.webp" alt="シア" width="64" height="64"><div class="b"><span class="who">シア</span>合計が2.48になります。その分明るくなるので、何回か繰り返すと画面が白く飛んでしまいます。</div></div></div>
+  <div id="anim" data-hint="두 상자를 하나씩 꺼 보며 무엇이 달라지는지 보세요." data-alt="은은한 빛 번짐 — 가우시안 흐림 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?glow=1.2">3D遊び場でこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見直す <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="7章 15秒ショート：質問、実験の画面、数字の字幕の3つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>霧の夜に街灯を見ると、灯りの周りが丸くにじんで見えます。中心が一番明るく、外側へ行くほど薄くなります。</p></div><div><h3>現場では</h3><p>スマホのポートレート写真の背景ぼかし、病院のCT画像のノイズ低減、衛星写真の補正にガウス・ぼかしが使われます。</p></div></div>
+  <div class="limit"><h3>この方法の限界 ── ここでは単純に見ています</h3><p>遊び場の光のにじみ（Three.jsのUnrealBloomPass）は、大きさを縮めた絵を何枚も作ってぼかし、重ねる方式です。ここでは一度ぼかす核心だけを見せました。</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードはこの章の計算をそのまま写したものです。実際に実行した出力と図をあわせて載せています。</p>
+  <details class="fold"><summary>教材のPythonコードで見ると（わからなくてもかまいません） <span class="sub">python/ch07_glow.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コードの一行</th><th>意味</th></tr><tr><td><code>np.exp(-x**2 / (2 * sigma**2))</code></td><td>ガウスの割合</td></tr><tr><td><code>w / w.sum()</code></td><td>割合の合計を1に</td></tr><tr><td><code>np.where(img &gt; 0.5, img, 0)</code></td><td>明るい点だけを選ぶ</td></tr></table>
+    <pre class="code"><code># 第7章 光のにじみ — 明るい部分だけ選んで、ガウシアンでぼかし、もう一度足す
+# 実行: python ch07_glow.py  →  ch07_glow.png
+import numpy as np
+import matplotlib.pyplot as plt
+# グラフの文字は英語にしておきます（Colab など韓国語フォントがない環境でも文字化けしないように）
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def gaussian_weights(sigma, radius):
+    x = np.arange(-radius, radius + 1)
+    w = np.exp(-x**2 / (2 * sigma**2))
+    return w / w.sum()                                 # 割る数の合計を1にする（しないと画面がだんだん明るくなる）
+
+w = gaussian_weights(1.0, 2)
+print(&quot;割る前:&quot;, np.round(np.exp(-np.arange(-2, 3)**2 / 2), 3), &quot; 合計&quot;, round(np.exp(-np.arange(-2, 3)**2 / 2).sum(), 3))
+print(&quot;割った後:&quot;, np.round(w, 3), &quot; 合計&quot;, round(w.sum(), 3))
+
+def blur(img, sigma):                                  # 横に一度、縦に一度
+    r = int(3 * sigma); k = gaussian_weights(sigma, r)
+    pad = np.pad(img, r, mode=&quot;constant&quot;)
+    h = np.apply_along_axis(lambda row: np.convolve(row, k, mode=&quot;valid&quot;), 1, pad)
+    return np.apply_along_axis(lambda col: np.convolve(col, k, mode=&quot;valid&quot;), 0, h)
+
+rng = np.random.default_rng(3)
+img = np.zeros((120, 200))
+th = np.linspace(0.15, np.pi - 0.15, 60)              # 釣鐘型の輪郭の点たち
+for x, y in zip(100 + 70 * np.cos(th), 85 - 60 * np.sin(th)):
+    img[int(y), int(x)] = 1.0
+img += (rng.random(img.shape) &gt; 0.995) * 0.25          # うすい背景の点
+bright = np.where(img &gt; 0.5, img, 0)                   # ① 明るいものだけ選ぶ
+glow = blur(bright, 4) * 18                            # ② ぼかす ③ 強さを調整する
+out = np.clip(img + glow, 0, 1)                        # ④ 元の絵に足す
+
+fig, ax = plt.subplots(1, 3, figsize=(9, 2.6), dpi=110)
+for a, im, tt in zip(ax, (img, glow.clip(0, 1), out), (&quot;Original dots&quot;, &quot;Bright dots only, blurred&quot;, &quot;Added back (glow)&quot;)):
+    a.imshow(im, cmap=&quot;magma&quot;, vmin=0, vmax=1); a.set_title(tt); a.axis(&quot;off&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_glow.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">割る前: [0.135 0.607 1.    0.607 0.135]  合計 2.484
+割った後: [0.054 0.244 0.403 0.244 0.054]  合計 1.0</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_01_jellyfish/blob/main/python/notebooks/ch07_glow.ipynb">Colabですぐ実行する（インストール不要） →</a></p>
+  <figure class="result"><img src="img/py/ch07_glow.webp" alt="ほのかな光のにじみ — ガウシアンぼかし Python 実行結果のグラフ" loading="lazy"><figcaption class="kicker">python/ch07_glow.py 実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy, matplotlib）で「明るい点だけ選んでガウシアンでぼかしてから足す」光のにじみのコードを書いてください。
+- gaussian_weights(σ, 半径): e^(−x²/(2σ²))を作り、合計で割って合計を1にする。
+- σ=1、半径2のとき、割る前と割った後の値と合計を表示する。
+- 120×200の黒い絵に、釣鐘型の弧に沿って明るい点60個と、うすい背景の点を少し打つ。
+- 明るさ0.5より大きい点だけ選び、σ=4で横に一度、縦に一度ぼかし、18倍して元の絵に足す。
+- 元の絵、ぼかしたもの、足した結果を並べて描く。</pre></div>
+  <div class="aicheck"><h3>AI判定コーナー ── AIが出したコードでまずこれを確認してください</h3><ol><li>配る分を合計で割らないと、表示される合計は2.484のように1より大きくなります。毎場面くり返すと画面がだんだん明るくなります。</li><li>明るい点を選ばずに絵全体をぼかすと、背景までぼんやりします（この遊び場の最初の画面がそうでした）。</li><li>2次元のガウシアンを一度に計算すると遅くなります。横に一度、縦に一度に分けても結果が同じか確かめてみてください。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上のリストは、このようなコードを作るときによくある間違いの種類です。実際に確かめるには、AIが作ったコードを<code>ai.py</code>として保存し、<a href="python/check_ai.py">check_ai.py</a>で基準の値と照合してください: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認問題</h2>
+  <div class="quiz" data-right="맞아요. 1 ÷ 2.484 = 0.403입니다." data-wrong="가운데의 나누기 전 값 1을 합계 2.484로 나눠 보세요."><b>質問1. σ = 1、半径2のとき、真ん中の点が受け取る分は？（割る前の合計 2.484）</b><div class="opts"><button class="opt" data-ok="0">1</button><button class="opt" data-ok="1">0.403</button><button class="opt" data-ok="0">0.244</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.607 ÷ 2.484 = 0.244입니다." data-wrong="0.607은 나누기 전 값이에요. 합계 2.484로 나눠 보세요."><b>質問2. σ = 1、半径2で、すぐ隣の点が受け取る分は？</b><div class="opts"><button class="opt" data-ok="0">0.607</button><button class="opt" data-ok="1">0.244</button><button class="opt" data-ok="0">0.054</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 이 놀이터를 처음 만들었을 때 화면이 하얗게 번진 이유가 바로 이것이었습니다." data-wrong="7장 실험에서 &#x27;밝은 것만 골라서 흐리기&#x27;를 꺼 보세요."><b>質問3. 明るい点だけ選ばず、絵全体をぼかして足すとどうなる？</b><div class="opts"><button class="opt" data-ok="0">点がもっとくっきりする</button><button class="opt" data-ok="0">何も変わらない</button><button class="opt" data-ok="1">背景までぼんやりする</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">印刷用の活動シート（質問3つ・実験記録表・AI結果確認表・先生用の答え） →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="64" height="64"><div class="b"><span class="who">博士</span>7つの章で、クラゲの絵は完成です。ボーナスの第8章では、クラゲが水に残す渦を数学で見ます。</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>さらに深く ── 一緒に読むとよい記事</h2><ul><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/09_distributions.html">数理図鑑9章 確率分布 — 二項・ポアソン・正規</a> — ガウシアンのぼかしと同じ釣鐘型、正規分布</li><li><a href="https://adminmrobo.github.io/probability_distribution_dictionary/">確率分布辞典と分布表の研究室</a> — σによって広くなったり狭くなったりする分布を一目で</li></ul><p class="kicker">adminmrobo.github.io の他の研究室の解説です。</p></section>
+
+<div class="pager"><a href="ch06.html"><small>← 前の章</small>6章 遠近</a><a class="next" href="ch08.html"><small>次の章 →</small>8章 渦</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>ガウシアンぼかし</dt><dd>真ん中は多く、遠いほど少なく配るぼかし</dd><dt>正規化</dt><dd>配る分の合計を1にそろえて、全体の量を守る処理</dd><dt>光のにじみ（ブルーム）</dt><dd>明るい部分だけ選んでぼかし、元の絵に足す効果</dd></dl>
+  <p class="kicker">すべての章の概念と関係は <a href="index.html#export">はじめのページのパック</a> から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch07", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/weights", "type": "Concept", "label": {"ko": "가중치", "en": "Weights"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력 하나가 출력에 얼마나 영향을 주는지 정하는 숫자. 학습으로 바뀐다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/google-colab", "type": "Term", "label": {"ko": "Colab", "en": "google colab"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구."}}, {"id": "lab:concept/spherical", "type": "Concept", "label": {"ko": "구면좌표(지구본 자)", "en": "Spherical coordinates"}, "page": "ch07", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "(r, θ, φ). 위도·경도의 뿌리."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/distributions", "type": "Concept", "label": {"ko": "확률분포(정규·포아송·지수·균등·이항)", "en": "Probability distributions"}, "page": "ch07", "anchor": "#more", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["dl", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터 모양의 이름표. 확률 = 넓이"}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch07", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/weights-and-biases", "type": "Topic", "label": {"ko": "가중치와 편향", "en": "Weights and biases"}, "page": "ch07", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/reproducibility", "type": "Topic", "label": {"ko": "재현성", "en": "Reproducibility"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/coordinates", "type": "Topic", "label": {"ko": "좌표계", "en": "Coordinate systems"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "ch07", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/distribution-family-map", "type": "Topic", "label": {"ko": "분포 사이의 관계", "en": "Relationships among distributions"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/weights", "p": "lab:broader", "o": "lab:topic/weights-and-biases", "anchor": "#python", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/google-colab", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/spherical", "p": "lab:broader", "o": "lab:topic/coordinates", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/distributions", "p": "lab:broader", "o": "lab:topic/distribution-family-map", "anchor": "#more", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"7장 은은한 빛 번짐 — 가우시안 흐림 · 해파리 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"해파리 수학 연구실 · creature_math_01_jellyfish","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:method/s09-01"},{"@id":"lab:concept/weights"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/weights","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중치","@language":"ko"},{"@value":"Weights","@language":"en"}],"skos:definition":[{"@value":"입력 하나가 출력에 얼마나 영향을 주는지 정하는 숫자. 학습으로 바뀐다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/weights-and-biases"}],"skos:broader":[{"@id":"lab:topic/weights-and-biases"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/google-colab","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"Colab","@language":"ko"},{"@value":"google colab","@language":"en"}],"skos:definition":[{"@value":"설치 없이 브라우저에서 파이썬을 실행하는 무료 노트북 도구.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:concept/spherical","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"구면좌표(지구본 자)","@language":"ko"},{"@value":"Spherical coordinates","@language":"en"}],"skos:definition":[{"@value":"(r, θ, φ). 위도·경도의 뿌리.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/coordinates"}],"skos:broader":[{"@id":"lab:topic/coordinates"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/distributions","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률분포(정규·포아송·지수·균등·이항)","@language":"ko"},{"@value":"Probability distributions","@language":"en"}],"skos:definition":[{"@value":"데이터 모양의 이름표. 확률 = 넓이","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#more","lab:broader":[{"@id":"lab:topic/distribution-family-map"}],"skos:broader":[{"@id":"lab:topic/distribution-family-map"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/weights-and-biases","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"가중치와 편향","@language":"ko"},{"@value":"Weights and biases","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/reproducibility","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재현성","@language":"ko"},{"@value":"Reproducibility","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/coordinates","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"좌표계","@language":"ko"},{"@value":"Coordinate systems","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/distribution-family-map","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분포 사이의 관계","@language":"ko"},{"@value":"Relationships among distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "7章 ほのかな光のにじみ — ガウス・ぼかし · クラゲ数学研究室", "number": "07", "series": "クラゲ数学研究室 · creature_math_01_jellyfish", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:method/s09-01", "lab:concept/weights", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_01_jellyfish/ch07.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 7장 은은한 빛 번짐 — 가우시안 흐림 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "title_ko": "7장 은은한 빛 번짐 — 가우시안 흐림 · 해파리 수학 연구실", "series_ko": "해파리 수학 연구실 · creature_math_01_jellyfish", "suggestedCitation_ko": "안상선 (2026). 7장 은은한 빛 번짐 — 가우시안 흐림 · 해파리 수학 연구실. 해파리 수학 연구실 · creature_math_01_jellyfish, v1.1.", "language": ["ja"], "translationOf": "ch07.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>） · (株)M-Robo 代表 · 絵: GPT画像 · エンジン <a href="js/jelly-core.js">jelly-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
